@@ -1,0 +1,64 @@
+
+==============================================================================
+TAG NORMALIZATION
+==============================================================================
+studies                       : 3199
+  normal (MeSH 'normal')      : 1164  (36.4%)
+  unlabeled ('no indexing')   : 82
+  low image quality flag      : 61
+  zero labels in label set    : 1812  (normal + rare-tail + unlabeled)
+raw distinct tags             : 1188
+labels kept (count >= 20 )     : 39
+  reliably evaluable (test>=20): 7
+mean labels / study           : 0.77
+------------------------------------------------------------------------------
+label                                       total  train   val  test  eval
+------------------------------------------------------------------------------
+cardiomegaly                                  265    176    26    63    ok
+lung/hypoinflation                            236    182    23    31    ok
+thoracic vertebrae/degenerative               205    148    23    34    ok
+aorta/tortuous                                196    132    20    44    ok
+lung/hyperdistention                          177    123    19    35    ok
+spine/degenerative                            145     99    17    29    ok
+atherosclerosis/aorta                         106     76     6    24    ok
+granulomatous disease                          85     58    11    16   LOW
+markings/bronchovascular                       58     43     5    10   LOW
+emphysema                                      52     37     4    11   LOW
+pulmonary congestion                           51     32     8    11   LOW
+calcinosis/aorta                               51     38     3    10   LOW
+pulmonary atelectasis/base/bilateral           50     41     2     7   LOW
+spondylosis/thoracic vertebrae                 49     31     5    13   LOW
+pulmonary atelectasis/base/left                49     32     6    11   LOW
+pulmonary disease, chronic obstructive         44     27     6    11   LOW
+cardiac shadow/enlarged                        40     24     4    12   LOW
+pleural effusion/bilateral                     40     28     4     8   LOW
+catheters, indwelling/right                    38     26     3     9   LOW
+opacity/lung/base/left                         37     21     3    13   LOW
+diaphragm/right/elevated                       36     27     4     5   LOW
+hernia, hiatal                                 35     23     8     4   LOW
+pleural effusion/right                         32     19     4     9   LOW
+osteophyte/thoracic vertebrae/multiple         30     18     5     7   LOW
+cicatrix/lung/base/left                        30     16     5     9   LOW
+diaphragm/bilateral/flattened                  28     19     2     7   LOW
+pulmonary emphysema                            27     18     2     7   LOW
+catheters, indwelling/left                     27     20     0     7   LOW
+opacity/lung/base/bilateral                    26     22     1     3   LOW
+pleural effusion/left                          24     15     0     9   LOW
+thoracic vertebrae/degenerative/multiple       24     16     3     5   LOW
+pulmonary atelectasis/base/right               24     20     0     4   LOW
+scoliosis/thoracic vertebrae/right             24     17     1     6   LOW
+diaphragm/left/elevated                        23      9     7     7   LOW
+pulmonary atelectasis                          22     10     5     7   LOW
+arthritis                                      22     15     1     6   LOW
+calcinosis/mediastinum/lymph nodes             20     15     3     2   LOW
+costophrenic angle/bilateral/blunted           20     15     1     4   LOW
+deformity/thoracic vertebrae                   20     13     3     4   LOW
+------------------------------------------------------------------------------
+labels    -> /kaggle/working/iu_xray_processed/labels.csv
+vocab     -> /kaggle/working/iu_xray_processed/label_vocab.csv
+alias map -> /kaggle/working/iu_xray_processed/alias_map.csv   <-- have a clinician review this
+==============================================================================
+
+[warn] 32 label(s) have test support < 20.
+       Report these separately as 'rare findings' with support counts;
+       do NOT fold them into a macro-F1 headline number.
