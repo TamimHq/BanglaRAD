@@ -19,7 +19,7 @@ evaluation protocol for clinical correctness in a low-resource language.
 |---|---|---|
 | Data prep | IU X-ray download, parse, patient-level split, manifest | ✅ working |
 | Tag normalization | MeSH tags → canonical multi-label set (laterality as attribute) | ✅ working |
-| Bengali corpus | MT + clinical lexicon + human verification | 🔵 lexicon seeded, MT script ready |
+| Bengali corpus | MT + clinical lexicon + human verification | 🔵 pipeline validated on rows 0–399; held-out eval next |
 | Stage A | English baseline (DenseNet-121/CheXNet + LSTM) | ⬜ not started |
 | Stage B | English transformer decoder | ⬜ not started |
 | Stage C | Bengali generation (C1 pipeline / C2 direct) | ⬜ not started |
@@ -97,26 +97,25 @@ Outputs land in `/kaggle/working/iu_xray_processed/`
 
 ## Next step
 
-1. Run `normalize_tags.py` and confirm pleural effusion + atelectasis become
-   reliably evaluable.
-2. Re-run `prepare_iu_xray.py` (adds `findings_marked` / `impression_marked`,
-   which flag sentences damaged by de-identification, e.g. "The are intact.").
-3. Run `mine_sentences.py` and add verified Bengali for the most frequent
-   sentences to `lexicon/translation_memory.csv`.
-4. Run `translate_reports.py`. Per sentence: memory → list-number rule →
-   verb-less rewrite → check-and-retry loop (cached). If a masked term keeps
-   being dropped, its Bengali form is written into the sentence and must
-   appear in the output, or the sentence fails. Reports end `accepted` or
-   `needs_review`; `bn_inline_terms`, `bn_redacted_sentences` and
-   `bn_english_words` mark what to review first. `--leak-policy codemix`
-   allows English medical terms in the Bengali. Checks also require every
-   number to survive and reject Bengali command forms. `--roundtrip report`
-   (default) back-translates each passing sentence and scores it with chrF;
-   once a threshold is calibrated from `bn_roundtrip.csv`, `--roundtrip gate`
-   rejects sentences below it.
-5. Have a clinician verify the lexicon and translation memory, and review a
-   stratified sample of translations, including some `accepted` ones.
-6. Then: Bengali clinical-efficacy labeler and the Stage A English baseline.
+**Where we stopped (7 Dec 2026):** the translation pipeline is built and tested
+(137 offline tests). Model choice settled: NLLB-200-distilled-600M (the 1.3B
+made more meaning errors; see `results/EVAL_NOTES.md`). On rows 300–399,
+accepted meaning errors fell from 15.4% to 3.1%, but that set was used for
+tuning, so the true error rate is still unmeasured.
+
+**Resume here:**
+1. Held-out evaluation on rows never used during development:
+   ```
+   python data/prepare_iu_xray.py --data-root /kaggle/input
+   python data/translate_reports.py --offset 2500 --limit 200 --out /kaggle/working/iu_xray_processed/heldout.csv
+   ```
+   Judge a random sample of `heldout_sentences.csv` with the criteria in
+   `results/EVAL_NOTES.md` → the reportable error rate.
+2. If the rate is acceptable, run the full corpus (all 3,199 reports) and
+   Save Version on Kaggle.
+3. Clinician review of the lexicon, translation memory and a stratified
+   sample of translations.
+4. Then: Bengali clinical-efficacy labeler and the Stage A English baseline.
 
 Tests: `python tests/test_translate_pipeline.py` (no GPU needed).
 
