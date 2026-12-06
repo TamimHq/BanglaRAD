@@ -13,6 +13,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "data"))
 
+import pandas as pd  # noqa: E402
 import translate_reports as tr  # noqa: E402
 
 LEX = os.path.join(HERE, "..", "data", "lexicon", "bn_radiology_terms.csv")
@@ -319,6 +320,56 @@ def test_report_status():
     check("any failure -> needs_review", tr.report_status(bad, unm) == "needs_review")
 
 
+# ----------------------------------------------------------------- fixes from runs 5a/5b
+def test_repeated_term_keeps_every_occurrence():
+    # uid 25: the second "pleural effusion" was deleted as a duplicate.
+    src = "There is moderate left pleural effusion and small right pleural effusion."
+    m, mp = tr.mask(src, MASK)
+    check("each occurrence gets its own placeholder", len(mp) == 2)
+    out, surv, dups = tr.substitute(
+        "মাঝারি বাম " + " ".join(f"__T{i}__" for i in [0]) + " এবং ছোট ডান " + "__T1__" + " আছে।", mp)
+    check("both effusions survive", out.count("প্লুরাল ইফিউশন") == 2 and surv == 2 and dups == 0)
+    out, surv, _ = tr.substitute("মাঝারি বাম __T0__ এবং ছোট ডান আছে।", mp)
+    check("dropping the second one is now reported as lost", surv == 1)
+
+
+def test_translation_memory_entries_pass_the_checker():
+    # Memory sentences skip the checker at run time, so check my drafts here.
+    tm = pd.read_csv(os.path.join(HERE, "..", "data", "lexicon", "translation_memory.csv"))
+    bad = []
+    for _, r in tm.iterrows():
+        v = tr.verify(r["en_sentence"], r["bn_sentence"], 0, 0, 0, 0.10)
+        if not v["ok"]:
+            bad.append((r["en_sentence"], v["reasons"]))
+    for b in bad:
+        print("    memory entry fails:", b)
+    check(f"all {len(tm)} memory entries pass the checker", not bad)
+
+
+def test_list_markers_and_abbreviations():
+    check("'1.' becomes Bengali numeral", tr.list_marker("1.") == "১.")
+    check("'2)' becomes Bengali numeral", tr.list_marker("2)") == "২.")
+    check("a real sentence is not a list marker", tr.list_marker("1.9 cm nodule.") is None)
+
+    def never(texts, gen):
+        raise AssertionError("model called for a list marker")
+    log = []
+    res = tr.translate_field(["1."], [1], "impression", MASK, REPAIR, never,
+                             tr.STRATEGIES, 0.10, log)
+    check("list marker skips the model", res[0]["text"] == "১." and res[0]["rule_hits"] == 1)
+    check("CABG is not counted as English leakage",
+          tr.latin_ratio("স্ট্যাটাস পোস্ট স্টার্নোটমি এবং CABG।") == 0.0)
+    check("a lowercase English word still is", tr.latin_ratio("বাম hemidiaphragm উঁচু") > 0)
+
+
+def test_run5_false_alarms():
+    v = tr.verify("Lungs are expanded and clear of airspace disease.",
+                  "ফুসফুস প্রসারিত এবং এয়ারস্পেস ডিজিজ থেকে মুক্ত।", 0, 0, 0, 0.10)
+    check("uid 24: 'clear of' counts as negation (no false negation_added)", v["ok"])
+    check("uid 25: 'No visualized pneumothorax.' is rewritten",
+          tr.rewrite_verbless("No visualized pneumothorax.") == "There is no visualized pneumothorax.")
+
+
 if __name__ == "__main__":
     test_verifier()
     test_repair()
@@ -337,4 +388,8 @@ if __name__ == "__main__":
     test_cache_translates_each_sentence_once()
     test_mixed_report_memory_plus_model()
     test_report_status()
+    test_repeated_term_keeps_every_occurrence()
+    test_translation_memory_entries_pass_the_checker()
+    test_list_markers_and_abbreviations()
+    test_run5_false_alarms()
     print("\nall tests passed")

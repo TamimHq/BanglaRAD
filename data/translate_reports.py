@@ -170,7 +170,7 @@ def load_tm(path):
 # --------------------------------------------------------------------------- #
 SENT_SPLIT = re.compile(r"(?<=[.!?])\s+")
 VERB = re.compile(r"\b(is|are|was|were|be|been|seen|identified|noted|present|"
-                  r"visualized|demonstrated|evident|appreciated|shown|has|have)\b",
+                  r"demonstrated|evident|appreciated|shown|has|have)\b",
                   re.IGNORECASE)
 VERBLESS_NEG = re.compile(r"^\s*(no|negative for|negative)\s+(.+)$", re.IGNORECASE)
 
@@ -179,6 +179,16 @@ def split_sentences(text):
     if not isinstance(text, str) or not text.strip():
         return []
     return [s.strip() for s in SENT_SPLIT.split(text.strip()) if s.strip()]
+
+
+LIST_MARKER = re.compile(r"^\(?(\d{1,2})[.)]$")
+BN_DIGITS = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
+
+
+def list_marker(s):
+    """'1.' -> '১.' ; returns None if s is not a bare list number."""
+    m = LIST_MARKER.match(s.strip())
+    return (m.group(1).translate(BN_DIGITS) + ".") if m else None
 
 
 def rewrite_verbless(s):
@@ -219,11 +229,18 @@ def mask_detail(text, terms):
     masked, mapping, en_of, idx = text, {}, {}, 0
     for en, bn in terms:
         pattern = re.compile(r"\b" + term_pattern(en) + r"\b", re.IGNORECASE)
-        if pattern.search(masked):
-            masked = pattern.sub(PH(idx), masked)
+
+        def one(m, en=en, bn=bn):
+            # Every occurrence gets its own placeholder. With a shared one,
+            # "left pleural effusion and right pleural effusion" lost the
+            # second effusion as a "duplicate" (uid 25).
+            nonlocal idx
             mapping[idx] = bn
             en_of[idx] = en
             idx += 1
+            return PH(idx - 1)
+
+        masked = pattern.sub(one, masked)
     return masked, mapping, en_of
 
 
@@ -272,7 +289,7 @@ def repair(bn_text, repair_terms):
 # --------------------------------------------------------------------------- #
 # Verifier
 # --------------------------------------------------------------------------- #
-SRC_NEG = re.compile(r"\b(no|not|without|negative|free of|absent|neither|nor)\b",
+SRC_NEG = re.compile(r"\b(no|not|without|negative|free of|clear of|absent|neither|nor)\b",
                      re.IGNORECASE)
 BN_NEG = {nfc(w) for w in ("নেই", "না", "নয়", "নাই", "অনুপস্থিত", "ছাড়া", "মুক্ত", "নেতিবাচক")}
 BN_SPLIT = re.compile(r"[\s।,.;:!?()\-]+")
@@ -345,7 +362,9 @@ def latin_ratio(text):
     toks = bn_tokens(text)
     if not toks:
         return 0.0
-    return sum(1 for t in toks if LATIN_WORD.fullmatch(t)) / len(toks)
+    # Uppercase abbreviations (CABG, CT, COPD, PA) are kept in English in
+    # Bengali clinical writing, so they do not count as leakage.
+    return sum(1 for t in toks if LATIN_WORD.fullmatch(t) and not t.isupper()) / len(toks)
 
 
 def verify(src, bn, n_expected, n_survived, n_dups, max_latin):
@@ -508,7 +527,7 @@ def _empty_result():
     return {"text": "", "reward": 1.0, "ok": True, "reasons": [], "lost": 0,
             "latin": 0.0, "neg_src": 0, "neg_bn": 0, "dups": 0, "attempts": 0,
             "strategy": "", "first_try_ok": True, "unmasked": [], "tm": False,
-            "tm_hits": 0, "n_sents": 0}
+            "tm_hits": 0, "rule_hits": 0, "n_sents": 0}
 
 
 def translate_field(texts, uids, field, terms, repair_terms, translate,
@@ -524,6 +543,10 @@ def translate_field(texts, uids, field, terms, repair_terms, translate,
     for t in texts:
         segs = []
         for s in split_sentences(t):
+            marker = list_marker(s)
+            if marker:
+                segs.append(("rule", marker))
+                continue
             key = norm_sentence(s)
             if key in tm:
                 segs.append(("tm", tm[key]))
@@ -550,9 +573,12 @@ def translate_field(texts, uids, field, terms, repair_terms, translate,
         if not segs:
             out.append(_empty_result())
             continue
-        parts, seg_results, tm_hits = [], [], 0
+        parts, seg_results, tm_hits, rule_hits = [], [], 0, 0
         for kind, val in segs:
-            if kind == "tm":
+            if kind == "rule":
+                parts.append(val)
+                rule_hits += 1
+            elif kind == "tm":
                 parts.append(val)
                 tm_hits += 1
             else:
@@ -575,8 +601,9 @@ def translate_field(texts, uids, field, terms, repair_terms, translate,
             "strategy": "",
             "first_try_ok": all(r["first_try_ok"] for r in seg_results),
             "unmasked": sorted({u for r in seg_results for u in r["unmasked"]}),
-            "tm": tm_hits == len(segs),
+            "tm": tm_hits + rule_hits == len(segs),
             "tm_hits": tm_hits,
+            "rule_hits": rule_hits,
             "n_sents": len(segs),
         })
     return out
@@ -686,6 +713,7 @@ def main():
     df["bn_neg_bn"] = [f["neg_bn"] + i["neg_bn"] for f, i in pairs]
     df["bn_sentences"] = [f["n_sents"] + i["n_sents"] for f, i in pairs]
     df["bn_tm_sentences"] = [f["tm_hits"] + i["tm_hits"] for f, i in pairs]
+    df["bn_rule_sentences"] = [f["rule_hits"] + i["rule_hits"] for f, i in pairs]
     df["bn_latin_ratio"] = df["report_full_bn"].map(latin_ratio).round(3)
     df["bn_qa_ok"] = (df["bn_status"] == "accepted").astype(int)
     first_ok = [int(f["first_try_ok"] and i["first_try_ok"]) for f, i in pairs]
@@ -699,6 +727,7 @@ def main():
     n_first = sum(first_ok)
     n_sent = int(df["bn_sentences"].sum())
     n_tm = int(df["bn_tm_sentences"].sum())
+    n_rule = int(df["bn_rule_sentences"].sum())
     attempts_hist = Counter(df.loc[df.bn_status == "accepted", "bn_attempts"])
     review = df[df.bn_status == "needs_review"]
     reason_counts = Counter(r for rs in review["bn_fail_reasons"] for r in rs.split(";") if r)
@@ -708,9 +737,10 @@ def main():
     print("BENGALI CORPUS BUILT  (sentence-level, self-verifying)")
     print("=" * 68)
     print(f"studies                      : {n}")
-    print(f"sentences                    : {n_sent}  "
-          f"(from memory: {n_tm} = {100 * n_tm / max(n_sent, 1):.1f}%, "
-          f"unique sent to model: {len(cache)})")
+    print(f"sentences                    : {n_sent}")
+    print(f"  from translation memory    : {n_tm}  ({100 * n_tm / max(n_sent, 1):.1f}%)")
+    print(f"  list numbers (rule)        : {n_rule}")
+    print(f"  unique sentences to model  : {len(cache)}")
     print(f"passed on first attempt      : {pct(n_first)}")
     print(f"accepted (clean)             : {pct(status['accepted'])}")
     print(f"accepted, term unmasked      : {pct(status['accepted_unmasked'])}  (review these first)")

@@ -109,3 +109,20 @@ P15,airspace consolidation,phrase,এয়ারস্পেস কনসোল
 P16,pulmonary opacity,phrase,ফুসফুসের অস্বচ্ছতা,পালমোনারি অপাসিটি,transliteration,,
 F39,hyperexpanded,finding,অতিপ্রসারিত,হাইপারএক্সপ্যান্ডেড,transliteration,,
 D18,biapical,descriptor,উভয় শীর্ষে,বাইএপিক্যাল,translation,,leaked as বিয়াপিকাল
+A26,hemidiaphragm,anatomy,অর্ধ-মধ্যচ্ছদা,হেমিডায়াফ্রাম,transliteration,,leaked as English
+A27,chest,anatomy,বুক,চেস্ট,translation,,MT rendered 'CT chest' as থ্রোস্ট
+P17,pulmonary vascularity,phrase,ফুসফুসের রক্তনালী,পালমোনারি ভাস্কুলারিটি,transliteration,,MT rendered as স্নায়ুসংক্রান্ততা (nervous system)
+P18,airspace opacity,phrase,এয়ারস্পেস অপাসিটি,এয়ারস্পেস অপাসিটি,transliteration,,
+P19,air space opacity,phrase,এয়ারস্পেস অপাসিটি,এয়ারস্পেস অপাসিটি,transliteration,,spelling variant
+P20,air space consolidation,phrase,এয়ারস্পেস কনসোলিডেশন,এয়ারস্পেস কনসোলিডেশন,transliteration,,spelling variant
+P21,air space disease,phrase,এয়ারস্পেস ডিজিজ,এয়ারস্পেস ডিজিজ,transliteration,,spelling variant
+P22,cardiac contour,phrase,হৃদপিণ্ডের কনট্যুর,হৃদপিণ্ডের কনট্যুর,translation,,
+P23,cardiac and mediastinal silhouette,phrase,হৃদপিণ্ড ও মিডিয়াস্টিনামের সিলুয়েট,হৃদপিণ্ড ও মিডিয়াস্টিনামের সিলুয়েট,translation,,MT rendered cardiac as হৃদরোগ (heart disease)
+P24,cardiac and mediastinal contour,phrase,হৃদপিণ্ড ও মিডিয়াস্টিনামের কনট্যুর,হৃদপিণ্ড ও মিডিয়াস্টিনামের কনট্যুর,translation,,
+F40,pneumothoraces,finding,নিউমোথোরাক্স,নিউমোথোরাক্স,transliteration,,irregular plural; MT gave নিউমোথোরাসিস
+F41,lymphadenopathy,finding,লিম্ফ্যাডেনোপ্যাথি,লিম্ফ্যাডেনোপ্যাথি,transliteration,,
+F42,adenopathy,finding,অ্যাডেনোপ্যাথি,অ্যাডেনোপ্যাথি,transliteration,,
+F43,levoscoliosis,finding,লেভোস্কোলিওসিস,লেভোস্কোলিওসিস,transliteration,,
+D19,pleural,descriptor,প্লুরাল,প্লুরাল,transliteration,,repair only: adjective (masking adjectives makes MT drop them)
+D20,parenchymal,descriptor,প্যারেনকাইমাল,প্যারেনকাইমাল,transliteration,,repair only; leaked as English
+D21,noncalcified,descriptor,নন-ক্যালসিফাইড,নন-ক্যালসিফাইড,transliteration,,repair only; leaked as English
