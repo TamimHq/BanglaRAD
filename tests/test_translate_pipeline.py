@@ -16,8 +16,8 @@ sys.path.insert(0, os.path.join(HERE, "..", "data"))
 import translate_reports as tr  # noqa: E402
 
 LEX = os.path.join(HERE, "..", "data", "lexicon", "bn_radiology_terms.csv")
-MASK = tr.load_lexicon(LEX, {"finding", "anatomy"})
-REPAIR = tr.load_lexicon(LEX, {"finding", "anatomy", "descriptor"})
+MASK = tr.load_lexicon(LEX, {"finding", "anatomy", "status"})
+REPAIR = tr.load_lexicon(LEX, {"finding", "anatomy", "descriptor", "status"})
 
 
 def check(name, cond):
@@ -141,6 +141,48 @@ def test_verb_suffix_negation():
     check("affirmative verb (যায়) without -নি still fails", "negation_missing" in v3["reasons"])
 
 
+# ----------------------------------------------------------------- fixes from second real run
+def test_real_run_2_cases():
+    # uid 13 impression: emphatic -ই on ছাড়া
+    v = tr.verify("Borderline enlargement of the cardiac silhouette without acute pulmonary disease.",
+                  "তীব্র ফুসফুসের রোগ ছাড়াই হৃদপিণ্ডের আকৃতি এর সীমান্ত প্রসারিত।", 0, 0, 0, 0.10)
+    check("uid 13: ছাড়াই recognised as negation", "negation_missing" not in v["reasons"])
+
+    # uid 14: one Bengali verb negates two coordinated nouns
+    v = tr.verify("No focal alveolar consolidation, no definite pleural effusion seen. "
+                  "Scattered markings, no typical findings of pulmonary edema.",
+                  "কোন ফোকাল আলভেওলার কনসোলিডেশন, কোন নির্দিষ্ট প্লুরাল ইফিউশন দেখা যায়নি। "
+                  "বিক্ষিপ্ত চিহ্নিতকরণ, পালমোনারি ইডিমা এর কোনও সাধারণ ফলাফল নেই।", 0, 0, 0, 0.10)
+    check("uid 14: one verb covering two 'no's passes", v["ok"])
+
+    # uid 36: no evidence ... / without acute ...
+    v = tr.verify("Specifically, no evidence of focal consolidation. Structures are without acute abnormality.",
+                  "বিশেষত, ফোকাল কনসোলিডেশন এর কোনও প্রমাণ নেই। কাঠামো তীব্র অস্বাভাবিকতা ছাড়াই।",
+                  0, 0, 0, 0.10)
+    check("uid 36: নেই + ছাড়াই passes", v["ok"])
+
+    # uid 18: "No pneumothorax" -> "না নিউমোথোরাক্স ." is malformed and must fail
+    v = tr.verify("No typical findings of pulmonary edema. No pneumothorax.",
+                  "পালমোনারি ইডিমা এর কোন সাধারণ ফলাফল পাওয়া যায়নি। না নিউমোথোরাক্স .", 0, 0, 0, 0.10)
+    check("uid 18: sentence starting with না is flagged", "negation_malformed" in v["reasons"])
+
+    # a genuinely missing negation must still fail
+    v = tr.verify("No pleural effusion. No pneumothorax.",
+                  "প্লুরাল ইফিউশন নেই। নিউমোথোরাক্স আছে।", 0, 0, 0, 0.10)
+    check("dropped negation in one of two sentences still fails", "negation_missing" in v["reasons"])
+
+
+def test_meaning_errors_are_masked():
+    # MT turned these into wrong-meaning Bengali; they must now be masked.
+    for term in ["unremarkable", "interstitial", "mediastinal", "normally inflated",
+                 "borderline", "cardiopulmonary", "sternotomy", "hilar"]:
+        m, mp = tr.mask(f"The finding is {term}.", MASK)
+        check(f"'{term}' is masked before MT", "__T" in m and len(mp) == 1)
+    m, mp = tr.mask("Cardio mediastinal silhouette is unremarkable.", MASK)
+    out, surv, _ = tr.substitute("__T0__ __T1__।", mp)
+    check("uid 36: unremarkable -> স্বাভাবিক, never অসাধারণ", "স্বাভাবিক" in out and "অসাধারণ" not in out)
+
+
 if __name__ == "__main__":
     test_verifier()
     test_repair()
@@ -149,4 +191,6 @@ if __name__ == "__main__":
     test_best_effort_when_all_fail()
     test_mangled_placeholder_recovered()
     test_verb_suffix_negation()
+    test_real_run_2_cases()
+    test_meaning_errors_are_masked()
     print("\nall tests passed")

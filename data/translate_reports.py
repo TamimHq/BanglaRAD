@@ -27,7 +27,8 @@ repair     : any English word left in the output that matches a lexicon term
 Verifier (hard gates -- any failure triggers a retry)
 -----------------------------------------------------
 lost_term     : a masked clinical term did not come back   (finding dropped)
-negation      : source negations missing, or "না ... আছে" (finding flipped)
+negation      : a negated English sentence has no Bengali negation, "না ... আছে",
+                or a sentence starting with "না" (finding flipped or malformed)
 english_leak  : share of English words > --max-latin
 length        : Bengali/English word ratio outside [0.4, 2.5] (cut off or looping)
 
@@ -184,10 +185,39 @@ LATIN_WORD = re.compile(r"[A-Za-z]{2,}")
 NEG_SUFFIX = nfc("নি")   # verb negation suffix: দেখা যায়নি, হয়নি, পাওয়া যায়নি
 
 
+EMPHATIC = nfc("ই")      # emphatic ending: ছাড়া -> ছাড়াই, নেই stays নেই
+
+
 def is_bn_negation(tok):
-    """Standalone negation word, or a verb carrying the negative suffix -নি."""
+    """Standalone negation word (also with emphatic -ই, e.g. ছাড়াই),
+    or a verb carrying the negative suffix -নি (দেখা যায়নি)."""
     tok = nfc(tok)
-    return tok in BN_NEG or (len(tok) > 2 and tok.endswith(NEG_SUFFIX))
+    if tok in BN_NEG:
+        return True
+    if tok.endswith(EMPHATIC) and tok[:-len(EMPHATIC)] in BN_NEG:
+        return True
+    return len(tok) > 2 and tok.endswith(NEG_SUFFIX)
+
+
+EN_SENT = re.compile(r"[.!?;]+")
+
+
+def negated_sentences(src):
+    """Number of English sentences that contain at least one negation.
+    One Bengali verb can negate a whole list ("no X, no Y seen" ->
+    "X, Y দেখা যায়নি"), so negation is checked per sentence, not per word."""
+    return sum(1 for s in EN_SENT.split(src or "") if SRC_NEG.search(s))
+
+
+def negation_malformed(text):
+    """True if a Bengali sentence starts with 'না' ("না নিউমোথোরাক্স"):
+    a word-for-word rendering of "No X" that is not valid Bengali negation."""
+    na = nfc("না")
+    for sent in BN_SENT.split(nfc(text)):
+        toks = bn_tokens(sent)
+        if toks and toks[0] == na:
+            return True
+    return False
 
 
 def bn_tokens(text):
@@ -222,15 +252,20 @@ def verify(src, bn, n_expected, n_survived, n_dups, max_latin):
     if lost:
         reasons.append("lost_term")
 
-    neg_src = len(SRC_NEG.findall(src or ""))
+    neg_src = negated_sentences(src)          # English sentences with a negation
     neg_bn = sum(1 for t in bn_tokens(bn) if is_bn_negation(t))
     neg_missing = max(0, neg_src - neg_bn)
     flip = negation_flip(bn)
+    malformed = negation_malformed(bn)
     neg_frac = (neg_missing / neg_src) if neg_src else 0.0
     if flip:
         neg_frac = max(neg_frac, 1.0)
+    if malformed:
+        neg_frac = max(neg_frac, 0.5)
     if flip:
         reasons.append("negation_flip")
+    if malformed:
+        reasons.append("negation_malformed")
     if neg_missing:
         reasons.append("negation_missing")
 
@@ -412,8 +447,8 @@ def main():
         df = df.head(args.limit).copy()
     df = df.reset_index(drop=True)
 
-    mask_terms = load_lexicon(args.lexicon, {"finding", "anatomy"})
-    repair_terms = load_lexicon(args.lexicon, {"finding", "anatomy", "descriptor"})
+    mask_terms = load_lexicon(args.lexicon, {"finding", "anatomy", "status"})
+    repair_terms = load_lexicon(args.lexicon, {"finding", "anatomy", "descriptor", "status"})
     strategies = STRATEGIES[:max(1, min(args.max_attempts, len(STRATEGIES)))]
     print(f"[lexicon] {len(mask_terms)} terms masked, {len(repair_terms)} used for repair")
     print(f"[data] {len(df)} studies, up to {len(strategies)} attempts each")

@@ -72,3 +72,22 @@ N05,negative for,negation,নেতিবাচক,নেগেটিভ ফর,
 N06,absent,negation,অনুপস্থিত,অ্যাবসেন্ট,translation,,
 N07,not,negation,নয়,নট,translation,,
 N08,no acute,negation,কোনো তীব্র কিছু নেই,নো অ্যাকিউট,translation,,common normal phrase
+F31,airspace disease,finding,বায়ুথলির রোগ,এয়ারস্পেস ডিজিজ,transliteration,,
+F32,alveolar consolidation,finding,অ্যালভিওলার কনসোলিডেশন,অ্যালভিওলার কনসোলিডেশন,transliteration,,
+F33,interstitial markings,finding,ইন্টারস্টিশিয়াল মার্কিংস,ইন্টারস্টিশিয়াল মার্কিংস,transliteration,,MT rendered interstitial as মধ্যস্থতাকারী (mediator)
+F34,interstitial,finding,ইন্টারস্টিশিয়াল,ইন্টারস্টিশিয়াল,transliteration,,MT rendered as মধ্যস্থতাকারী (mediator)
+F35,calcified granuloma,finding,ক্যালসিফাইড গ্রানুলোমা,ক্যালসিফাইড গ্রানুলোমা,transliteration,,
+F36,granuloma,finding,গ্রানুলোমা,গ্রানুলোমা,transliteration,,
+F37,sternotomy,finding,স্টার্নোটমি,স্টার্নোটমি,transliteration,,leaked as English
+F38,hyperinflation,finding,অতিস্ফীতি,হাইপারইনফ্লেশন,transliteration,,
+A19,mediastinal,anatomy,মিডিয়াস্টিনাল,মিডিয়াস্টিনাল,transliteration,,MT rendered as মধ্যস্থতাকারী (mediator)
+A20,cardiomediastinal silhouette,anatomy,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট,transliteration,,
+A21,cardio mediastinal silhouette,anatomy,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট,transliteration,,spelling variant in source reports
+A22,hilar,anatomy,হাইলার,হাইলার,transliteration,,leaked as English
+A23,pulmonary arteries,anatomy,ফুসফুসীয় ধমনী,পালমোনারি আর্টারি,transliteration,,leaked as English
+A24,osseous structures,anatomy,অস্থি কাঠামো,অসিয়াস স্ট্রাকচার,translation,,
+A25,cardiopulmonary,anatomy,হৃদ্‌-ফুসফুসীয়,কার্ডিওপালমোনারি,transliteration,,MT spelled it 3 different ways in 50 reports
+S01,unremarkable,status,স্বাভাবিক,আনরিমার্কেবল,translation,,MT rendered as অসাধারণ (extraordinary) - opposite meaning
+S02,within normal limits,status,স্বাভাবিক সীমার মধ্যে,উইদিন নরমাল লিমিটস,translation,,
+S03,normally inflated,status,স্বাভাবিকভাবে স্ফীত,নরমালি ইনফ্লেটেড,translation,,MT rendered as সাধারণত ... উঁচু হয় (usually rises)
+S04,borderline,status,সীমারেখায়,বর্ডারলাইন,transliteration,,MT rendered as সীমান্তসীমা (border-border)
