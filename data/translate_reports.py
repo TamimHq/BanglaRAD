@@ -27,14 +27,14 @@ repair     : any English word left in the output that matches a lexicon term
 Verifier (hard gates -- any failure triggers a retry)
 -----------------------------------------------------
 lost_term     : a masked clinical term did not come back   (finding dropped)
-negation      : a negated English sentence has no Bengali negation, "না ... আছে",
-                or a sentence starting with "না" (finding flipped or malformed)
+negation      : a negated English sentence has no Bengali negation; a positive
+                sentence gained one; "না ... আছে"; or a sentence starts with "না"
 english_leak  : share of English words > --max-latin
 length        : Bengali/English word ratio outside [0.4, 2.5] (cut off or looping)
 
 Reward (ranks attempts; 1.0 = perfect)
 --------------------------------------
-    1 - 0.5*lost_frac - 0.4*negation_missing_frac - 1.0*latin_ratio
+    1 - 0.5*lost_frac - 0.4*negation_frac - 1.0*latin_ratio
       - 0.2*length_bad - 0.05*duplicates_dropped
 
 What this is and is not
@@ -79,6 +79,11 @@ STRATEGIES = [
      "gen": {"num_beams": 5}},
     {"name": "sentence_beam8_norepeat", "split": True,
      "gen": {"num_beams": 8, "no_repeat_ngram_size": 3, "repetition_penalty": 1.2}},
+    # Last resort, only for reports where a masked term kept getting dropped:
+    # stop masking that term and let the model translate it itself. The term
+    # is recorded in bn_unmasked_terms so a reviewer can check it first.
+    {"name": "sentence_beam5_unmask_lost", "split": True, "unmask_lost": True,
+     "gen": {"num_beams": 5}},
 ]
 
 LENGTH_MIN, LENGTH_MAX = 0.4, 2.5
@@ -127,23 +132,45 @@ PH = lambda i: f" __T{i}__ "
 PH_RE = re.compile(r"_{1,2}\s*T\s*(\d+)\s*_{1,2}")
 
 
-def mask(text, terms):
-    """Replace clinical terms with placeholders. Returns (masked, {idx: bn})."""
+def term_pattern(en):
+    """Regex for a lexicon term that also matches its plural
+    (effusion -> effusions, abnormality -> abnormalities)."""
+    if en.endswith("y"):
+        return re.escape(en[:-1]) + r"(?:y|ies)"
+    return re.escape(en) + r"(?:e?s)?"
+
+
+def mask_detail(text, terms):
+    """Replace clinical terms with placeholders.
+    Returns (masked, {idx: bn}, {idx: en})."""
     if not isinstance(text, str) or not text.strip():
-        return "", {}
-    masked, mapping, idx = text, {}, 0
+        return "", {}, {}
+    masked, mapping, en_of, idx = text, {}, {}, 0
     for en, bn in terms:
-        pattern = re.compile(r"\b" + re.escape(en) + r"\b", re.IGNORECASE)
+        pattern = re.compile(r"\b" + term_pattern(en) + r"\b", re.IGNORECASE)
         if pattern.search(masked):
             masked = pattern.sub(PH(idx), masked)
             mapping[idx] = bn
+            en_of[idx] = en
             idx += 1
+    return masked, mapping, en_of
+
+
+def mask(text, terms):
+    """Replace clinical terms with placeholders. Returns (masked, {idx: bn})."""
+    masked, mapping, _ = mask_detail(text, terms)
     return masked, mapping
 
 
 def substitute(bn_text, mapping):
     """Placeholders -> Bengali terms. Repeated placeholders are dropped.
     Returns (text, n_unique_survived, n_duplicates_dropped)."""
+    out, seen, dups = substitute_detail(bn_text, mapping)
+    return out, len(seen), dups
+
+
+def substitute_detail(bn_text, mapping):
+    """Like substitute(), but returns the set of placeholder ids that survived."""
     seen, dups = set(), 0
 
     def repl(m):
@@ -158,7 +185,7 @@ def substitute(bn_text, mapping):
         return mapping[i]
 
     out = PH_RE.sub(repl, bn_text)
-    return re.sub(r"\s+", " ", out).strip(), len(seen), dups
+    return re.sub(r"\s+", " ", out).strip(), seen, dups
 
 
 def repair(bn_text, repair_terms):
@@ -166,7 +193,7 @@ def repair(bn_text, repair_terms):
     Only Latin-script matches are touched, so Bengali text is never altered."""
     out = bn_text
     for en, bn in repair_terms:
-        out = re.sub(r"(?<![A-Za-z])" + re.escape(en) + r"(?![A-Za-z])",
+        out = re.sub(r"(?<![A-Za-z])" + term_pattern(en) + r"(?![A-Za-z])",
                      bn, out, flags=re.IGNORECASE)
     return re.sub(r"\s+", " ", out).strip()
 
@@ -207,6 +234,21 @@ def negated_sentences(src):
     One Bengali verb can negate a whole list ("no X, no Y seen" ->
     "X, Y দেখা যায়নি"), so negation is checked per sentence, not per word."""
     return sum(1 for s in EN_SENT.split(src or "") if SRC_NEG.search(s))
+
+
+def negation_added(src, bn):
+    """True if the model negated a sentence that was positive in English
+    ("Cholecystectomy clips are present" -> "... ক্লিপ নেই").
+    Only checked when English and Bengali have the same number of sentences,
+    so each pair can be compared; otherwise we cannot align them safely."""
+    en_sents = [s for s in EN_SENT.split(src or "") if s.strip()]
+    bn_sents = [s for s in BN_SENT.split(nfc(bn or "")) if bn_tokens(s)]
+    if not en_sents or len(en_sents) != len(bn_sents):
+        return False
+    for e, b in zip(en_sents, bn_sents):
+        if not SRC_NEG.search(e) and any(is_bn_negation(t) for t in bn_tokens(b)):
+            return True
+    return False
 
 
 def negation_malformed(text):
@@ -257,9 +299,12 @@ def verify(src, bn, n_expected, n_survived, n_dups, max_latin):
     neg_missing = max(0, neg_src - neg_bn)
     flip = negation_flip(bn)
     malformed = negation_malformed(bn)
+    added = negation_added(src, bn)
     neg_frac = (neg_missing / neg_src) if neg_src else 0.0
-    if flip:
+    if flip or added:
         neg_frac = max(neg_frac, 1.0)
+    if added:
+        reasons.append("negation_added")
     if malformed:
         neg_frac = max(neg_frac, 0.5)
     if flip:
@@ -354,8 +399,11 @@ def translate_field(texts, uids, field, terms, repair_terms, translate,
                     strategies, max_latin, log):
     """Returns a list of result dicts, one per row."""
     n = len(texts)
-    masked, maps = zip(*[mask(t, terms) for t in texts]) if n else ([], [])
-    masked, maps = list(masked), list(maps)
+    details = [mask_detail(t, terms) for t in texts]
+    masked = [d[0] for d in details]
+    maps = [d[1] for d in details]
+    en_maps = [d[2] for d in details]
+    lost_terms = [set() for _ in range(n)]   # English terms dropped in any attempt
 
     best = [None] * n
     pending = []
@@ -365,31 +413,56 @@ def translate_field(texts, uids, field, terms, repair_terms, translate,
         else:
             best[i] = {"text": "", "reward": 1.0, "ok": True, "reasons": [],
                        "lost": 0, "latin": 0.0, "neg_src": 0, "neg_bn": 0,
-                       "dups": 0, "attempts": 0, "strategy": "", "first_try_ok": True}
+                       "dups": 0, "attempts": 0, "strategy": "", "first_try_ok": True,
+                       "unmasked": []}
 
     for k, strat in enumerate(strategies, start=1):
         if not pending:
             break
-        print(f"[{field}] attempt {k} ({strat['name']}): {len(pending)} to translate")
-        outs = run_strategy(translate, strat, [masked[i] for i in pending])
-        still = []
-        for i, raw in zip(pending, outs):
-            txt, surv, dups = substitute(nfc(raw), maps[i])
+
+        if strat.get("unmask_lost"):
+            # Only reports where a masked term kept being dropped. Re-mask
+            # without those terms (and any shorter term inside them).
+            rows = [i for i in pending if lost_terms[i]]
+            if not rows:
+                continue
+            row_masked, row_maps, unmasked = [], [], []
+            for i in rows:
+                drop = lost_terms[i]
+                keep = [t for t in terms if not any(t[0] in d for d in drop)]
+                m, mp, _ = mask_detail(texts[i], keep)
+                row_masked.append(m)
+                row_maps.append(mp)
+                unmasked.append(sorted(drop))
+        else:
+            rows = pending
+            row_masked = [masked[i] for i in rows]
+            row_maps = [maps[i] for i in rows]
+            unmasked = [[] for _ in rows]
+
+        print(f"[{field}] attempt {k} ({strat['name']}): {len(rows)} to translate")
+        outs = run_strategy(translate, strat, row_masked)
+        failed = set()
+        for i, raw, mp, um in zip(rows, outs, row_maps, unmasked):
+            txt, seen, dups = substitute_detail(nfc(raw), mp)
+            if not strat.get("unmask_lost"):
+                lost_terms[i] |= {en_maps[i][j] for j in set(mp) - seen}
             txt = repair(txt, repair_terms)
-            v = verify(texts[i], txt, len(maps[i]), surv, dups, max_latin)
+            v = verify(texts[i], txt, len(mp), len(seen), dups, max_latin)
             log.append({"uid": uids[i], "field": field, "attempt": k,
                         "strategy": strat["name"], "reward": v["reward"],
                         "ok": int(v["ok"]), "reasons": ";".join(v["reasons"])})
-            cand = {**v, "text": txt, "strategy": strat["name"]}
+            cand = {**v, "text": txt, "strategy": strat["name"], "unmasked": um}
             if v["ok"]:
                 best[i] = cand                       # reward: accept
             else:
                 if best[i] is None or v["reward"] > best[i]["reward"]:
                     best[i] = cand                   # penalty: keep best so far, retry
-                still.append(i)
+                failed.add(i)
             best[i]["attempts"] = k
             best[i]["first_try_ok"] = (k == 1 and v["ok"])
-        pending = still
+        # rows not tried this round (unmask step skips some) stay pending
+        pending = [i for i in pending if i in failed or i not in rows]
 
     return best
 
@@ -447,8 +520,8 @@ def main():
         df = df.head(args.limit).copy()
     df = df.reset_index(drop=True)
 
-    mask_terms = load_lexicon(args.lexicon, {"finding", "anatomy", "status"})
-    repair_terms = load_lexicon(args.lexicon, {"finding", "anatomy", "descriptor", "status"})
+    mask_terms = load_lexicon(args.lexicon, {"finding", "anatomy", "status", "phrase"})
+    repair_terms = load_lexicon(args.lexicon, {"finding", "anatomy", "descriptor", "status", "phrase"})
     strategies = STRATEGIES[:max(1, min(args.max_attempts, len(STRATEGIES)))]
     print(f"[lexicon] {len(mask_terms)} terms masked, {len(repair_terms)} used for repair")
     print(f"[data] {len(df)} studies, up to {len(strategies)} attempts each")
@@ -480,6 +553,8 @@ def main():
     df["bn_neg_src"] = [f["neg_src"] + i["neg_src"] for f, i in pairs]
     df["bn_neg_bn"] = [f["neg_bn"] + i["neg_bn"] for f, i in pairs]
     df["bn_latin_ratio"] = df["report_full_bn"].map(latin_ratio).round(3)
+    df["bn_unmasked_terms"] = [";".join(sorted(set(f.get("unmasked", [])) | set(i.get("unmasked", []))))
+                               for f, i in pairs]
     df["bn_qa_ok"] = (df["bn_status"] == "accepted").astype(int)
     first_ok = [int(f["first_try_ok"] and i["first_try_ok"]) for f, i in pairs]
 
@@ -501,6 +576,8 @@ def main():
     print(f"passed on first attempt      : {n_first}  ({100*n_first/n:.1f}%)")
     print(f"passed after retries         : {n_final}  ({100*n_final/n:.1f}%)")
     print(f"needs review (all failed)    : {len(review)}  ({100*len(review)/n:.1f}%)")
+    n_unm = int(((df.bn_status == "accepted") & (df.bn_unmasked_terms != "")).sum())
+    print(f"  of which a term was unmasked: {n_unm}  (check these first)")
     print(f"mean reward                  : {df['bn_reward'].mean():.3f}")
     print("accepted at attempt          : "
           + ", ".join(f"#{k}: {attempts_hist[k]}" for k in sorted(attempts_hist)))

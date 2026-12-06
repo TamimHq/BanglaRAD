@@ -16,8 +16,8 @@ sys.path.insert(0, os.path.join(HERE, "..", "data"))
 import translate_reports as tr  # noqa: E402
 
 LEX = os.path.join(HERE, "..", "data", "lexicon", "bn_radiology_terms.csv")
-MASK = tr.load_lexicon(LEX, {"finding", "anatomy", "status"})
-REPAIR = tr.load_lexicon(LEX, {"finding", "anatomy", "descriptor", "status"})
+MASK = tr.load_lexicon(LEX, {"finding", "anatomy", "status", "phrase"})
+REPAIR = tr.load_lexicon(LEX, {"finding", "anatomy", "descriptor", "status", "phrase"})
 
 
 def check(name, cond):
@@ -183,6 +183,64 @@ def test_meaning_errors_are_masked():
     check("uid 36: unremarkable -> স্বাভাবিক, never অসাধারণ", "স্বাভাবিক" in out and "অসাধারণ" not in out)
 
 
+# ----------------------------------------------------------------- fixes from third real run
+def test_real_run_3_cases():
+    # uid 5/12/17 impression: the adjective placeholder was dropped. The whole
+    # phrase is now one placeholder, so the impression is a simple "No __T0__."
+    m, mp = tr.mask("No acute cardiopulmonary abnormality.", MASK)
+    check("impression phrase masked as ONE placeholder", len(mp) == 1 and m.strip().startswith("No"))
+    out, surv, _ = tr.substitute("কোনো __T0__ নেই।", mp)
+    check("impression keeps 'cardiopulmonary'", "কার্ডিওপালমোনারি" in out and surv == 1)
+
+    # uid 17: plural leaked as English ("pleural effusions")
+    m, mp = tr.mask("No pleural effusions.", MASK)
+    check("plural 'effusions' is masked", len(mp) == 1)
+    m, mp = tr.mask("No suspicious pulmonary opacities.", MASK)
+    check("plural 'opacities' (y -> ies) is masked", len(mp) == 1)
+    check("repair fixes leaked plural",
+          "effusions" not in tr.repair("pleural effusions নেই।", REPAIR))
+
+    # uid 5: "Cholecystectomy clips are present" -> "... ক্লিপ নেই" (negation ADDED)
+    v = tr.verify("There is no pneumothorax. Cholecystectomy clips are present.",
+                  "নিউমোথোরাক্স নেই। কোলেসিস্টেকটমি ক্লিপ নেই।", 0, 0, 0, 0.10)
+    check("uid 5: added negation on a positive finding is flagged", "negation_added" in v["reasons"])
+    v = tr.verify("There is no pneumothorax. Cholecystectomy clips are present.",
+                  "নিউমোথোরাক্স নেই। কোলেসিস্টেকটমি ক্লিপ রয়েছে।", 0, 0, 0, 0.10)
+    check("correct version of uid 5 passes", v["ok"])
+
+    # uid 6 / 18: negation verb genuinely missing -> must still fail
+    v = tr.verify("No pneumothorax or large pleural effusion.",
+                  "কোন নিউমোথোরাক্স বা বড় প্লুরাল ইফিউশন .", 0, 0, 0, 0.10)
+    check("uid 6: 'কোন X বা Y' with no verb is flagged", "negation_missing" in v["reasons"])
+
+    # uid 5: pulmonary vasculature must not become 'nervous system'
+    m, mp = tr.mask("The pulmonary vasculature is within normal limits.", MASK)
+    out, _, _ = tr.substitute(m, mp)
+    check("pulmonary vasculature pinned to lexicon", "স্নায়ুতন্ত্র" not in out and "ভাস্কুলেচার" in out)
+
+
+def test_unmask_fallback():
+    """A translator that always drops placeholder 0: the first 4 strategies
+    fail with lost_term, then the 5th stops masking that term and succeeds."""
+    def drops_t0(texts, gen):
+        outs = []
+        for t in texts:
+            keep = [p for p in tr.PH_RE.findall(t) if p != "0"]
+            body = " ".join(f"__T{p}__" for p in keep) or "তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা"
+            outs.append(("কোনো " + body + " নেই।") if "no" in t.lower().split() else body + "।")
+        return outs
+    log = []
+    res = tr.translate_field(["No acute cardiopulmonary abnormality."], [1], "impression",
+                             MASK, REPAIR, drops_t0, tr.STRATEGIES, 0.10, log)
+    r = res[0]
+    check("fallback accepted the report on the last attempt",
+          r["ok"] and r["attempts"] == len(tr.STRATEGIES))
+    check("the dropped term is recorded as unmasked",
+          "acute cardiopulmonary abnormality" in r["unmasked"])
+    check("first four attempts were logged as lost_term",
+          all("lost_term" in e["reasons"] for e in log[:4]))
+
+
 if __name__ == "__main__":
     test_verifier()
     test_repair()
@@ -193,4 +251,6 @@ if __name__ == "__main__":
     test_verb_suffix_negation()
     test_real_run_2_cases()
     test_meaning_errors_are_masked()
+    test_real_run_3_cases()
+    test_unmask_fallback()
     print("\nall tests passed")

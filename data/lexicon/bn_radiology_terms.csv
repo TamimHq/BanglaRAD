@@ -91,3 +91,21 @@ S01,unremarkable,status,স্বাভাবিক,আনরিমার্ক�
 S02,within normal limits,status,স্বাভাবিক সীমার মধ্যে,উইদিন নরমাল লিমিটস,translation,,
 S03,normally inflated,status,স্বাভাবিকভাবে স্ফীত,নরমালি ইনফ্লেটেড,translation,,MT rendered as সাধারণত ... উঁচু হয় (usually rises)
 S04,borderline,status,সীমারেখায়,বর্ডারলাইন,transliteration,,MT rendered as সীমান্তসীমা (border-border)
+P01,acute cardiopulmonary abnormality,phrase,তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা,তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা,translation,,most common impression; masking the adjective alone made MT drop it
+P02,acute cardiopulmonary disease,phrase,তীব্র কার্ডিওপালমোনারি রোগ,তীব্র কার্ডিওপালমোনারি রোগ,translation,,
+P03,acute cardiopulmonary process,phrase,তীব্র কার্ডিওপালমোনারি প্রক্রিয়া,তীব্র কার্ডিওপালমোনারি প্রক্রিয়া,translation,,
+P04,acute cardiopulmonary finding,phrase,তীব্র কার্ডিওপালমোনারি ফাইন্ডিং,তীব্র কার্ডিওপালমোনারি ফাইন্ডিং,translation,,
+P05,acute pulmonary disease,phrase,তীব্র ফুসফুসের রোগ,তীব্র ফুসফুসের রোগ,translation,,
+P06,acute bony abnormality,phrase,তীব্র হাড়ের অস্বাভাবিকতা,তীব্র হাড়ের অস্বাভাবিকতা,translation,,
+P07,acute bone abnormality,phrase,তীব্র হাড়ের অস্বাভাবিকতা,তীব্র হাড়ের অস্বাভাবিকতা,translation,,
+P08,acute osseous abnormality,phrase,তীব্র অস্থির অস্বাভাবিকতা,তীব্র অস্থির অস্বাভাবিকতা,translation,,
+P09,mediastinal contour,phrase,মিডিয়াস্টিনাল কনট্যুর,মিডিয়াস্টিনাল কনট্যুর,transliteration,,
+P10,mediastinal silhouette,phrase,মিডিয়াস্টিনাল সিলুয়েট,মিডিয়াস্টিনাল সিলুয়েট,transliteration,,
+P11,hilar contour,phrase,হাইলার কনট্যুর,হাইলার কনট্যুর,transliteration,,
+P12,pulmonary vasculature,phrase,ফুসফুসীয় রক্তনালী,পালমোনারি ভাস্কুলেচার,transliteration,,MT rendered as ফুসফুসের স্নায়ুতন্ত্র (pulmonary nervous system)
+P13,pleural thickening,phrase,প্লুরা পুরু হওয়া,প্লুরাল থিকেনিং,transliteration,,thickening leaked as English
+P14,cholecystectomy clip,phrase,কোলেসিস্টেকটমি ক্লিপ,কোলেসিস্টেকটমি ক্লিপ,transliteration,,
+P15,airspace consolidation,phrase,এয়ারস্পেস কনসোলিডেশন,এয়ারস্পেস কনসোলিডেশন,transliteration,,
+P16,pulmonary opacity,phrase,ফুসফুসের অস্বচ্ছতা,পালমোনারি অপাসিটি,transliteration,,
+F39,hyperexpanded,finding,অতিপ্রসারিত,হাইপারএক্সপ্যান্ডেড,transliteration,,
+D18,biapical,descriptor,উভয় শীর্ষে,বাইএপিক্যাল,translation,,leaked as বিয়াপিকাল
