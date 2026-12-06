@@ -33,10 +33,10 @@ def test_verifier():
     check("good translation passes", good["ok"] and good["reward"] == 1.0)
 
     flipped = tr.verify(src, "না পালমোনারি ইডিমা আছে।", 1, 1, 0, 0.10)
-    check("'না ... আছে' flagged as negation", "negation" in flipped["reasons"])
+    check("'না ... আছে' flagged as negation flip", "negation_flip" in flipped["reasons"])
 
     missing = tr.verify(src, "পালমোনারি ইডিমা আছে।", 1, 1, 0, 0.10)
-    check("missing negation flagged", "negation" in missing["reasons"])
+    check("missing negation flagged", "negation_missing" in missing["reasons"])
 
     lost = tr.verify(src, "কোনো নেই।", 1, 0, 0, 0.10)
     check("lost clinical term flagged", "lost_term" in lost["reasons"])
@@ -122,10 +122,31 @@ def test_best_effort_when_all_fail():
     check("result flagged for review, not accepted", not res[0]["ok"])
 
 
+# ----------------------------------------------------------------- fixes from first real run
+def test_mangled_placeholder_recovered():
+    # Real NLLB output from the Kaggle run: "__T1__" came back as "_ T1__".
+    out, surv, dups = tr.substitute("পরিষ্কার _ T1__ . নীচে ।", {1: "ফুসফুস"})
+    check("mangled placeholder '_ T1__' is still substituted", "ফুসফুস" in out and surv == 1)
+    check("no raw placeholder left in output", "T1" not in out and "_" not in out)
+    out2, surv2, _ = tr.substitute("কোনো __ T 0 __ নেই", {0: "প্লুরাল ইফিউশন"})
+    check("spaced placeholder '__ T 0 __' is substituted", surv2 == 1 and "প্লুরাল ইফিউশন" in out2)
+
+
+def test_verb_suffix_negation():
+    v = tr.verify("No pleural effusion is seen.", "প্লুরাল ইফিউশন দেখা যায়নি।", 0, 0, 0, 0.10)
+    check("negation as verb suffix (যায়নি) is recognised", v["ok"])
+    v2 = tr.verify("Pneumothorax is not identified.", "নিউমোথোরাক্স পাওয়া যায়নি।", 0, 0, 0, 0.10)
+    check("'not identified' -> পাওয়া যায়নি passes", v2["ok"])
+    v3 = tr.verify("No pleural effusion.", "প্লুরাল ইফিউশন দেখা যায়।", 0, 0, 0, 0.10)
+    check("affirmative verb (যায়) without -নি still fails", "negation_missing" in v3["reasons"])
+
+
 if __name__ == "__main__":
     test_verifier()
     test_repair()
     test_loop_retries_until_good()
     test_loop_stops_when_first_attempt_passes()
     test_best_effort_when_all_fail()
+    test_mangled_placeholder_recovered()
+    test_verb_suffix_negation()
     print("\nall tests passed")

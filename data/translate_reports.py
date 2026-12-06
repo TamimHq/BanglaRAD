@@ -121,7 +121,9 @@ def nfc(s):
 # Mask / substitute / repair
 # --------------------------------------------------------------------------- #
 PH = lambda i: f" __T{i}__ "
-PH_RE = re.compile(r"__T(\d+)__")
+# The MT model sometimes mangles placeholders ("__T1__" -> "_ T1__", "__ T 1 __").
+# Match any of those forms so a term the model kept is not counted as lost.
+PH_RE = re.compile(r"_{1,2}\s*T\s*(\d+)\s*_{1,2}")
 
 
 def mask(text, terms):
@@ -179,6 +181,15 @@ BN_SENT = re.compile(r"[।.!?]+")
 LATIN_WORD = re.compile(r"[A-Za-z]{2,}")
 
 
+NEG_SUFFIX = nfc("নি")   # verb negation suffix: দেখা যায়নি, হয়নি, পাওয়া যায়নি
+
+
+def is_bn_negation(tok):
+    """Standalone negation word, or a verb carrying the negative suffix -নি."""
+    tok = nfc(tok)
+    return tok in BN_NEG or (len(tok) > 2 and tok.endswith(NEG_SUFFIX))
+
+
 def bn_tokens(text):
     return [t for t in BN_SPLIT.split(nfc(text)) if t]
 
@@ -212,14 +223,16 @@ def verify(src, bn, n_expected, n_survived, n_dups, max_latin):
         reasons.append("lost_term")
 
     neg_src = len(SRC_NEG.findall(src or ""))
-    neg_bn = sum(1 for t in bn_tokens(bn) if t in BN_NEG)
+    neg_bn = sum(1 for t in bn_tokens(bn) if is_bn_negation(t))
     neg_missing = max(0, neg_src - neg_bn)
     flip = negation_flip(bn)
     neg_frac = (neg_missing / neg_src) if neg_src else 0.0
     if flip:
         neg_frac = max(neg_frac, 1.0)
-    if neg_missing or flip:
-        reasons.append("negation")
+    if flip:
+        reasons.append("negation_flip")
+    if neg_missing:
+        reasons.append("negation_missing")
 
     lat = latin_ratio(bn)
     if lat > max_latin:
@@ -347,6 +360,22 @@ def translate_field(texts, uids, field, terms, repair_terms, translate,
 
 
 # --------------------------------------------------------------------------- #
+def print_row(r, full=False):
+    """Print one report: findings, and for review rows the impression too,
+    since a failure can come from either field."""
+    cut = None if full else 160
+    print("-" * 68)
+    print(f"[uid {r['uid']} | {r['bn_status']}, reward {r['bn_reward']}, "
+          f"attempts {r['bn_attempts']}"
+          + (f" | {r['bn_fail_reasons']}" if r["bn_fail_reasons"] else "") + "]")
+    print("EN findings  :", str(r["findings"])[:cut])
+    print("BN findings  :", str(r["findings_bn"])[:cut])
+    if full and str(r.get("impression", "")).strip() not in ("", "nan"):
+        print("EN impression:", str(r["impression"]))
+        print("BN impression:", str(r["impression_bn"]))
+
+
+# --------------------------------------------------------------------------- #
 def main():
     ap = argparse.ArgumentParser()
     default_dir = ("/kaggle/working/iu_xray_processed"
@@ -364,6 +393,8 @@ def main():
     ap.add_argument("--max-latin", type=float, default=0.10,
                     help="Max share of English words before a translation fails.")
     ap.add_argument("--limit", type=int, default=None, help="Smoke-test on first N rows.")
+    ap.add_argument("--show-review", type=int, default=5,
+                    help="How many needs_review reports to print in full.")
     ap.add_argument("--device", default=None, help="cuda / cpu (auto if unset).")
     args, _ = ap.parse_known_args()
 
@@ -445,17 +476,15 @@ def main():
     print(f"attempt log                  : {args.log}")
     print("-" * 68)
 
-    print("\nSAMPLES:")
-    show = list(df.head(2).index)
+    print("\nSAMPLES (first accepted):")
+    accepted = df[df.bn_status == "accepted"]
+    for idx in list(accepted.index[:1]):
+        print_row(df.loc[idx])
+
     if len(review):
-        show.append(review.index[0])
-    for idx in show:
-        r = df.loc[idx]
-        print("-" * 68)
-        print(f"[{r['bn_status']}, reward {r['bn_reward']}, attempts {r['bn_attempts']}"
-              + (f", {r['bn_fail_reasons']}" if r["bn_fail_reasons"] else "") + "]")
-        print("EN:", str(r["findings"])[:160])
-        print("BN:", str(r["findings_bn"])[:160])
+        print(f"\nNEEDS REVIEW (first {min(args.show_review, len(review))} of {len(review)}):")
+        for idx in list(review.index[:args.show_review]):
+            print_row(df.loc[idx], full=True)
     print("=" * 68)
     print("\nThe verifier only catches what it checks. Have a clinician review a")
     print("stratified sample, including some 'accepted' reports, before training.\n")
