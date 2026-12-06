@@ -2,86 +2,95 @@
 """
 translate_reports.py
 ====================
-Build the Bengali report corpus for BanglaRAD from the English IU X-ray
-reports in manifest.csv, using a MASK -> TRANSLATE -> SUBSTITUTE pipeline.
+English -> Bengali radiology report translation for BanglaRAD, with a
+SELF-VERIFYING RETRY LOOP.
 
-Why not just machine-translate the reports?
--------------------------------------------
-A neural MT model will happily turn "pleural effusion" into an inconsistent
-or wrong Bengali phrase, and it does so differently every time. Clinical
-correctness depends on these terms being rendered EXACTLY and CONSISTENTLY.
-So we:
+For every report field (findings, impression):
 
-  1. MASK   : find every controlled term from the lexicon in the English
-              report and replace it with a neutral placeholder the MT model
-              will pass through untouched  ("pleural effusion" -> " __T2__ ").
-  2. TRANSLATE: machine-translate the masked English -> Bengali (NLLB-200).
-  3. SUBSTITUTE: replace each placeholder with the lexicon's agreed Bengali
-              rendering (translation or transliteration, per `preferred_form`).
+    mask -> translate (strategy k) -> substitute -> repair -> VERIFY
+                 ^                                              |
+                 |            fail (penalty): try k+1           |
+                 +----------------------------------------------+
+    pass (reward)          -> accept
+    all strategies failed  -> keep the best-scoring attempt, flag for review
 
-The surrounding prose is translated fluently; the clinical vocabulary is
-pinned to the verified lexicon. This makes the corpus reproducible and the
-terminology auditable -- which is the whole point of contribution (2).
+Pipeline steps
+--------------
+mask       : clinical terms (finding/anatomy rows of the lexicon) are replaced
+             by placeholders so the MT model cannot mistranslate them.
+translate  : NLLB-200, eng_Latn -> ben_Beng.
+substitute : placeholders -> verified Bengali terms (duplicates dropped).
+repair     : any English word left in the output that matches a lexicon term
+             (finding/anatomy/descriptor) is replaced with its Bengali form.
+             Negation words are never touched -- MT places them correctly.
 
-QA
---
-The script reports, per run, how many placeholders survived the round trip.
-If MT corrupts placeholders, that number drops and you must harden the
-placeholder format before trusting the corpus. DO NOT skip the QA line.
+Verifier (hard gates -- any failure triggers a retry)
+-----------------------------------------------------
+lost_term     : a masked clinical term did not come back   (finding dropped)
+negation      : source negations missing, or "না ... আছে" (finding flipped)
+english_leak  : share of English words > --max-latin
+length        : Bengali/English word ratio outside [0.4, 2.5] (cut off or looping)
 
-Inputs
-------
-  manifest.csv                 (from prepare_iu_xray.py)
-  lexicon/bn_radiology_terms.csv (the controlled lexicon)
+Reward (ranks attempts; 1.0 = perfect)
+--------------------------------------
+    1 - 0.5*lost_frac - 0.4*negation_missing_frac - 1.0*latin_ratio
+      - 0.2*length_bad - 0.05*duplicates_dropped
 
-Output
-------
-  manifest_bn.csv  = manifest + findings_bn, impression_bn, report_full_bn,
-                     plus per-row placeholder-survival counts.
+What this is and is not
+-----------------------
+This is verify-and-retry (best-of-N with a verifier). The MT model's weights
+are NOT updated; the reward only chooses between attempts. The verifier
+catches the failure modes it checks for and nothing else: a fluent but wrong
+translation of a term outside the lexicon will pass. A clinician still needs
+to review a stratified sample.
 
-Usage (Kaggle GPU recommended)
-------------------------------
-  pip install transformers sentencepiece torch --quiet
-  python translate_reports.py --limit 50      # smoke test first!
-  python translate_reports.py                 # full corpus
+Usage (Kaggle GPU)
+------------------
+    pip install -q transformers sentencepiece
+    python translate_reports.py --limit 50     # smoke test
+    python translate_reports.py                # full corpus
 
-Notes
------
-* Default model: facebook/nllb-200-distilled-600M (free, offline, eng_Latn->ben_Beng).
-* Always run --limit 50 first and eyeball the output before the full pass.
-* This produces a MACHINE-TRANSLATED corpus. It is a NOISY baseline that
-  still requires human verification on a stratified sample before use.
+Outputs
+-------
+manifest_bn.csv       manifest + Bengali text + per-report QA columns
+bn_attempt_log.csv    every attempt with its reward and failure reasons
 """
 
 import argparse
 import os
 import re
 import sys
+import unicodedata
+from collections import Counter
 
 import pandas as pd
 
 
 # --------------------------------------------------------------------------- #
-# Placeholder handling
+# Retry strategies, tried in order. Only reports that fail are retried.
 # --------------------------------------------------------------------------- #
-# Placeholders must (a) be unique, (b) survive subword tokenization and MT.
-# Underscores + caps digits tend to pass through NLLB intact. The QA step
-# verifies this empirically per run -- do not assume, check.
-PH = lambda i: f" __T{i}__ "
-PH_RE = re.compile(r"__T(\d+)__")
+STRATEGIES = [
+    {"name": "beam4", "split": False,
+     "gen": {"num_beams": 4}},
+    {"name": "beam8_norepeat", "split": False,
+     "gen": {"num_beams": 8, "no_repeat_ngram_size": 3, "repetition_penalty": 1.2}},
+    {"name": "sentence_beam5", "split": True,
+     "gen": {"num_beams": 5}},
+    {"name": "sentence_beam8_norepeat", "split": True,
+     "gen": {"num_beams": 8, "no_repeat_ngram_size": 3, "repetition_penalty": 1.2}},
+]
+
+LENGTH_MIN, LENGTH_MAX = 0.4, 2.5
 
 
-def load_lexicon(path, mask_categories):
-    """Return terms (en_lower, bn) to MASK, sorted longest-first.
-
-    Only rows whose `category` is in mask_categories are masked. Negation and
-    descriptor terms are deliberately NOT masked: Bengali negation moves to the
-    end of the clause ("no X" -> "X নেই"), so masking "no" as a fixed token
-    strands it at the front and can flip a finding's meaning. The MT model
-    handles negation and common descriptors correctly in context; the negation
-    rows in the lexicon are for the labeler, not the translator."""
+# --------------------------------------------------------------------------- #
+# Lexicon
+# --------------------------------------------------------------------------- #
+def load_lexicon(path, categories):
+    """Return (en_lower, bn) pairs for rows whose category is in `categories`,
+    longest English term first (so 'pleural effusion' wins over 'effusion')."""
     lex = pd.read_csv(path)
-    needed = {"id", "english_term", "category", "bn_translation",
+    needed = {"english_term", "category", "bn_translation",
               "bn_transliteration", "preferred_form"}
     missing = needed - set(lex.columns)
     if missing:
@@ -89,32 +98,38 @@ def load_lexicon(path, mask_categories):
 
     terms = []
     for _, r in lex.iterrows():
-        cat = str(r["category"]).strip().lower()
-        if cat not in mask_categories:
+        if str(r["category"]).strip().lower() not in categories:
             continue
         en = str(r["english_term"]).strip()
-        if not en:
+        if not en or en == "nan":
             continue
         pref = str(r["preferred_form"]).strip().lower()
         bn = str(r["bn_transliteration"] if pref == "transliteration"
                  else r["bn_translation"]).strip()
         if not bn or bn == "nan":
             bn = str(r["bn_translation"]).strip()
-        terms.append((en.lower(), bn))
-    # longest english term first to avoid partial-overlap masking
+        terms.append((en.lower(), nfc(bn)))
     terms.sort(key=lambda t: -len(t[0]))
     return terms
 
 
+def nfc(s):
+    return unicodedata.normalize("NFC", s) if isinstance(s, str) else s
+
+
+# --------------------------------------------------------------------------- #
+# Mask / substitute / repair
+# --------------------------------------------------------------------------- #
+PH = lambda i: f" __T{i}__ "
+PH_RE = re.compile(r"__T(\d+)__")
+
+
 def mask(text, terms):
-    """Replace lexicon terms with placeholders. Returns (masked_text, {idx: bn})."""
+    """Replace clinical terms with placeholders. Returns (masked, {idx: bn})."""
     if not isinstance(text, str) or not text.strip():
         return "", {}
-    masked = text
-    mapping = {}
-    idx = 0
+    masked, mapping, idx = text, {}, 0
     for en, bn in terms:
-        # word-boundary, case-insensitive
         pattern = re.compile(r"\b" + re.escape(en) + r"\b", re.IGNORECASE)
         if pattern.search(masked):
             masked = pattern.sub(PH(idx), masked)
@@ -124,48 +139,121 @@ def mask(text, terms):
 
 
 def substitute(bn_text, mapping):
-    """Replace placeholders with Bengali terms, dropping duplicate emissions.
-
-    NLLB's beam search sometimes emits the same placeholder twice, which would
-    print a clinical term twice. Only the first occurrence of each placeholder
-    id is substituted; repeats are dropped.
+    """Placeholders -> Bengali terms. Repeated placeholders are dropped.
     Returns (text, n_unique_survived, n_duplicates_dropped)."""
-    seen = set()
-    dups = 0
+    seen, dups = set(), 0
 
     def repl(m):
         nonlocal dups
         i = int(m.group(1))
         if i not in mapping:
-            return ""            # mangled / unknown placeholder -> drop
+            return ""
         if i in seen:
             dups += 1
-            return ""            # MT duplicated this placeholder -> drop repeat
+            return ""
         seen.add(i)
         return mapping[i]
 
     out = PH_RE.sub(repl, bn_text)
-    out = re.sub(r"\s+", " ", out).strip()
-    return out, len(seen), dups
+    return re.sub(r"\s+", " ", out).strip(), len(seen), dups
 
 
-_LATIN_WORD = re.compile(r"[A-Za-z]{2,}")
-_ANY_WORD = re.compile(r"\w+", re.UNICODE)
-
-
-def latin_ratio(text):
-    """Share of words in a Bengali output that are still Latin script."""
-    if not isinstance(text, str) or not text.strip():
-        return 0.0
-    words = _ANY_WORD.findall(text)
-    if not words:
-        return 0.0
-    return len(_LATIN_WORD.findall(text)) / len(words)
+def repair(bn_text, repair_terms):
+    """Replace English words the MT model left untranslated with lexicon Bengali.
+    Only Latin-script matches are touched, so Bengali text is never altered."""
+    out = bn_text
+    for en, bn in repair_terms:
+        out = re.sub(r"(?<![A-Za-z])" + re.escape(en) + r"(?![A-Za-z])",
+                     bn, out, flags=re.IGNORECASE)
+    return re.sub(r"\s+", " ", out).strip()
 
 
 # --------------------------------------------------------------------------- #
-def build_translator(model_name, device, batch_size):
-    """Return a function: list[str] -> list[str] (eng_Latn -> ben_Beng)."""
+# Verifier
+# --------------------------------------------------------------------------- #
+SRC_NEG = re.compile(r"\b(no|not|without|negative for|free of|absent|neither|nor)\b",
+                     re.IGNORECASE)
+BN_NEG = {nfc(w) for w in ("নেই", "না", "নয়", "নাই", "অনুপস্থিত", "ছাড়া", "মুক্ত", "নেতিবাচক")}
+BN_SPLIT = re.compile(r"[\s।,.;:!?()\-]+")
+BN_SENT = re.compile(r"[।.!?]+")
+LATIN_WORD = re.compile(r"[A-Za-z]{2,}")
+
+
+def bn_tokens(text):
+    return [t for t in BN_SPLIT.split(nfc(text)) if t]
+
+
+def latin_ratio(text):
+    if not isinstance(text, str) or not text.strip():
+        return 0.0
+    toks = bn_tokens(text)
+    if not toks:
+        return 0.0
+    return sum(1 for t in toks if LATIN_WORD.fullmatch(t)) / len(toks)
+
+
+def negation_flip(text):
+    """True if any Bengali sentence has 'না' together with 'আছে' (no ... there is)."""
+    na, ache = nfc("না"), nfc("আছে")
+    for sent in BN_SENT.split(nfc(text)):
+        toks = bn_tokens(sent)
+        if na in toks and ache in toks:
+            return True
+    return False
+
+
+def verify(src, bn, n_expected, n_survived, n_dups, max_latin):
+    """Score one translation. Returns dict with reward, ok, reasons, and details."""
+    reasons = []
+
+    lost = max(0, n_expected - n_survived)
+    lost_frac = lost / n_expected if n_expected else 0.0
+    if lost:
+        reasons.append("lost_term")
+
+    neg_src = len(SRC_NEG.findall(src or ""))
+    neg_bn = sum(1 for t in bn_tokens(bn) if t in BN_NEG)
+    neg_missing = max(0, neg_src - neg_bn)
+    flip = negation_flip(bn)
+    neg_frac = (neg_missing / neg_src) if neg_src else 0.0
+    if flip:
+        neg_frac = max(neg_frac, 1.0)
+    if neg_missing or flip:
+        reasons.append("negation")
+
+    lat = latin_ratio(bn)
+    if lat > max_latin:
+        reasons.append("english_leak")
+
+    src_words = len((src or "").split())
+    bn_words = len(bn_tokens(bn))
+    ratio = (bn_words / src_words) if src_words else 1.0
+    length_bad = not (LENGTH_MIN <= ratio <= LENGTH_MAX)
+    if length_bad:
+        reasons.append("length")
+
+    reward = (1.0 - 0.5 * lost_frac - 0.4 * neg_frac - 1.0 * lat
+              - 0.2 * length_bad - 0.05 * n_dups)
+    return {
+        "reward": round(max(0.0, reward), 4),
+        "ok": not reasons,
+        "reasons": reasons,
+        "lost": lost,
+        "latin": round(lat, 3),
+        "neg_src": neg_src,
+        "neg_bn": neg_bn,
+        "dups": n_dups,
+    }
+
+
+# --------------------------------------------------------------------------- #
+# Translator
+# --------------------------------------------------------------------------- #
+SENT_SPLIT = re.compile(r"(?<=[.!?])\s+")
+
+
+def build_translator(model_name, device, batch_size, max_len):
+    """Return translate(texts, gen_kwargs) -> list[str]  (eng_Latn -> ben_Beng)."""
     import torch
     from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
@@ -175,18 +263,87 @@ def build_translator(model_name, device, batch_size):
     bos = tok.convert_tokens_to_ids("ben_Beng")
 
     @torch.inference_mode()
-    def translate(texts):
-        out = []
-        for i in range(0, len(texts), batch_size):
-            chunk = texts[i:i + batch_size]
+    def translate(texts, gen_kwargs):
+        out = [""] * len(texts)
+        idx = [i for i, t in enumerate(texts) if t and t.strip()]
+        todo = [texts[i] for i in idx]
+        res = []
+        for s in range(0, len(todo), batch_size):
+            chunk = todo[s:s + batch_size]
             enc = tok(chunk, return_tensors="pt", padding=True,
-                      truncation=True, max_length=256).to(device)
+                      truncation=True, max_length=max_len).to(device)
             gen = model.generate(**enc, forced_bos_token_id=bos,
-                                 max_length=256, num_beams=4)
-            out.extend(tok.batch_decode(gen, skip_special_tokens=True))
+                                 max_length=max_len, **gen_kwargs)
+            res.extend(tok.batch_decode(gen, skip_special_tokens=True))
+        for i, r in zip(idx, res):
+            out[i] = r
         return out
 
     return translate
+
+
+def run_strategy(translate, strategy, texts):
+    """Translate texts with one strategy (whole text or sentence by sentence)."""
+    if not strategy["split"]:
+        return translate(texts, strategy["gen"])
+    flat, owner = [], []
+    for i, t in enumerate(texts):
+        for sent in SENT_SPLIT.split(t.strip()) if t and t.strip() else []:
+            if sent.strip():
+                flat.append(sent.strip())
+                owner.append(i)
+    outs = translate(flat, strategy["gen"]) if flat else []
+    joined = [[] for _ in texts]
+    for i, o in zip(owner, outs):
+        joined[i].append(o)
+    return [" ".join(parts) for parts in joined]
+
+
+# --------------------------------------------------------------------------- #
+# Self-verifying loop for one field
+# --------------------------------------------------------------------------- #
+def translate_field(texts, uids, field, terms, repair_terms, translate,
+                    strategies, max_latin, log):
+    """Returns a list of result dicts, one per row."""
+    n = len(texts)
+    masked, maps = zip(*[mask(t, terms) for t in texts]) if n else ([], [])
+    masked, maps = list(masked), list(maps)
+
+    best = [None] * n
+    pending = []
+    for i, t in enumerate(texts):
+        if isinstance(t, str) and t.strip():
+            pending.append(i)
+        else:
+            best[i] = {"text": "", "reward": 1.0, "ok": True, "reasons": [],
+                       "lost": 0, "latin": 0.0, "neg_src": 0, "neg_bn": 0,
+                       "dups": 0, "attempts": 0, "strategy": "", "first_try_ok": True}
+
+    for k, strat in enumerate(strategies, start=1):
+        if not pending:
+            break
+        print(f"[{field}] attempt {k} ({strat['name']}): {len(pending)} to translate")
+        outs = run_strategy(translate, strat, [masked[i] for i in pending])
+        still = []
+        for i, raw in zip(pending, outs):
+            txt, surv, dups = substitute(nfc(raw), maps[i])
+            txt = repair(txt, repair_terms)
+            v = verify(texts[i], txt, len(maps[i]), surv, dups, max_latin)
+            log.append({"uid": uids[i], "field": field, "attempt": k,
+                        "strategy": strat["name"], "reward": v["reward"],
+                        "ok": int(v["ok"]), "reasons": ";".join(v["reasons"])})
+            cand = {**v, "text": txt, "strategy": strat["name"]}
+            if v["ok"]:
+                best[i] = cand                       # reward: accept
+            else:
+                if best[i] is None or v["reward"] > best[i]["reward"]:
+                    best[i] = cand                   # penalty: keep best so far, retry
+                still.append(i)
+            best[i]["attempts"] = k
+            best[i]["first_try_ok"] = (k == 1 and v["ok"])
+        pending = still
+
+    return best
 
 
 # --------------------------------------------------------------------------- #
@@ -198,17 +355,17 @@ def main():
     ap.add_argument("--manifest", default=os.path.join(default_dir, "manifest.csv"))
     ap.add_argument("--lexicon", default=os.path.join(here, "lexicon", "bn_radiology_terms.csv"))
     ap.add_argument("--out", default=os.path.join(default_dir, "manifest_bn.csv"))
+    ap.add_argument("--log", default=os.path.join(default_dir, "bn_attempt_log.csv"))
     ap.add_argument("--model", default="facebook/nllb-200-distilled-600M")
     ap.add_argument("--batch-size", type=int, default=16)
-    ap.add_argument("--limit", type=int, default=None, help="Smoke-test on first N rows.")
-    ap.add_argument("--mask-categories", default="finding,anatomy",
-                    help="Comma-separated lexicon categories to MASK. Negation and "
-                         "descriptor are left to MT on purpose (see load_lexicon).")
+    ap.add_argument("--max-len", type=int, default=256)
+    ap.add_argument("--max-attempts", type=int, default=len(STRATEGIES),
+                    help=f"How many strategies to try (1..{len(STRATEGIES)}).")
     ap.add_argument("--max-latin", type=float, default=0.10,
-                    help="Max share of Latin-script words before a report fails QA.")
+                    help="Max share of English words before a translation fails.")
+    ap.add_argument("--limit", type=int, default=None, help="Smoke-test on first N rows.")
     ap.add_argument("--device", default=None, help="cuda / cpu (auto if unset).")
     args, _ = ap.parse_known_args()
-    mask_categories = {c.strip().lower() for c in args.mask_categories.split(",") if c.strip()}
 
     for p in (args.manifest, args.lexicon):
         if not os.path.isfile(p):
@@ -222,84 +379,86 @@ def main():
     df = pd.read_csv(args.manifest)
     if args.limit:
         df = df.head(args.limit).copy()
-    terms = load_lexicon(args.lexicon, mask_categories)
-    print(f"[lexicon] {len(terms)} terms to mask "
-          f"(categories: {', '.join(sorted(mask_categories))})")
-    print(f"[data] translating {len(df)} studies")
+    df = df.reset_index(drop=True)
 
-    translate = build_translator(args.model, device, args.batch_size)
+    mask_terms = load_lexicon(args.lexicon, {"finding", "anatomy"})
+    repair_terms = load_lexicon(args.lexicon, {"finding", "anatomy", "descriptor"})
+    strategies = STRATEGIES[:max(1, min(args.max_attempts, len(STRATEGIES)))]
+    print(f"[lexicon] {len(mask_terms)} terms masked, {len(repair_terms)} used for repair")
+    print(f"[data] {len(df)} studies, up to {len(strategies)} attempts each")
 
-    def run_field(series):
-        masked, maps = [], []
-        for t in series.fillna(""):
-            m, mp = mask(t, terms)
-            masked.append(m)
-            maps.append(mp)
-        bn_raw = translate(masked)
-        bn_final, survived, expected, dups = [], [], [], []
-        for raw, mp in zip(bn_raw, maps):
-            txt, s, d = substitute(raw, mp)
-            bn_final.append(txt)
-            survived.append(s)
-            expected.append(len(mp))
-            dups.append(d)
-        return bn_final, survived, expected, dups
+    translate = build_translator(args.model, device, args.batch_size, args.max_len)
 
-    find_bn, find_surv, find_exp, find_dup = run_field(df["findings"])
-    df["findings_bn"] = find_bn
-
+    log = []
+    uids = df["uid"].tolist()
+    res_f = translate_field(df["findings"].tolist(), uids, "findings", mask_terms,
+                            repair_terms, translate, strategies, args.max_latin, log)
     if "impression" in df.columns:
-        imp_bn, imp_surv, imp_exp, imp_dup = run_field(df["impression"])
-        df["impression_bn"] = imp_bn
+        res_i = translate_field(df["impression"].tolist(), uids, "impression", mask_terms,
+                                repair_terms, translate, strategies, args.max_latin, log)
     else:
-        imp_bn = [""] * len(df)
-        imp_surv = imp_exp = imp_dup = [0] * len(df)
+        res_i = translate_field([""] * len(df), uids, "impression", mask_terms,
+                                repair_terms, translate, strategies, args.max_latin, log)
 
-    df["report_full_bn"] = (df["findings_bn"].fillna("") + " "
-                            + df.get("impression_bn", pd.Series([""] * len(df))).fillna("")).str.strip()
+    df["findings_bn"] = [r["text"] for r in res_f]
+    df["impression_bn"] = [r["text"] for r in res_i]
+    df["report_full_bn"] = (df["findings_bn"] + " " + df["impression_bn"]).str.strip()
 
-    tot_exp = sum(find_exp) + sum(imp_exp)
-    tot_surv = sum(find_surv) + sum(imp_surv)
-    tot_dup = sum(find_dup) + sum(imp_dup)
-    rate = (100.0 * tot_surv / tot_exp) if tot_exp else 100.0
-
-    # Per-report QA columns, so problem reports can be excluded or reviewed.
-    # bn_lost_terms : clinical terms whose placeholder did not survive MT
-    #                 (the finding is silently missing from the Bengali).
-    # bn_latin_ratio: share of words still in Latin script (untranslated English).
-    df["bn_lost_terms"] = [(fe - fs) + (ie - is_)
-                           for fe, fs, ie, is_ in zip(find_exp, find_surv, imp_exp, imp_surv)]
+    pairs = list(zip(res_f, res_i))
+    df["bn_reward"] = [round(min(f["reward"], i["reward"]), 4) for f, i in pairs]
+    df["bn_attempts"] = [max(f["attempts"], i["attempts"]) for f, i in pairs]
+    df["bn_status"] = ["accepted" if f["ok"] and i["ok"] else "needs_review" for f, i in pairs]
+    df["bn_fail_reasons"] = [";".join(sorted(set(f["reasons"]) | set(i["reasons"])))
+                             for f, i in pairs]
+    df["bn_lost_terms"] = [f["lost"] + i["lost"] for f, i in pairs]
+    df["bn_neg_src"] = [f["neg_src"] + i["neg_src"] for f, i in pairs]
+    df["bn_neg_bn"] = [f["neg_bn"] + i["neg_bn"] for f, i in pairs]
     df["bn_latin_ratio"] = df["report_full_bn"].map(latin_ratio).round(3)
-    df["bn_qa_ok"] = ((df["bn_lost_terms"] == 0)
-                      & (df["bn_latin_ratio"] <= args.max_latin)).astype(int)
+    df["bn_qa_ok"] = (df["bn_status"] == "accepted").astype(int)
+    first_ok = [int(f["first_try_ok"] and i["first_try_ok"]) for f, i in pairs]
 
     df.to_csv(args.out, index=False)
+    pd.DataFrame(log).to_csv(args.log, index=False)
+
+    # ------------------------------------------------------------------ #
+    n = len(df)
+    n_first = sum(first_ok)
+    n_final = int(df["bn_qa_ok"].sum())
+    attempts_hist = Counter(df.loc[df.bn_status == "accepted", "bn_attempts"])
+    review = df[df.bn_status == "needs_review"]
+    reason_counts = Counter(r for rs in review["bn_fail_reasons"] for r in rs.split(";") if r)
 
     print("\n" + "=" * 68)
-    print("BENGALI CORPUS BUILT")
+    print("BENGALI CORPUS BUILT  (self-verifying)")
     print("=" * 68)
-    print(f"studies translated        : {len(df)}")
-    print(f"placeholders expected     : {tot_exp}")
-    print(f"placeholders survived MT  : {tot_surv}  ({rate:.1f}%)   <-- QA metric")
-    print(f"duplicate masks dropped   : {tot_dup}")
-    n_lost = int((df["bn_lost_terms"] > 0).sum())
-    n_leak = int((df["bn_latin_ratio"] > args.max_latin).sum())
-    print(f"reports with a lost term  : {n_lost}")
-    print(f"reports with English leak : {n_leak}  (> {args.max_latin:.0%} Latin words)")
-    print(f"reports passing QA        : {int(df['bn_qa_ok'].sum())} / {len(df)}")
-    print(f"output                    : {args.out}")
+    print(f"studies                      : {n}")
+    print(f"passed on first attempt      : {n_first}  ({100*n_first/n:.1f}%)")
+    print(f"passed after retries         : {n_final}  ({100*n_final/n:.1f}%)")
+    print(f"needs review (all failed)    : {len(review)}  ({100*len(review)/n:.1f}%)")
+    print(f"mean reward                  : {df['bn_reward'].mean():.3f}")
+    print("accepted at attempt          : "
+          + ", ".join(f"#{k}: {attempts_hist[k]}" for k in sorted(attempts_hist)))
+    if reason_counts:
+        print("why reviews failed           : "
+              + ", ".join(f"{r} {c}" for r, c in reason_counts.most_common()))
+    print(f"output                       : {args.out}")
+    print(f"attempt log                  : {args.log}")
     print("-" * 68)
-    if rate < 95:
-        print("[warn] placeholder survival < 95% -- MT is corrupting masks.")
-        print("       Harden the placeholder format before trusting this corpus.")
-    print("\nSAMPLE (first 2):")
-    for _, r in df.head(2).iterrows():
+
+    print("\nSAMPLES:")
+    show = list(df.head(2).index)
+    if len(review):
+        show.append(review.index[0])
+    for idx in show:
+        r = df.loc[idx]
         print("-" * 68)
-        print("EN:", str(r["findings"])[:150])
-        print("BN:", str(r["findings_bn"])[:150])
+        print(f"[{r['bn_status']}, reward {r['bn_reward']}, attempts {r['bn_attempts']}"
+              + (f", {r['bn_fail_reasons']}" if r["bn_fail_reasons"] else "") + "]")
+        print("EN:", str(r["findings"])[:160])
+        print("BN:", str(r["findings_bn"])[:160])
     print("=" * 68)
-    print("\nThis is a MACHINE-TRANSLATED corpus: a noisy baseline. Verify a")
-    print("stratified sample with a clinician before using it for training.\n")
+    print("\nThe verifier only catches what it checks. Have a clinician review a")
+    print("stratified sample, including some 'accepted' reports, before training.\n")
 
 
 if __name__ == "__main__":

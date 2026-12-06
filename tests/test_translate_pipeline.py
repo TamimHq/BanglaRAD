@@ -1,0 +1,131 @@
+"""
+Offline tests for the self-verifying translation loop.
+
+No GPU or model needed: a fake translator stands in for NLLB and fails in
+known ways, so we can check that the verifier catches each failure and the
+loop retries until it finds a good translation.
+
+Run:  python tests/test_translate_pipeline.py
+"""
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "data"))
+
+import translate_reports as tr  # noqa: E402
+
+LEX = os.path.join(HERE, "..", "data", "lexicon", "bn_radiology_terms.csv")
+MASK = tr.load_lexicon(LEX, {"finding", "anatomy"})
+REPAIR = tr.load_lexicon(LEX, {"finding", "anatomy", "descriptor"})
+
+
+def check(name, cond):
+    print(("PASS " if cond else "FAIL ") + name)
+    if not cond:
+        raise SystemExit(1)
+
+
+# ----------------------------------------------------------------- verifier
+def test_verifier():
+    src = "There is no pulmonary edema."
+    good = tr.verify(src, "কোনো পালমোনারি ইডিমা নেই।", 1, 1, 0, 0.10)
+    check("good translation passes", good["ok"] and good["reward"] == 1.0)
+
+    flipped = tr.verify(src, "না পালমোনারি ইডিমা আছে।", 1, 1, 0, 0.10)
+    check("'না ... আছে' flagged as negation", "negation" in flipped["reasons"])
+
+    missing = tr.verify(src, "পালমোনারি ইডিমা আছে।", 1, 1, 0, 0.10)
+    check("missing negation flagged", "negation" in missing["reasons"])
+
+    lost = tr.verify(src, "কোনো নেই।", 1, 0, 0, 0.10)
+    check("lost clinical term flagged", "lost_term" in lost["reasons"])
+
+    leak = tr.verify("Midline sternotomy. Enlarged pulmonary arteries.",
+                     "Midline sternotomy . Pulmonary arteries বর্ধিত .", 0, 0, 0, 0.10)
+    check("English leak flagged", "english_leak" in leak["reasons"])
+
+    loop = tr.verify("Clear lungs.", " ".join(["ফুসফুস"] * 20), 0, 0, 0, 0.10)
+    check("looping output flagged by length", "length" in loop["reasons"])
+
+    check("bad translations score lower than good",
+          max(flipped["reward"], lost["reward"], leak["reward"]) < good["reward"])
+
+
+# ----------------------------------------------------------------- repair
+def test_repair():
+    out = tr.repair("Pulmonary arteries enlarged . পরিষ্কার lungs .", REPAIR)
+    check("repair replaces leaked lexicon words", "enlarged" not in out and "lungs" not in out)
+    check("repair leaves Bengali untouched", "পরিষ্কার" in out)
+
+
+# ----------------------------------------------------------------- loop
+def make_fake_translator():
+    """Each strategy fails differently; only sentence splitting succeeds."""
+    calls = []
+
+    def translate(texts, gen):
+        calls.append((len(texts), dict(gen)))
+        outs = []
+        for t in texts:
+            ph = [p for p in tr.PH_RE.findall(t)]
+            if gen.get("num_beams") == 4:                     # attempt 1: flips negation
+                outs.append("না " + " ".join(f"__T{p}__" for p in ph) + " আছে।")
+            elif gen.get("num_beams") == 8:                   # attempt 2: drops a term
+                outs.append("কোনো নেই।")
+            else:                                             # sentence-level: correct
+                if "no" in t.lower().split():
+                    outs.append("কোনো " + " ".join(f"__T{p}__" for p in ph) + " নেই।")
+                else:
+                    outs.append("মৃদু " + " ".join(f"__T{p}__" for p in ph) + "।")
+        return outs
+
+    return translate, calls
+
+
+def test_loop_retries_until_good():
+    translate, calls = make_fake_translator()
+    log = []
+    texts = ["There is no pulmonary edema. Mild cardiomegaly.", ""]
+    res = tr.translate_field(texts, [1, 2], "findings", MASK, REPAIR,
+                             translate, tr.STRATEGIES, 0.10, log)
+
+    r = res[0]
+    check("bad first attempt was rejected", not r["first_try_ok"])
+    check("loop kept retrying and accepted a later attempt", r["ok"] and r["attempts"] >= 3)
+    check("accepted text has correct negation", "নেই" in r["text"] and "আছে" not in r["text"])
+    check("accepted text keeps both clinical terms",
+          "পালমোনারি ইডিমা" in r["text"] and "কার্ডিওমেগালি" in r["text"])
+    check("empty field is accepted without translating", res[1]["ok"] and res[1]["attempts"] == 0)
+    check("every attempt was logged", len(log) == r["attempts"])
+    check("rewards in log rise to the accepted attempt", log[-1]["reward"] > log[0]["reward"])
+
+
+def test_loop_stops_when_first_attempt_passes():
+    def always_good(texts, gen):
+        return ["কোনো " + " ".join(f"__T{p}__" for p in tr.PH_RE.findall(t)) + " নেই।"
+                for t in texts]
+    log = []
+    res = tr.translate_field(["No pleural effusion."], [1], "findings", MASK, REPAIR,
+                             always_good, tr.STRATEGIES, 0.10, log)
+    check("good first attempt accepted immediately", res[0]["ok"] and res[0]["attempts"] == 1)
+    check("no retries wasted", len(log) == 1)
+
+
+def test_best_effort_when_all_fail():
+    def always_bad(texts, gen):
+        return ["না আছে।" for _ in texts]
+    log = []
+    res = tr.translate_field(["No pleural effusion."], [1], "findings", MASK, REPAIR,
+                             always_bad, tr.STRATEGIES, 0.10, log)
+    check("all strategies tried before giving up", res[0]["attempts"] == len(tr.STRATEGIES))
+    check("result flagged for review, not accepted", not res[0]["ok"])
+
+
+if __name__ == "__main__":
+    test_verifier()
+    test_repair()
+    test_loop_retries_until_good()
+    test_loop_stops_when_first_attempt_passes()
+    test_best_effort_when_all_fail()
+    print("\nall tests passed")

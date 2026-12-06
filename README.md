@@ -53,12 +53,14 @@ banglarad/
 ├── data/
 │   ├── prepare_iu_xray.py   # download→parse→patient-level split→manifest.csv
 │   ├── normalize_tags.py    # MeSH tags→multi-label matrix; laterality as attribute
-│   ├── translate_reports.py # EN→BN via mask-translate-substitute (NLLB-200)
+│   ├── translate_reports.py # EN→BN, mask-translate-substitute + self-verifying retry loop
 │   └── lexicon/
 │       └── bn_radiology_terms.csv  # controlled EN→BN radiology lexicon (needs clinician sign-off)
 ├── docs/
 │   ├── project_pitch.md           # one-page pitch for a clinical collaborator
 │   └── study_protocol_outline.md  # BMRC/NREC-format retrospective study outline
+├── tests/
+│   └── test_translate_pipeline.py  # offline tests for the verifier and retry loop
 ├── results/
 │   └── tag_normalization_v1_output.txt  # recorded run output
 ├── DISCLAIMER.md
@@ -95,12 +97,16 @@ Outputs land in `/kaggle/working/iu_xray_processed/`
 
 1. Run `normalize_tags.py` and confirm pleural effusion + atelectasis become
    reliably evaluable.
-2. Smoke-test `translate_reports.py --limit 50` on a Kaggle GPU session; check
-   the placeholder-survival QA number (target ≥95%) and eyeball the Bengali.
-3. Have a clinician verify `lexicon/bn_radiology_terms.csv` (fill the
-   `verified_by_clinician` column) — this is a citable methodology artifact.
-4. Then: Bengali clinical-efficacy labeler (with negation detection) and the
-   Stage A English baseline model.
+2. Run `translate_reports.py` on the full corpus (Kaggle GPU). Each report is
+   translated, checked by a verifier (lost terms, negation, English leakage,
+   length), and retried with up to 4 strategies until it passes; reports that
+   never pass are kept as `needs_review`. Record the first-attempt vs final
+   pass rate — it's a reportable result.
+3. Have a clinician verify `lexicon/bn_radiology_terms.csv` and review a
+   stratified sample of translations, including some `accepted` ones.
+4. Then: Bengali clinical-efficacy labeler and the Stage A English baseline.
+
+Tests: `python tests/test_translate_pipeline.py` (no GPU needed).
 
 ## Clinical collaboration
 
