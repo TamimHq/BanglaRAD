@@ -71,16 +71,27 @@ PH = lambda i: f" __T{i}__ "
 PH_RE = re.compile(r"__T(\d+)__")
 
 
-def load_lexicon(path):
-    """Return terms sorted longest-first (so 'pleural effusion' masks before 'effusion')."""
+def load_lexicon(path, mask_categories):
+    """Return terms (en_lower, bn) to MASK, sorted longest-first.
+
+    Only rows whose `category` is in mask_categories are masked. Negation and
+    descriptor terms are deliberately NOT masked: Bengali negation moves to the
+    end of the clause ("no X" -> "X নেই"), so masking "no" as a fixed token
+    strands it at the front and can flip a finding's meaning. The MT model
+    handles negation and common descriptors correctly in context; the negation
+    rows in the lexicon are for the labeler, not the translator."""
     lex = pd.read_csv(path)
-    needed = {"id", "english_term", "bn_translation", "bn_transliteration", "preferred_form"}
+    needed = {"id", "english_term", "category", "bn_translation",
+              "bn_transliteration", "preferred_form"}
     missing = needed - set(lex.columns)
     if missing:
         sys.exit(f"[ERROR] lexicon missing columns: {missing}")
 
     terms = []
     for _, r in lex.iterrows():
+        cat = str(r["category"]).strip().lower()
+        if cat not in mask_categories:
+            continue
         en = str(r["english_term"]).strip()
         if not en:
             continue
@@ -113,20 +124,29 @@ def mask(text, terms):
 
 
 def substitute(bn_text, mapping):
-    """Replace placeholders in translated text with Bengali terms. Returns (text, n_survived)."""
-    survived = 0
+    """Replace placeholders with Bengali terms, dropping duplicate emissions.
+
+    NLLB's beam search sometimes emits the same placeholder twice, which would
+    print a clinical term twice. Only the first occurrence of each placeholder
+    id is substituted; repeats are dropped.
+    Returns (text, n_unique_survived, n_duplicates_dropped)."""
+    seen = set()
+    dups = 0
 
     def repl(m):
-        nonlocal survived
+        nonlocal dups
         i = int(m.group(1))
-        if i in mapping:
-            survived += 1
-            return mapping[i]
-        return ""  # placeholder got mangled/duplicated -> drop it
+        if i not in mapping:
+            return ""            # mangled / unknown placeholder -> drop
+        if i in seen:
+            dups += 1
+            return ""            # MT duplicated this placeholder -> drop repeat
+        seen.add(i)
+        return mapping[i]
 
     out = PH_RE.sub(repl, bn_text)
     out = re.sub(r"\s+", " ", out).strip()
-    return out, survived
+    return out, len(seen), dups
 
 
 # --------------------------------------------------------------------------- #
@@ -167,8 +187,12 @@ def main():
     ap.add_argument("--model", default="facebook/nllb-200-distilled-600M")
     ap.add_argument("--batch-size", type=int, default=16)
     ap.add_argument("--limit", type=int, default=None, help="Smoke-test on first N rows.")
+    ap.add_argument("--mask-categories", default="finding,anatomy",
+                    help="Comma-separated lexicon categories to MASK. Negation and "
+                         "descriptor are left to MT on purpose (see load_lexicon).")
     ap.add_argument("--device", default=None, help="cuda / cpu (auto if unset).")
     args, _ = ap.parse_known_args()
+    mask_categories = {c.strip().lower() for c in args.mask_categories.split(",") if c.strip()}
 
     for p in (args.manifest, args.lexicon):
         if not os.path.isfile(p):
@@ -182,8 +206,9 @@ def main():
     df = pd.read_csv(args.manifest)
     if args.limit:
         df = df.head(args.limit).copy()
-    terms = load_lexicon(args.lexicon)
-    print(f"[lexicon] {len(terms)} controlled terms loaded")
+    terms = load_lexicon(args.lexicon, mask_categories)
+    print(f"[lexicon] {len(terms)} terms to mask "
+          f"(categories: {', '.join(sorted(mask_categories))})")
     print(f"[data] translating {len(df)} studies")
 
     translate = build_translator(args.model, device, args.batch_size)
@@ -195,29 +220,31 @@ def main():
             masked.append(m)
             maps.append(mp)
         bn_raw = translate(masked)
-        bn_final, survived, expected = [], [], []
+        bn_final, survived, expected, dups = [], [], [], []
         for raw, mp in zip(bn_raw, maps):
-            txt, s = substitute(raw, mp)
+            txt, s, d = substitute(raw, mp)
             bn_final.append(txt)
             survived.append(s)
             expected.append(len(mp))
-        return bn_final, survived, expected
+            dups.append(d)
+        return bn_final, survived, expected, dups
 
-    find_bn, find_surv, find_exp = run_field(df["findings"])
+    find_bn, find_surv, find_exp, find_dup = run_field(df["findings"])
     df["findings_bn"] = find_bn
 
     if "impression" in df.columns:
-        imp_bn, imp_surv, imp_exp = run_field(df["impression"])
+        imp_bn, imp_surv, imp_exp, imp_dup = run_field(df["impression"])
         df["impression_bn"] = imp_bn
     else:
         imp_bn = [""] * len(df)
-        imp_surv = imp_exp = [0] * len(df)
+        imp_surv = imp_exp = imp_dup = [0] * len(df)
 
     df["report_full_bn"] = (df["findings_bn"].fillna("") + " "
                             + df.get("impression_bn", pd.Series([""] * len(df))).fillna("")).str.strip()
 
     tot_exp = sum(find_exp) + sum(imp_exp)
     tot_surv = sum(find_surv) + sum(imp_surv)
+    tot_dup = sum(find_dup) + sum(imp_dup)
     rate = (100.0 * tot_surv / tot_exp) if tot_exp else 100.0
 
     df.to_csv(args.out, index=False)
@@ -228,6 +255,7 @@ def main():
     print(f"studies translated        : {len(df)}")
     print(f"placeholders expected     : {tot_exp}")
     print(f"placeholders survived MT  : {tot_surv}  ({rate:.1f}%)   <-- QA metric")
+    print(f"duplicate masks dropped   : {tot_dup}")
     print(f"output                    : {args.out}")
     print("-" * 68)
     if rate < 95:
