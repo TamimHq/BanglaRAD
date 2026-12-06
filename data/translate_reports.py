@@ -46,6 +46,15 @@ negation_malformed sentence starts with "না" ("না নিউমোথো�
 english_leak       share of English words > --max-latin
 length             Bengali/English word ratio outside [0.4, 2.5] (sentences
                    of 4+ words only; catches cut-off or looping output)
+number_mismatch    a number in the English is missing from the Bengali
+                   (Bengali digits accepted); "4.5 cm" -> "4. 5" fails
+imperative         Bengali command form (করুন, দেখুন ...) where the English
+                   gives no recommendation: "Clear lungs" -> "clean the lungs"
+roundtrip_low      (only with --roundtrip gate) the Bengali, translated back
+                   to English, scores below --roundtrip-min chrF against the
+                   source; catches dropped words and wrong senses outside the
+                   lexicon. --roundtrip report (default) only scores and lists
+                   the lowest sentences, to calibrate the threshold.
 
 Reward (ranks attempts; 1.0 = perfect)
     1 - 0.5*lost_frac - 0.4*negation_frac - 1.0*latin_ratio
@@ -397,6 +406,29 @@ def latin_ratio(text):
     return len(leaked) / len(toks)
 
 
+BN_DIGITS_TO_ASCII = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
+NUMBER = re.compile(r"\d+(?:\.\d+)?")
+BN_IMPERATIVE = {nfc(w) for w in ("করুন", "দেখুন", "নিন", "দিন", "রাখুন", "বলুন", "করো")}
+EN_ADVICE = re.compile(r"\b(recommend|recommended|recommendation|please|consider|"
+                       r"suggest|suggested|correlat\w*|advise\w*|follow-?up)\b", re.IGNORECASE)
+
+
+def missing_numbers(src, bn):
+    """Numbers in the English that do not appear in the Bengali.
+    Bengali digits are converted first, so '৪.৫' matches '4.5'."""
+    want = Counter(NUMBER.findall(src or ""))
+    have = Counter(NUMBER.findall((bn or "").translate(BN_DIGITS_TO_ASCII)))
+    return sorted((want - have).elements())
+
+
+def imperative_error(src, bn):
+    """A Bengali command form ('করুন') where the English gives no advice.
+    'Clear lungs bilaterally' -> 'ফুসফুস পরিষ্কার করুন' ('clean the lungs')."""
+    if EN_ADVICE.search(src or ""):
+        return False
+    return any(t in BN_IMPERATIVE for t in bn_tokens(bn))
+
+
 def verify(src, bn, n_expected, n_survived, n_dups, max_latin):
     """Score one translation. Returns dict with reward, ok, reasons, and details."""
     reasons = []
@@ -430,6 +462,13 @@ def verify(src, bn, n_expected, n_survived, n_dups, max_latin):
     if lat > max_latin:
         reasons.append("english_leak")
 
+    missing_num = missing_numbers(src, bn)
+    if missing_num:
+        reasons.append("number_mismatch")
+    imperative = imperative_error(src, bn)
+    if imperative:
+        reasons.append("imperative")
+
     src_words = len((src or "").split())
     bn_words = len(bn_tokens(bn))
     length_bad = False
@@ -440,7 +479,8 @@ def verify(src, bn, n_expected, n_survived, n_dups, max_latin):
         reasons.append("length")
 
     reward = (1.0 - 0.5 * lost_frac - 0.4 * neg_frac - 1.0 * lat
-              - 0.2 * length_bad - 0.05 * n_dups)
+              - 0.2 * length_bad - 0.05 * n_dups
+              - 0.3 * bool(missing_num) - 0.3 * imperative)
     return {
         "reward": round(max(0.0, reward), 4),
         "ok": not reasons,
@@ -453,18 +493,47 @@ def verify(src, bn, n_expected, n_survived, n_dups, max_latin):
     }
 
 
+def chrf(hyp, ref, max_n=6, beta=2.0):
+    """Character n-gram F-score (chrF, Popovic 2015), 0..1. Used to compare a
+    back-translation with the English source; tolerant of small wording
+    changes, sensitive to dropped or replaced content words."""
+    hyp = re.sub(r"\s+", "", (hyp or "").lower())
+    ref = re.sub(r"\s+", "", (ref or "").lower())
+    precs, recs = [], []
+    for n in range(1, max_n + 1):
+        h = Counter(hyp[i:i + n] for i in range(len(hyp) - n + 1))
+        r = Counter(ref[i:i + n] for i in range(len(ref) - n + 1))
+        if not h or not r:
+            continue
+        overlap = sum((h & r).values())
+        precs.append(overlap / sum(h.values()))
+        recs.append(overlap / sum(r.values()))
+    if not precs:
+        return 0.0
+    p, r = sum(precs) / len(precs), sum(recs) / len(recs)
+    if p + r == 0:
+        return 0.0
+    b2 = beta * beta
+    return round((1 + b2) * p * r / (b2 * p + r), 4)
+
+
 # --------------------------------------------------------------------------- #
 # Translator
 # --------------------------------------------------------------------------- #
 def build_translator(model_name, device, batch_size, max_len):
-    """Return translate(texts, gen_kwargs) -> list[str]  (eng_Latn -> ben_Beng)."""
+    """Return (translate, back_translate):
+    translate(texts, gen_kwargs) -> list[str]   eng_Latn -> ben_Beng
+    back_translate(texts)        -> list[str]   ben_Beng -> eng_Latn
+    Both share one loaded model."""
     import torch
     from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
     print(f"[model] loading {model_name} on {device} ...")
     tok = AutoTokenizer.from_pretrained(model_name, src_lang="eng_Latn")
+    tok_bn = AutoTokenizer.from_pretrained(model_name, src_lang="ben_Beng")
     model = AutoModelForSeq2SeqLM.from_pretrained(model_name).to(device).eval()
     bos = tok.convert_tokens_to_ids("ben_Beng")
+    bos_en = tok.convert_tokens_to_ids("eng_Latn")
 
     @torch.inference_mode()
     def translate(texts, gen_kwargs):
@@ -483,16 +552,35 @@ def build_translator(model_name, device, batch_size, max_len):
             out[i] = r
         return out
 
-    return translate
+    @torch.inference_mode()
+    def back_translate(texts):
+        out = [""] * len(texts)
+        idx = [i for i, t in enumerate(texts) if t and t.strip()]
+        todo = [texts[i] for i in idx]
+        res = []
+        for s in range(0, len(todo), batch_size):
+            chunk = todo[s:s + batch_size]
+            enc = tok_bn(chunk, return_tensors="pt", padding=True,
+                         truncation=True, max_length=max_len).to(device)
+            gen = model.generate(**enc, forced_bos_token_id=bos_en,
+                                 max_length=max_len, num_beams=4)
+            res.extend(tok_bn.batch_decode(gen, skip_special_tokens=True))
+        for i, r in zip(idx, res):
+            out[i] = r
+        return out
+
+    return translate, back_translate
 
 
 # --------------------------------------------------------------------------- #
 # Self-verifying loop over unique sentences
 # --------------------------------------------------------------------------- #
 def translate_sentences(sents, field, terms, repair_terms, translate,
-                        strategies, max_latin, log):
+                        strategies, max_latin, log, rt=None):
     """Run the check-and-retry loop on a list of sentences.
-    Returns one result dict per sentence."""
+    rt: optional round-trip config {"fn": back_translate, "mode": "report"|"gate",
+        "min": float}. Returns one result dict per sentence."""
+    rt = rt or {"mode": "off"}
     n = len(sents)
     details = [mask_detail(s, terms) for s in sents]
     masked = [d[0] for d in details]
@@ -537,7 +625,8 @@ def translate_sentences(sents, field, terms, repair_terms, translate,
 
         print(f"[{field}] attempt {k} ({strat['name']}): {len(rows)} sentences")
         outs = translate(row_masked, strat["gen"])
-        failed = set()
+        # pass 1: substitute, repair, rule-based checks
+        checked = []
         for i, raw, mp, il, expect in zip(rows, outs, row_maps, inline, row_expect):
             txt, seen, dups = substitute_detail(nfc(raw), mp)
             if not strat.get("inline_lost"):
@@ -547,10 +636,27 @@ def translate_sentences(sents, field, terms, repair_terms, translate,
             n_exp = len(mp) + sum(expect.values())
             n_surv = len(seen) + sum(min(txt.count(bn), c) for bn, c in expect.items())
             v = verify(sents[i], txt, n_exp, n_surv, dups, max_latin)
+            v["roundtrip"], v["back"] = None, ""
+            checked.append((i, txt, il, v))
+
+        # pass 2: round-trip, only for translations that passed the rules
+        if rt["mode"] != "off":
+            passing = [(n, c) for n, c in enumerate(checked) if c[3]["ok"]]
+            backs = rt["fn"]([c[1] for _, c in passing]) if passing else []
+            for (n, (i, txt, il, v)), back in zip(passing, backs):
+                v["back"] = back
+                v["roundtrip"] = chrf(back, sents[i])
+                if rt["mode"] == "gate" and v["roundtrip"] < rt["min"]:
+                    v["ok"] = False
+                    v["reasons"] = v["reasons"] + ["roundtrip_low"]
+                    v["reward"] = round(max(0.0, v["reward"] - 0.3), 4)
+
+        failed = set()
+        for i, txt, il, v in checked:
             log.append({"field": field, "sentence": sents[i], "attempt": k,
                         "strategy": strat["name"], "reward": v["reward"],
                         "ok": int(v["ok"]), "reasons": ";".join(v["reasons"]),
-                        "bn": txt})
+                        "bn": txt, "back": v["back"], "roundtrip": v["roundtrip"]})
             cand = {**v, "text": txt, "strategy": strat["name"], "inline": il,
                     "tm": False}
             if v["ok"]:
@@ -570,11 +676,12 @@ def _empty_result():
     return {"text": "", "reward": 1.0, "ok": True, "reasons": [], "lost": 0,
             "latin": 0.0, "neg_src": 0, "neg_bn": 0, "dups": 0, "attempts": 0,
             "strategy": "", "first_try_ok": True, "inline": [], "tm": False,
-            "tm_hits": 0, "rule_hits": 0, "redacted": 0, "n_sents": 0}
+            "tm_hits": 0, "rule_hits": 0, "redacted": 0, "n_sents": 0,
+            "roundtrip_min": None}
 
 
 def translate_field(texts, uids, field, terms, repair_terms, translate,
-                    strategies, max_latin, log, tm=None, cache=None):
+                    strategies, max_latin, log, tm=None, cache=None, rt=None):
     """Translate one report field for every row, sentence by sentence.
     Returns one aggregated result dict per row."""
     tm = tm or {}
@@ -614,7 +721,7 @@ def translate_field(texts, uids, field, terms, repair_terms, translate,
         keys = list(queue)
         results = translate_sentences([queue[k] for k in keys], field, terms,
                                       repair_terms, translate, strategies,
-                                      max_latin, log)
+                                      max_latin, log, rt=rt)
         for k, r in zip(keys, results):
             cache[k] = r
 
@@ -657,6 +764,8 @@ def translate_field(texts, uids, field, terms, repair_terms, translate,
             "rule_hits": rule_hits,
             "redacted": n_red,
             "n_sents": len(segs),
+            "roundtrip_min": min([r["roundtrip"] for r in seg_results
+                                  if r.get("roundtrip") is not None], default=None),
         })
     return out
 
@@ -708,6 +817,12 @@ def main():
                     help="Skip the first N rows (test on reports not used before).")
     ap.add_argument("--show-review", type=int, default=5,
                     help="How many needs_review reports to print in full.")
+    ap.add_argument("--roundtrip", choices=["off", "report", "gate"], default="report",
+                    help="Back-translate passing sentences and score them with chrF. "
+                         "report: score and list the lowest (to calibrate); "
+                         "gate: also fail sentences below --roundtrip-min.")
+    ap.add_argument("--roundtrip-min", type=float, default=0.35,
+                    help="chrF (0..1) below which a sentence fails in gate mode.")
     ap.add_argument("--leak-policy", choices=["strict", "codemix"], default="strict",
                     help="strict: any English word fails; codemix: only English "
                          "function words fail, English medical terms allowed.")
@@ -740,7 +855,9 @@ def main():
     print(f"[data] {len(df)} studies (rows {args.offset}..{args.offset + len(df) - 1}), "
           f"up to {len(strategies)} attempts per sentence")
 
-    translate = build_translator(args.model, device, args.batch_size, args.max_len)
+    translate, back_translate = build_translator(args.model, device,
+                                                 args.batch_size, args.max_len)
+    rt = {"fn": back_translate, "mode": args.roundtrip, "min": args.roundtrip_min}
 
     log, cache = [], {}
     uids = df["uid"].tolist()
@@ -754,10 +871,11 @@ def main():
     df[fcol] = df[fcol].fillna("")
     res_f = translate_field(df[fcol].tolist(), uids, "findings", mask_terms,
                             repair_terms, translate, strategies, args.max_latin, log,
-                            tm=tm, cache=cache)
+                            tm=tm, cache=cache, rt=rt)
     imp = df[icol].fillna("").tolist() if icol in df.columns else [""] * len(df)
     res_i = translate_field(imp, uids, "impression", mask_terms, repair_terms,
-                            translate, strategies, args.max_latin, log, tm=tm, cache=cache)
+                            translate, strategies, args.max_latin, log, tm=tm, cache=cache,
+                            rt=rt)
 
     df["findings_bn"] = [r["text"] for r in res_f]
     df["impression_bn"] = [r["text"] for r in res_i]
@@ -780,11 +898,22 @@ def main():
     df["bn_rule_sentences"] = [f["rule_hits"] + i["rule_hits"] for f, i in pairs]
     df["bn_latin_ratio"] = df["report_full_bn"].map(latin_ratio).round(3)
     df["bn_english_words"] = df["report_full_bn"].map(lambda t: ";".join(leaked_words(t)))
+    df["bn_roundtrip_min"] = [min([x for x in (f["roundtrip_min"], i["roundtrip_min"])
+                                   if x is not None], default=None) for f, i in pairs]
     df["bn_qa_ok"] = (df["bn_status"] == "accepted").astype(int)
     first_ok = [int(f["first_try_ok"] and i["first_try_ok"]) for f, i in pairs]
 
     df.to_csv(args.out, index=False)
     pd.DataFrame(log).to_csv(args.log, index=False)
+
+    # sentence-level round-trip table, for calibrating --roundtrip-min
+    rt_rows = [{"sentence": k, "bn": r["text"], "back": r.get("back", ""),
+                "chrf": r.get("roundtrip"), "ok": int(r["ok"]),
+                "reasons": ";".join(r["reasons"])}
+               for k, r in cache.items() if r.get("roundtrip") is not None]
+    rt_path = os.path.join(os.path.dirname(args.out), "bn_roundtrip.csv")
+    if rt_rows:
+        pd.DataFrame(rt_rows).sort_values("chrf").to_csv(rt_path, index=False)
 
     # ------------------------------------------------------------------ #
     n = len(df)
@@ -828,6 +957,20 @@ def main():
     accepted = df[df.bn_status == "accepted"]
     for idx in list(accepted.index[:1]):
         print_row(df.loc[idx])
+
+    if rt_rows:
+        sc = pd.Series([r["chrf"] for r in rt_rows])
+        q = sc.quantile([0.05, 0.10, 0.25, 0.50]).round(3).tolist()
+        print(f"\nROUND-TRIP chrF ({args.roundtrip}, {len(sc)} unique sentences): "
+              f"p5 {q[0]}  p10 {q[1]}  p25 {q[2]}  median {q[3]}")
+        print(f"  table: {rt_path}")
+        print("  lowest-scoring sentences that passed the rule checks:")
+        low = sorted((r for r in rt_rows if "roundtrip_low" not in r["reasons"]
+                      or args.roundtrip == "report"), key=lambda r: r["chrf"])[:10]
+        for r in low:
+            print(f"  [{r['chrf']:.3f}] EN  : {r['sentence']}")
+            print(f"          BN  : {r['bn']}")
+            print(f"          BACK: {r['back']}")
 
     leaked = Counter(w.lower() for ws in df["bn_english_words"] for w in ws.split(";") if w)
     if leaked:

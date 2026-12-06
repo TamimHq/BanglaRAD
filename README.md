@@ -109,7 +109,11 @@ Outputs land in `/kaggle/working/iu_xray_processed/`
    appear in the output, or the sentence fails. Reports end `accepted` or
    `needs_review`; `bn_inline_terms`, `bn_redacted_sentences` and
    `bn_english_words` mark what to review first. `--leak-policy codemix`
-   allows English medical terms in the Bengali.
+   allows English medical terms in the Bengali. Checks also require every
+   number to survive and reject Bengali command forms. `--roundtrip report`
+   (default) back-translates each passing sentence and scores it with chrF;
+   once a threshold is calibrated from `bn_roundtrip.csv`, `--roundtrip gate`
+   rejects sentences below it.
 5. Have a clinician verify the lexicon and translation memory, and review a
    stratified sample of translations, including some `accepted` ones.
 6. Then: Bengali clinical-efficacy labeler and the Stage A English baseline.

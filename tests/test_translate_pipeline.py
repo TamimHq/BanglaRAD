@@ -420,6 +420,68 @@ def test_run6_meaning_errors_pinned():
         check(f"masked: {src}", len(mp) >= 1)
 
 
+# ----------------------------------------------------------------- fixes from run 7
+def test_numbers_must_survive():
+    v = tr.verify("Mass measuring 4.5 x 6.8 cm.", "ম্যাস পরিমাপ 4. 5 x 6. 8 সেন্টিমিটার।", 0, 0, 0, 0.10)
+    check("uid 249: '4.5 x 6.8' -> '4. 5 x 6. 8' fails", "number_mismatch" in v["reasons"])
+    v = tr.verify("Mass measuring 4.5 x 6.8 cm.", "ম্যাস পরিমাপ ৪.৫ x ৬.৮ সেন্টিমিটার।", 0, 0, 0, 0.10)
+    check("Bengali digits '৪.৫' accepted", "number_mismatch" not in v["reasons"])
+    v = tr.verify("Through the posterior 7th and 8th ribs.", "পিছনের ৭ম এবং ৮ম পাঁজরের মধ্য দিয়ে।",
+                  0, 0, 0, 0.10)
+    check("ordinals '7th' -> '৭ম' accepted", "number_mismatch" not in v["reasons"])
+
+
+def test_imperative():
+    v = tr.verify("Clear lungs bilaterally.", "দ্বিপাক্ষিকভাবে ফুসফুস পরিষ্কার করুন।", 0, 0, 0, 0.10)
+    check("uid 301: 'clean the lungs' (করুন) fails", "imperative" in v["reasons"])
+    v = tr.verify("Recommend CT of the chest.", "বুকের সিটি করার সুপারিশ করুন।", 0, 0, 0, 0.10)
+    check("command allowed when English recommends", "imperative" not in v["reasons"])
+
+
+def test_chrf():
+    check("identical text scores 1", tr.chrf("No pneumothorax.", "No pneumothorax.") == 1.0)
+    hi = tr.chrf("There is no pneumothorax.", "No pneumothorax is seen.")
+    lo = tr.chrf("Clean the lungs on both sides.", "Clear lungs bilaterally.")
+    lo2 = tr.chrf("Stable right side chronic lung otherwise no acute disease.",
+                  "Stable right-sided chronic lung scarring otherwise no acute cardiopulmonary disease.")
+    check("paraphrase scores higher than wrong meaning", hi > lo)
+    check("dropped words lower the score", lo2 < 1.0)
+
+
+def test_roundtrip_modes():
+    def good(texts, gen):
+        return ["ফুসফুস পরিষ্কার।" for _ in texts]
+    def back_bad(texts):
+        return ["Clean the kitchen." for _ in texts]
+    def back_good(texts):
+        return ["Lungs are clear." for _ in texts]
+    src = ["The lungs are clear."]
+
+    log = []
+    res = tr.translate_field(src, [1], "findings", MASK, REPAIR, good, tr.STRATEGIES, 0.10, log,
+                             rt={"fn": back_bad, "mode": "report", "min": 0.35})
+    check("report mode: scored but not rejected",
+          res[0]["ok"] and res[0]["roundtrip_min"] is not None and res[0]["roundtrip_min"] < 0.35)
+
+    log = []
+    res = tr.translate_field(src, [1], "findings", MASK, REPAIR, good, tr.STRATEGIES, 0.10, log,
+                             rt={"fn": back_bad, "mode": "gate", "min": 0.35})
+    check("gate mode: low round-trip rejected", not res[0]["ok"] and "roundtrip_low" in res[0]["reasons"])
+
+    log = []
+    res = tr.translate_field(src, [1], "findings", MASK, REPAIR, good, tr.STRATEGIES, 0.10, log,
+                             rt={"fn": back_good, "mode": "gate", "min": 0.35})
+    check("gate mode: good round-trip accepted", res[0]["ok"] and res[0]["roundtrip_min"] >= 0.35)
+    check("round-trip runs only on attempts that passed the rules",
+          log[-1]["back"] == "Lungs are clear." and all(e["back"] == "" for e in log[:-1]))
+
+
+def test_run7_terms_masked():
+    for term in ["vasculature", "scarring", "contrast", "malignancy", "bochdalek hernia"]:
+        m, mp = tr.mask(f"There is {term} here.", MASK)
+        check(f"'{term}' is masked", len(mp) == 1)
+
+
 if __name__ == "__main__":
     test_verifier()
     test_repair()
@@ -446,4 +508,9 @@ if __name__ == "__main__":
     test_redaction_flagged()
     test_leak_policy()
     test_run6_meaning_errors_pinned()
+    test_numbers_must_survive()
+    test_imperative()
+    test_chrf()
+    test_roundtrip_modes()
+    test_run7_terms_masked()
     print("\nall tests passed")

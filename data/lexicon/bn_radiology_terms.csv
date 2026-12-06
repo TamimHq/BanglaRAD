@@ -144,3 +144,20 @@ D27,tortuous,descriptor,আঁকাবাঁকা,টরটুয়াস,tra
 D28,acromioclavicular,descriptor,অ্যাক্রোমিওক্ল্যাভিকুলার,অ্যাক্রোমিওক্ল্যাভিকুলার,transliteration,,repair only; leaked as English
 D29,humeral,descriptor,হিউমেরাল,হিউমেরাল,transliteration,,repair only; leaked as English
 D30,anterior,descriptor,সম্মুখবর্তী,অ্যান্টেরিয়র,translation,,repair only; leaked as English
+A30,vasculature,anatomy,রক্তনালী,ভাস্কুলেচার,transliteration,,MT rendered as স্নায়ুতন্ত্র (nervous system) when not preceded by 'pulmonary'
+F48,scarring,finding,ক্ষতচিহ্ন,স্কারিং,translation,,finding was dropped entirely (uid 308)
+F49,contrast,finding,কনট্রাস্ট,কনট্রাস্ট,transliteration,,MT rendered as পার্থক্য (difference) and বিপরীত (opposite)
+F50,malignancy,finding,ক্যান্সার,ম্যালিগন্যান্সি,transliteration,,MT gave ম্যালিনেশন
+F51,neoplasm,finding,নিওপ্লাজম,নিওপ্লাজম,transliteration,,
+F52,hernia,finding,হার্নিয়া,হার্নিয়া,transliteration,,leaked as English
+P28,bochdalek hernia,phrase,বখডালেক হার্নিয়া,বখডালেক হার্নিয়া,transliteration,,leaked as English
+P29,intravenous contrast,phrase,শিরায় কনট্রাস্ট,ইন্ট্রাভেনাস কনট্রাস্ট,transliteration,,leaked as English
+D31,hypoinflated,descriptor,অল্পস্ফীত,হাইপোইনফ্লেটেড,transliteration,,repair only; leaked as English
+D32,projectile,descriptor,প্রজেক্টাইল,প্রজেক্টাইল,transliteration,,repair only; leaked as English
+D33,endotracheal,descriptor,এন্ডোট্রাকিয়াল,এন্ডোট্রাকিয়াল,transliteration,,repair only; leaked as English
+D34,retrocardiac,descriptor,হৃদপিণ্ডের পিছনে,রেট্রোকার্ডিয়াক,transliteration,,repair only; leaked as English
+D35,perihilar,descriptor,হাইলামের চারপাশে,পেরিহাইলার,transliteration,,repair only; leaked as English
+D36,calcified,descriptor,ক্যালসিফাইড,ক্যালসিফাইড,transliteration,,repair only; leaked as English
+D37,crowding,descriptor,ঘনসন্নিবিষ্টতা,ক্রাউডিং,transliteration,,repair only; leaked as English
+D38,curvilinear,descriptor,বক্ররৈখিক,কার্ভিলিনিয়ার,translation,,repair only; leaked as English
+D39,endplate,descriptor,এন্ডপ্লেট,এন্ডপ্লেট,transliteration,,repair only
