@@ -1,0 +1,26 @@
+en_sentence,bn_sentence,verified_by_clinician,notes
+No acute cardiopulmonary abnormality.,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,,seen in runs 1-4; most common impression
+No acute cardiopulmonary abnormalities.,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,,
+Negative acute cardiopulmonary abnormality.,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,,uid 30
+No acute cardiopulmonary findings.,কোনো তীব্র কার্ডিওপালমোনারি ফাইন্ডিং নেই।,,"uid 6, 18; MT invented ফাইন্ডমেন্ট"
+No acute cardiopulmonary finding.,কোনো তীব্র কার্ডিওপালমোনারি ফাইন্ডিং নেই।,,
+No acute cardiopulmonary process.,কোনো তীব্র কার্ডিওপালমোনারি প্রক্রিয়া নেই।,,uid 10
+No acute cardiopulmonary disease.,কোনো তীব্র কার্ডিওপালমোনারি রোগ নেই।,,
+No acute findings.,কোনো তীব্র ফাইন্ডিং নেই।,,uid 14
+No pneumothorax.,নিউমোথোরাক্স নেই।,,"uid 13, 18; MT dropped the negation every run"
+No pleural effusion.,প্লুরাল ইফিউশন নেই।,,
+No pleural effusions.,প্লুরাল ইফিউশন নেই।,,
+No pneumothorax or pleural effusion.,নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,,uid 12
+No pleural effusion or pneumothorax.,প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,,
+No pneumothorax or large pleural effusion.,নিউমোথোরাক্স বা বড় প্লুরাল ইফিউশন নেই।,,uid 6; MT dropped the negation
+No focal consolidation.,কোনো ফোকাল কনসোলিডেশন নেই।,,
+No evidence of pneumothorax.,নিউমোথোরাক্সের কোনো প্রমাণ নেই।,,uid 17; MT merged it with the next sentence
+No acute bony abnormality.,কোনো তীব্র হাড়ের অস্বাভাবিকতা নেই।,,"uid 10, 12"
+Lungs are clear bilaterally.,উভয় পাশের ফুসফুস পরিষ্কার।,,uid 12
+The lungs are clear.,ফুসফুস পরিষ্কার।,,
+Lungs are clear.,ফুসফুস পরিষ্কার।,,
+Clear lungs.,ফুসফুস পরিষ্কার।,,uid 2
+Heart size within normal limits.,হৃদপিণ্ডের আকার স্বাভাবিক সীমার মধ্যে।,,uid 18
+Heart size is normal.,হৃদপিণ্ডের আকার স্বাভাবিক।,,
+Normal heart size.,হৃদপিণ্ডের আকার স্বাভাবিক।,,uid 30
+Osseous structures intact.,অস্থি কাঠামো অক্ষত।,,uid 17; MT merged it with the previous sentence
