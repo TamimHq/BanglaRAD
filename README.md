@@ -53,9 +53,11 @@ banglarad/
 ├── data/
 │   ├── prepare_iu_xray.py   # download→parse→patient-level split→manifest.csv
 │   ├── normalize_tags.py    # MeSH tags→multi-label matrix; laterality as attribute
-│   ├── translate_reports.py # EN→BN, mask-translate-substitute + self-verifying retry loop
+│   ├── translate_reports.py # EN→BN per sentence: memory, rewrite, cache, self-verifying retry loop
+│   ├── mine_sentences.py    # most frequent sentences, to fill the translation memory
 │   └── lexicon/
-│       └── bn_radiology_terms.csv  # controlled EN→BN radiology lexicon (needs clinician sign-off)
+│       ├── bn_radiology_terms.csv  # controlled EN→BN radiology lexicon (needs clinician sign-off)
+│       └── translation_memory.csv  # verified EN→BN sentences, reused without the model
 ├── docs/
 │   ├── project_pitch.md           # one-page pitch for a clinical collaborator
 │   └── study_protocol_outline.md  # BMRC/NREC-format retrospective study outline
@@ -97,14 +99,16 @@ Outputs land in `/kaggle/working/iu_xray_processed/`
 
 1. Run `normalize_tags.py` and confirm pleural effusion + atelectasis become
    reliably evaluable.
-2. Run `translate_reports.py` on the full corpus (Kaggle GPU). Each report is
-   translated, checked by a verifier (lost terms, negation, English leakage,
-   length), and retried with up to 4 strategies until it passes; reports that
-   never pass are kept as `needs_review`. Record the first-attempt vs final
-   pass rate — it's a reportable result.
-3. Have a clinician verify `lexicon/bn_radiology_terms.csv` and review a
+2. Run `mine_sentences.py` to find the most frequent sentences, add verified
+   Bengali for the top ones to `lexicon/translation_memory.csv`.
+3. Run `translate_reports.py`. Reports are translated sentence by sentence:
+   memory first, then verb-less fragments rewritten ("No X." → "There is no X."),
+   then each unique sentence goes through the check-and-retry loop once.
+   Status per report: `accepted`, `accepted_unmasked` (review first), or
+   `needs_review`.
+4. Have a clinician verify the lexicon and translation memory, and review a
    stratified sample of translations, including some `accepted` ones.
-4. Then: Bengali clinical-efficacy labeler and the Stage A English baseline.
+5. Then: Bengali clinical-efficacy labeler and the Stage A English baseline.
 
 Tests: `python tests/test_translate_pipeline.py` (no GPU needed).
 

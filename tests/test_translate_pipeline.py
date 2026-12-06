@@ -45,8 +45,10 @@ def test_verifier():
                      "Midline sternotomy . Pulmonary arteries বর্ধিত .", 0, 0, 0, 0.10)
     check("English leak flagged", "english_leak" in leak["reasons"])
 
-    loop = tr.verify("Clear lungs.", " ".join(["ফুসফুস"] * 20), 0, 0, 0, 0.10)
+    loop = tr.verify("The lungs are clear bilaterally.", " ".join(["ফুসফুস"] * 20), 0, 0, 0, 0.10)
     check("looping output flagged by length", "length" in loop["reasons"])
+    short = tr.verify("Clear lungs.", "ফুসফুস দুটি সম্পূর্ণ পরিষ্কার", 0, 0, 0, 0.10)
+    check("short sentences skip the length check", "length" not in short["reasons"])
 
     check("bad translations score lower than good",
           max(flipped["reward"], lost["reward"], leak["reward"]) < good["reward"])
@@ -97,7 +99,8 @@ def test_loop_retries_until_good():
     check("accepted text keeps both clinical terms",
           "পালমোনারি ইডিমা" in r["text"] and "কার্ডিওমেগালি" in r["text"])
     check("empty field is accepted without translating", res[1]["ok"] and res[1]["attempts"] == 0)
-    check("every attempt was logged", len(log) == r["attempts"])
+    # two sentences, each tried r["attempts"] times
+    check("every attempt was logged (per sentence)", len(log) == 2 * r["attempts"])
     check("rewards in log rise to the accepted attempt", log[-1]["reward"] > log[0]["reward"])
 
 
@@ -237,8 +240,83 @@ def test_unmask_fallback():
           r["ok"] and r["attempts"] == len(tr.STRATEGIES))
     check("the dropped term is recorded as unmasked",
           "acute cardiopulmonary abnormality" in r["unmasked"])
-    check("first four attempts were logged as lost_term",
-          all("lost_term" in e["reasons"] for e in log[:4]))
+    check("earlier attempts were logged as lost_term",
+          all("lost_term" in e["reasons"] for e in log[:len(tr.STRATEGIES) - 1]))
+
+
+# ----------------------------------------------------------------- sentence-level pipeline
+def test_rewrite_verbless():
+    check("'No pneumothorax.' rewritten",
+          tr.rewrite_verbless("No pneumothorax.") == "There is no pneumothorax.")
+    check("'Negative acute ...' rewritten",
+          tr.rewrite_verbless("Negative acute cardiopulmonary abnormality.")
+          == "There is no acute cardiopulmonary abnormality.")
+    check("'Negative for X' rewritten",
+          tr.rewrite_verbless("Negative for pneumoperitoneum.") == "There is no pneumoperitoneum.")
+    keep = "No focal consolidation, no definite pleural effusion seen."
+    check("sentence with a verb is left alone", tr.rewrite_verbless(keep) == keep)
+    check("non-negated sentence left alone", tr.rewrite_verbless("Clear lungs.") == "Clear lungs.")
+
+
+def test_negative_counts_as_negation():
+    v = tr.verify("Negative acute cardiopulmonary abnormality.",
+                  "নেতিবাচক তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা।", 0, 0, 0, 0.10)
+    check("uid 30: 'Negative' alone is a source negation (no false negation_added)",
+          "negation_added" not in v["reasons"])
+
+
+def test_translation_memory_bypasses_model():
+    tm = tr.load_tm(os.path.join(HERE, "..", "data", "lexicon", "translation_memory.csv"))
+    check("translation memory loads", len(tm) > 0)
+
+    def must_not_be_called(texts, gen):
+        raise AssertionError("model called for a sentence in memory")
+    log = []
+    res = tr.translate_field(["No pneumothorax. Lungs are clear."], [1], "findings",
+                             MASK, REPAIR, must_not_be_called, tr.STRATEGIES, 0.10,
+                             log, tm=tm)
+    r = res[0]
+    check("memory sentences need no model call", r["ok"] and r["tm_hits"] == 2 and not log)
+    check("memory output is the verified Bengali", r["text"] == "নিউমোথোরাক্স নেই। ফুসফুস পরিষ্কার।")
+    check("lookup ignores case and spacing",
+          tr.norm_sentence("  no PNEUMOTHORAX . ") == tr.norm_sentence("No pneumothorax."))
+
+
+def test_cache_translates_each_sentence_once():
+    calls = []
+
+    def counting(texts, gen):
+        calls.extend(texts)
+        return ["কোনো " + " ".join(f"__T{p}__" for p in tr.PH_RE.findall(t)) + " নেই।"
+                for t in texts]
+    log, cache = [], {}
+    texts = ["There is no pleural effusion."] * 5
+    res = tr.translate_field(texts, [1, 2, 3, 4, 5], "findings", MASK, REPAIR,
+                             counting, tr.STRATEGIES, 0.10, log, cache=cache)
+    check("identical sentence across 5 reports translated once", len(calls) == 1)
+    check("all 5 reports get the translation", all(r["ok"] and r["text"] for r in res))
+
+
+def test_mixed_report_memory_plus_model():
+    tm = {tr.norm_sentence("No pneumothorax."): "নিউমোথোরাক্স নেই।"}
+
+    def good(texts, gen):
+        return ["মৃদু " + " ".join(f"__T{p}__" for p in tr.PH_RE.findall(t)) + "।" for t in texts]
+    log = []
+    res = tr.translate_field(["Mild cardiomegaly. No pneumothorax."], [1], "findings",
+                             MASK, REPAIR, good, tr.STRATEGIES, 0.10, log, tm=tm)
+    r = res[0]
+    check("report mixes model and memory sentences in order",
+          r["text"] == "মৃদু কার্ডিওমেগালি। নিউমোথোরাক্স নেই।" and r["tm_hits"] == 1)
+
+
+def test_report_status():
+    ok = {"ok": True, "unmasked": []}
+    unm = {"ok": True, "unmasked": ["acute cardiopulmonary abnormality"]}
+    bad = {"ok": False, "unmasked": []}
+    check("clean -> accepted", tr.report_status(ok, ok) == "accepted")
+    check("unmasked term -> accepted_unmasked", tr.report_status(ok, unm) == "accepted_unmasked")
+    check("any failure -> needs_review", tr.report_status(bad, unm) == "needs_review")
 
 
 if __name__ == "__main__":
@@ -253,4 +331,10 @@ if __name__ == "__main__":
     test_meaning_errors_are_masked()
     test_real_run_3_cases()
     test_unmask_fallback()
+    test_rewrite_verbless()
+    test_negative_counts_as_negation()
+    test_translation_memory_bypasses_model()
+    test_cache_translates_each_sentence_once()
+    test_mixed_report_memory_plus_model()
+    test_report_status()
     print("\nall tests passed")
