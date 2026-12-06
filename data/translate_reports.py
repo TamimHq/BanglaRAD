@@ -48,13 +48,17 @@ length             Bengali/English word ratio outside [0.4, 2.5] (sentences
                    of 4+ words only; catches cut-off or looping output)
 number_mismatch    a number in the English is missing from the Bengali
                    (Bengali digits accepted); "4.5 cm" -> "4. 5" fails
+without_inverted   "A without B" came out as "B without A": in the raw output
+                   the term just before ছাড়া is not one the English negated
+                   ("lungs clear without infiltrate" -> "infiltrate clear
+                   without lungs")
 imperative         Bengali command form (করুন, দেখুন ...) where the English
                    gives no recommendation: "Clear lungs" -> "clean the lungs"
-roundtrip_low      (only with --roundtrip gate) the Bengali, translated back
-                   to English, scores below --roundtrip-min chrF against the
-                   source; catches dropped words and wrong senses outside the
-                   lexicon. --roundtrip report (default) only scores and lists
-                   the lowest sentences, to calibrate the threshold.
+roundtrip_low      (only with --roundtrip gate) back-translation chrF below
+                   --roundtrip-min. NOT recommended as a gate: calibrated on
+                   260 hand-judged sentences, no threshold separated errors
+                   from good translations (best precision 0.5 at 15% recall).
+                   Default 'report' keeps the back-translation as a review aid.
 
 Reward (ranks attempts; 1.0 = perfect)
     1 - 0.5*lost_frac - 0.4*negation_frac - 1.0*latin_ratio
@@ -121,6 +125,13 @@ STRATEGIES = [
     # to appear in the output. Recorded in bn_inline_terms.
     {"name": "beam5_inline_lost", "inline_lost": True, "gen": {"num_beams": 5}},
 ]
+
+# Lexicon categories that are masked before translation. 'modifier' holds
+# adjectives the model gets the wrong sense of (anterior -> "previous",
+# lateral -> "neighbouring"); masking them is safe because a dropped term is
+# retried and finally inlined with its presence verified.
+MASK_CATEGORIES = {"finding", "anatomy", "status", "phrase", "modifier"}
+REPAIR_CATEGORIES = MASK_CATEGORIES | {"descriptor"}
 
 LENGTH_MIN, LENGTH_MAX = 0.4, 2.5
 LENGTH_MIN_WORDS = 4      # length check only for sentences this long
@@ -413,6 +424,33 @@ EN_ADVICE = re.compile(r"\b(recommend|recommended|recommendation|please|consider
                        r"suggest|suggested|correlat\w*|advise\w*|follow-?up)\b", re.IGNORECASE)
 
 
+WITHOUT_EN = re.compile(r"\bwithout\b", re.IGNORECASE)
+BN_WITHOUT = {nfc("ছাড়া"), nfc("ছাড়াই")}
+TOKEN_OR_PH = re.compile(r"_{1,2}\s*T\s*\d+\s*_{1,2}|[^\s।,.;:!?()]+")
+
+
+def without_inverted(masked_src, raw_bn):
+    """True if 'A without B' came out as 'B without A'.
+
+    Uses placeholders: the English terms after 'without' (to the end of the
+    clause) are the ones that must be negated. In the raw Bengali, the
+    placeholder immediately before ছাড়া must be one of them. If the token
+    before ছাড়া is not a placeholder, nothing is checked."""
+    want = set()
+    for m in WITHOUT_EN.finditer(masked_src or ""):
+        clause = re.split(r"[.;]", masked_src[m.end():], maxsplit=1)[0]
+        want |= {int(x) for x in PH_RE.findall(clause)}
+    if not want:
+        return False
+    toks = TOKEN_OR_PH.findall(nfc(raw_bn or ""))
+    for j, t in enumerate(toks):
+        if nfc(t) in BN_WITHOUT and j > 0:
+            m = PH_RE.fullmatch(toks[j - 1].strip())
+            if m and int(m.group(1)) not in want:
+                return True
+    return False
+
+
 def missing_numbers(src, bn):
     """Numbers in the English that do not appear in the Bengali.
     Bengali digits are converted first, so '৪.৫' matches '4.5'."""
@@ -520,7 +558,7 @@ def chrf(hyp, ref, max_n=6, beta=2.0):
 # --------------------------------------------------------------------------- #
 # Translator
 # --------------------------------------------------------------------------- #
-def build_translator(model_name, device, batch_size, max_len):
+def build_translator(model_name, device, batch_size, max_len, fp16=False):
     """Return (translate, back_translate):
     translate(texts, gen_kwargs) -> list[str]   eng_Latn -> ben_Beng
     back_translate(texts)        -> list[str]   ben_Beng -> eng_Latn
@@ -531,7 +569,8 @@ def build_translator(model_name, device, batch_size, max_len):
     print(f"[model] loading {model_name} on {device} ...")
     tok = AutoTokenizer.from_pretrained(model_name, src_lang="eng_Latn")
     tok_bn = AutoTokenizer.from_pretrained(model_name, src_lang="ben_Beng")
-    model = AutoModelForSeq2SeqLM.from_pretrained(model_name).to(device).eval()
+    dtype = torch.float16 if (fp16 and device == "cuda") else None
+    model = AutoModelForSeq2SeqLM.from_pretrained(model_name, torch_dtype=dtype).to(device).eval()
     bos = tok.convert_tokens_to_ids("ben_Beng")
     bos_en = tok.convert_tokens_to_ids("eng_Latn")
 
@@ -627,7 +666,8 @@ def translate_sentences(sents, field, terms, repair_terms, translate,
         outs = translate(row_masked, strat["gen"])
         # pass 1: substitute, repair, rule-based checks
         checked = []
-        for i, raw, mp, il, expect in zip(rows, outs, row_maps, inline, row_expect):
+        for i, raw, mp, il, expect, msrc in zip(rows, outs, row_maps, inline,
+                                                row_expect, row_masked):
             txt, seen, dups = substitute_detail(nfc(raw), mp)
             if not strat.get("inline_lost"):
                 lost_terms[i] |= {en_maps[i][j] for j in set(mp) - seen}
@@ -636,6 +676,10 @@ def translate_sentences(sents, field, terms, repair_terms, translate,
             n_exp = len(mp) + sum(expect.values())
             n_surv = len(seen) + sum(min(txt.count(bn), c) for bn, c in expect.items())
             v = verify(sents[i], txt, n_exp, n_surv, dups, max_latin)
+            if without_inverted(msrc, raw):
+                v["reasons"] = v["reasons"] + ["without_inverted"]
+                v["ok"] = False
+                v["reward"] = round(max(0.0, v["reward"] - 0.4), 4)
             v["roundtrip"], v["back"] = None, ""
             checked.append((i, txt, il, v))
 
@@ -807,6 +851,8 @@ def main():
     ap.add_argument("--log", default=os.path.join(default_dir, "bn_attempt_log.csv"))
     ap.add_argument("--model", default="facebook/nllb-200-distilled-600M")
     ap.add_argument("--batch-size", type=int, default=16)
+    ap.add_argument("--fp16", action="store_true",
+                    help="Load the model in half precision (needed for nllb-200-3.3B on a 16 GB GPU).")
     ap.add_argument("--max-len", type=int, default=256)
     ap.add_argument("--max-attempts", type=int, default=len(STRATEGIES),
                     help=f"How many strategies to try (1..{len(STRATEGIES)}).")
@@ -846,8 +892,8 @@ def main():
         df = df.head(args.limit)
     df = df.reset_index(drop=True)
 
-    mask_terms = load_lexicon(args.lexicon, {"finding", "anatomy", "status", "phrase"})
-    repair_terms = load_lexicon(args.lexicon, {"finding", "anatomy", "descriptor", "status", "phrase"})
+    mask_terms = load_lexicon(args.lexicon, MASK_CATEGORIES)
+    repair_terms = load_lexicon(args.lexicon, REPAIR_CATEGORIES)
     tm = load_tm(args.tm)
     strategies = STRATEGIES[:max(1, min(args.max_attempts, len(STRATEGIES)))]
     print(f"[lexicon] {len(mask_terms)} terms masked, {len(repair_terms)} used for repair")
@@ -855,8 +901,8 @@ def main():
     print(f"[data] {len(df)} studies (rows {args.offset}..{args.offset + len(df) - 1}), "
           f"up to {len(strategies)} attempts per sentence")
 
-    translate, back_translate = build_translator(args.model, device,
-                                                 args.batch_size, args.max_len)
+    translate, back_translate = build_translator(args.model, device, args.batch_size,
+                                                 args.max_len, fp16=args.fp16)
     rt = {"fn": back_translate, "mode": args.roundtrip, "min": args.roundtrip_min}
 
     log, cache = [], {}
@@ -906,14 +952,18 @@ def main():
     df.to_csv(args.out, index=False)
     pd.DataFrame(log).to_csv(args.log, index=False)
 
-    # sentence-level round-trip table, for calibrating --roundtrip-min
-    rt_rows = [{"sentence": k, "bn": r["text"], "back": r.get("back", ""),
-                "chrf": r.get("roundtrip"), "ok": int(r["ok"]),
-                "reasons": ";".join(r["reasons"])}
-               for k, r in cache.items() if r.get("roundtrip") is not None]
-    rt_path = os.path.join(os.path.dirname(args.out), "bn_roundtrip.csv")
-    if rt_rows:
-        pd.DataFrame(rt_rows).sort_values("chrf").to_csv(rt_path, index=False)
+    # every unique model-translated sentence with its final translation, for
+    # human review and for comparing models on the same sentences
+    sent_rows = [{"sentence": k, "bn": r["text"], "back": r.get("back", ""),
+                  "chrf": r.get("roundtrip"), "ok": int(r["ok"]),
+                  "reasons": ";".join(r["reasons"]), "attempts": r.get("attempts"),
+                  "model": args.model}
+                 for k, r in cache.items()]
+    sent_path = os.path.splitext(args.out)[0] + "_sentences.csv"
+    if sent_rows:
+        pd.DataFrame(sent_rows).to_csv(sent_path, index=False)
+    rt_rows = [r for r in sent_rows if r["chrf"] is not None]
+    rt_path = sent_path
 
     # ------------------------------------------------------------------ #
     n = len(df)
@@ -963,7 +1013,7 @@ def main():
         q = sc.quantile([0.05, 0.10, 0.25, 0.50]).round(3).tolist()
         print(f"\nROUND-TRIP chrF ({args.roundtrip}, {len(sc)} unique sentences): "
               f"p5 {q[0]}  p10 {q[1]}  p25 {q[2]}  median {q[3]}")
-        print(f"  table: {rt_path}")
+        print(f"  all sentences: {sent_path}")
         print("  lowest-scoring sentences that passed the rule checks:")
         low = sorted((r for r in rt_rows if "roundtrip_low" not in r["reasons"]
                       or args.roundtrip == "report"), key=lambda r: r["chrf"])[:10]

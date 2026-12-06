@@ -143,7 +143,7 @@ D26,intraperitoneal,descriptor,উদরগহ্বরস্থ,ইন্ট্
 D27,tortuous,descriptor,আঁকাবাঁকা,টরটুয়াস,transliteration,,repair only; leaked as English
 D28,acromioclavicular,descriptor,অ্যাক্রোমিওক্ল্যাভিকুলার,অ্যাক্রোমিওক্ল্যাভিকুলার,transliteration,,repair only; leaked as English
 D29,humeral,descriptor,হিউমেরাল,হিউমেরাল,transliteration,,repair only; leaked as English
-D30,anterior,descriptor,সম্মুখবর্তী,অ্যান্টেরিয়র,translation,,repair only; leaked as English
+D30,anterior,modifier,সম্মুখবর্তী,অ্যান্টেরিয়র,translation,,masked: MT rendered as পূর্বের (previous)
 A30,vasculature,anatomy,রক্তনালী,ভাস্কুলেচার,transliteration,,MT rendered as স্নায়ুতন্ত্র (nervous system) when not preceded by 'pulmonary'
 F48,scarring,finding,ক্ষতচিহ্ন,স্কারিং,translation,,finding was dropped entirely (uid 308)
 F49,contrast,finding,কনট্রাস্ট,কনট্রাস্ট,transliteration,,MT rendered as পার্থক্য (difference) and বিপরীত (opposite)
@@ -161,3 +161,32 @@ D36,calcified,descriptor,ক্যালসিফাইড,ক্যালসি
 D37,crowding,descriptor,ঘনসন্নিবিষ্টতা,ক্রাউডিং,transliteration,,repair only; leaked as English
 D38,curvilinear,descriptor,বক্ররৈখিক,কার্ভিলিনিয়ার,translation,,repair only; leaked as English
 D39,endplate,descriptor,এন্ডপ্লেট,এন্ডপ্লেট,transliteration,,repair only
+F53,tortuosity,finding,আঁকাবাঁকা ভাব,টরচুয়োসিটি,transliteration,,MT rendered as বাঁধা (constriction)
+F54,eventration,finding,ইভেন্ট্রেশন,ইভেন্ট্রেশন,transliteration,,MT rendered as বিচ্ছিন্নতা (separation)
+F55,degenerative disc disease,finding,ক্ষয়জনিত ডিস্ক রোগ,ডিজেনারেটিভ ডিস্ক ডিজিজ,transliteration,,MT rendered as বিষণ্ন ডিস্ক রোগ (depressed disc disease)
+F56,edema,finding,শোথ,ইডিমা,transliteration,,MT gave ওডেম
+F57,pectus excavatum,finding,পেক্টাস এক্সক্যাভেটাম,পেক্টাস এক্সক্যাভেটাম,transliteration,,MT rendered as নরম স্তন (soft breast)
+F58,rib fracture,finding,পাঁজর ভাঙা,রিব ফ্র্যাকচার,translation,,MT rendered as পাঁজর ভঙ্গি (rib posture)
+F59,fracture,finding,ভাঙা,ফ্র্যাকচার,transliteration,,MT rendered 'fractures may not be demonstrated' as 'cannot be broken'
+F60,foreign body,finding,বাহ্যিক বস্তু,ফরেন বডি,transliteration,,MT rendered as অজানা দেহ (unknown body)
+F61,foreign bodies,finding,বাহ্যিক বস্তু,ফরেন বডি,transliteration,,irregular plural
+F62,emphysematous change,finding,এমফাইসিমেটাস পরিবর্তন,এমফাইসিমেটাস পরিবর্তন,transliteration,,MT rendered as অদ্ভুত পরিবর্তন (weird change)
+F63,crescentic lucency,finding,অর্ধচন্দ্রাকার স্বচ্ছতা,ক্রেসেন্টিক লুসেন্সি,transliteration,,MT rendered lucency as লাইসেন্স (license)
+F64,unfolding,finding,আনফোল্ডিং,আনফোল্ডিং,transliteration,,MT rendered as উন্মোচন (unveiling)
+F65,prosthesis,finding,কৃত্রিম অঙ্গ,প্রস্থেসিস,transliteration,,MT rendered prostheses as প্রোটেজ (protease)
+F66,prostheses,finding,কৃত্রিম অঙ্গ,প্রস্থেসিস,transliteration,,irregular plural
+F67,pneumonia,finding,নিউমোনিয়া,নিউমোনিয়া,transliteration,,MT rendered as ফুসফুস (lung); only 'consolidation/pneumonia' was in the lexicon
+F68,suture material,finding,সেলাই উপাদান,সেলাই উপাদান,translation,,MT rendered as সূঁচের উপাদান (needle material)
+A31,vascularity,anatomy,রক্তনালীর গঠন,ভাস্কুলারিটি,transliteration,,MT rendered as নেশাগ্রস্ততা (addiction)
+A32,femoral head,anatomy,ফিমারের মাথা,ফিমোরাল হেড,transliteration,,MT rendered as চর্মসার মাথা (emaciated head)
+A33,hip,anatomy,নিতম্বের অস্থিসন্ধি,হিপ,transliteration,,MT rendered as কপাল (forehead)
+A34,ascending aorta,anatomy,ঊর্ধ্বগামী মহাধমনী,অ্যাসেন্ডিং অ্যাওর্টা,transliteration,,MT rendered ascending as উর্ধ্বতন (superior)
+P30,aortic calcification,phrase,অ্যাওর্টিক ক্যালসিফিকেশন,অ্যাওর্টিক ক্যালসিফিকেশন,transliteration,,MT dropped 'aortic'
+P31,body habitus,phrase,দৈহিক গঠন,দৈহিক গঠন,translation,,MT rendered as বাসস্থান (habitat)
+P32,well-inflated,phrase,ভালভাবে স্ফীত,ভালভাবে স্ফীত,translation,,MT rendered as ভাল উঁচু (well high)
+M01,lateral,modifier,পার্শ্বীয়,ল্যাটেরাল,transliteration,,MT rendered as পার্শ্ববর্তী (neighbouring)
+M02,supine,modifier,চিৎ হয়ে শোয়া,সুপাইন,transliteration,,MT rendered as পিছনের (back)
+M03,ovoid,modifier,ডিম্বাকার,ডিম্বাকার,translation,,MT rendered as ডিম্বাশয় (ovary)
+M04,vague,modifier,অস্পষ্ট,অস্পষ্ট,translation,,MT rendered as বেগ (velocity)
+M05,oblique,modifier,তির্যক,অবলিক,transliteration,,MT rendered as আস্তে আস্তে (slowly)
+M06,prominence,modifier,প্রকটতা,প্রমিনেন্স,transliteration,,MT rendered as অগ্রাধিকার (priority)

@@ -17,8 +17,8 @@ import pandas as pd  # noqa: E402
 import translate_reports as tr  # noqa: E402
 
 LEX = os.path.join(HERE, "..", "data", "lexicon", "bn_radiology_terms.csv")
-MASK = tr.load_lexicon(LEX, {"finding", "anatomy", "status", "phrase"})
-REPAIR = tr.load_lexicon(LEX, {"finding", "anatomy", "descriptor", "status", "phrase"})
+MASK = tr.load_lexicon(LEX, tr.MASK_CATEGORIES)
+REPAIR = tr.load_lexicon(LEX, tr.REPAIR_CATEGORIES)
 
 
 def check(name, cond):
@@ -482,6 +482,41 @@ def test_run7_terms_masked():
         check(f"'{term}' is masked", len(mp) == 1)
 
 
+# ----------------------------------------------------------------- fixes from run 8
+def test_without_inversion():
+    src = "The lungs are clear without infiltrate."
+    m, mp = tr.mask(src, MASK)
+    lungs = [i for i, b in mp.items() if b == "ফুসফুস"][0]
+    infil = [i for i, b in mp.items() if b == "ইনফিলট্রেট"][0]
+    bad = f"__T{lungs}__ ছাড়া __T{infil}__ পরিষ্কার।"      # "infiltrate clear without lungs"
+    good = f"__T{infil}__ ছাড়া __T{lungs}__ পরিষ্কার।"
+    check("'clear without infiltrate' inverted is caught", tr.without_inverted(m, bad))
+    check("correct order passes", not tr.without_inverted(m, good))
+
+    m, mp = tr.mask("Lungs are clear without focal consolidation, effusion, or pneumothorax.", MASK)
+    ids = list(mp)
+    lungs = [i for i, b in mp.items() if b == "ফুসফুস"][0]
+    last = [i for i in ids if i != lungs][-1]
+    ok_bn = "".join(f"__T{i}__ , " for i in ids if i != lungs) + f"__T{last}__ ছাড়া __T{lungs}__ পরিষ্কার।"
+    check("a list after 'without' is not a false alarm", not tr.without_inverted(m, ok_bn))
+    check("'without evidence of X' -> 'প্রমাণ ছাড়াই' is not checked",
+          not tr.without_inverted("lungs without evidence of __T0__", "__T0__ এর কোনো প্রমাণ ছাড়াই"))
+
+
+def test_run8_terms_masked():
+    for src, wrong in [("Heart size and vascularity are normal.", "নেশাগ্রস্ততা"),
+                       ("Severe arthritic changes in both hips.", "কপাল"),
+                       ("Mild tortuosity of the aorta.", "বাঁধা"),
+                       ("Stable degenerative disc disease.", "বিষণ্ন"),
+                       ("Anterior osteophytes of the thoracic spine.", "পূর্বের"),
+                       ("Not visualized on lateral exam.", "পার্শ্ববর্তী"),
+                       ("Bilateral breast prostheses are noted.", "প্রোটেজ"),
+                       ("There is no evidence of pneumonia.", "ফুসফুস")]:
+        m, mp = tr.mask(src, MASK)
+        out, _, _ = tr.substitute(m, mp)
+        check(f"pinned, never '{wrong}': {src}", len(mp) >= 1 and wrong not in out)
+
+
 if __name__ == "__main__":
     test_verifier()
     test_repair()
@@ -513,4 +548,6 @@ if __name__ == "__main__":
     test_chrf()
     test_roundtrip_modes()
     test_run7_terms_masked()
+    test_without_inversion()
+    test_run8_terms_masked()
     print("\nall tests passed")
