@@ -1,0 +1,74 @@
+id,english_term,category,bn_translation,bn_transliteration,preferred_form,verified_by_clinician,notes
+F01,cardiomegaly,finding,হৃদপিণ্ড বড় হওয়া,কার্ডিওমেগালি,transliteration,,top evaluable finding
+F02,pleural effusion,finding,প্লুরাল ইফিউশন,প্লুরাল ইফিউশন,transliteration,,fluid in pleural space
+F03,pulmonary atelectasis,finding,ফুসফুস চুপসে যাওয়া,অ্যাটেলেকটেসিস,transliteration,,lung collapse
+F04,pulmonary edema,finding,ফুসফুসে পানি জমা,পালমোনারি ইডিমা,transliteration,,
+F05,pulmonary congestion,finding,ফুসফুসে রক্তসঞ্চয়,পালমোনারি কনজেশন,transliteration,,
+F06,consolidation,finding,ফুসফুস জমাট বাঁধা,কনসোলিডেশন,transliteration,,
+F07,opacity,finding,অস্বচ্ছতা,অপাসিটি,transliteration,,
+F08,emphysema,finding,এমফাইসিমা,এমফাইসিমা,transliteration,,
+F09,hyperdistention,finding,অতিস্ফীতি,হাইপারডিসটেনশন,transliteration,,over-inflation of lungs
+F10,hypoinflation,finding,অল্পস্ফীতি,হাইপোইনফ্লেশন,transliteration,,under-inflation of lungs
+F11,granulomatous disease,finding,গ্রানুলোমা রোগ,গ্রানুলোম্যাটাস ডিজিজ,transliteration,,
+F12,nodule,finding,গুটি,নডিউল,transliteration,,
+F13,pneumothorax,finding,ফুসফুসে বাতাস জমা,নিউমোথোরাক্স,transliteration,,air in pleural space (acute)
+F14,consolidation/pneumonia,finding,নিউমোনিয়া,নিউমোনিয়া,transliteration,,
+F15,cicatrix,finding,ক্ষতচিহ্ন,সিকাট্রিক্স,translation,,scarring
+F16,fibrosis,finding,তন্তুময়তা,ফাইব্রোসিস,transliteration,,
+F17,calcinosis,finding,ক্যালসিয়াম জমা,ক্যালসিনোসিস,transliteration,,calcification
+F18,tortuous aorta,finding,আঁকাবাঁকা অ্যাওর্টা,টরটুয়াস অ্যাওর্টা,transliteration,,
+F19,atherosclerosis,finding,ধমনী শক্ত হওয়া,অ্যাথেরোস্ক্লেরোসিস,transliteration,,
+F20,degenerative change,finding,ক্ষয়জনিত পরিবর্তন,ডিজেনারেটিভ চেঞ্জ,translation,,of spine/vertebrae
+F21,spondylosis,finding,স্পন্ডাইলোসিস,স্পন্ডাইলোসিস,transliteration,,
+F22,scoliosis,finding,মেরুদণ্ড বাঁকা,স্কোলিওসিস,transliteration,,
+F23,osteophyte,finding,অস্থিবৃদ্ধি,অস্টিওফাইট,transliteration,,bone spur
+F24,hiatal hernia,finding,হায়াটাল হার্নিয়া,হায়াটাল হার্নিয়া,transliteration,,
+F25,elevated diaphragm,finding,মধ্যচ্ছদা উঁচু হওয়া,এলিভেটেড ডায়াফ্রাম,translation,,
+F26,blunted costophrenic angle,finding,কস্টোফ্রেনিক কোণ ভোঁতা,ব্লান্টেড কস্টোফ্রেনিক অ্যাঙ্গেল,translation,,sign of effusion
+F27,bronchovascular markings,finding,ব্রঙ্কোভাস্কুলার দাগ,ব্রঙ্কোভাস্কুলার মার্কিংস,transliteration,,
+F28,chronic obstructive pulmonary disease,finding,দীর্ঘস্থায়ী বাধাজনিত ফুসফুস রোগ,সিওপিডি,transliteration,,COPD
+F29,effusion,finding,তরল জমা,ইফিউশন,transliteration,,generic fluid
+F30,mass,finding,পিণ্ড,ম্যাস,transliteration,,
+A01,lung,anatomy,ফুসফুস,লাং,translation,,
+A02,lungs,anatomy,ফুসফুস,লাংস,translation,,
+A03,heart,anatomy,হৃদপিণ্ড,হার্ট,translation,,
+A04,cardiac silhouette,anatomy,হৃদপিণ্ডের আকৃতি,কার্ডিয়াক সিলুয়েট,translation,,
+A05,aorta,anatomy,মহাধমনী,অ্যাওর্টা,transliteration,,
+A06,pleura,anatomy,প্লুরা,প্লুরা,transliteration,,
+A07,diaphragm,anatomy,মধ্যচ্ছদা,ডায়াফ্রাম,transliteration,,
+A08,mediastinum,anatomy,মিডিয়াস্টিনাম,মিডিয়াস্টিনাম,transliteration,,
+A09,hilum,anatomy,হাইলাম,হাইলাম,transliteration,,
+A10,costophrenic angle,anatomy,কস্টোফ্রেনিক কোণ,কস্টোফ্রেনিক অ্যাঙ্গেল,transliteration,,
+A11,thoracic vertebrae,anatomy,বক্ষীয় কশেরুকা,থোরাসিক ভার্টিব্রা,translation,,
+A12,thoracic spine,anatomy,বক্ষীয় মেরুদণ্ড,থোরাসিক স্পাইন,translation,,
+A13,trachea,anatomy,শ্বাসনালী,ট্রাকিয়া,translation,,
+A14,lung base,anatomy,ফুসফুসের নিচের অংশ,লাং বেস,translation,,
+A15,lung apex,anatomy,ফুসফুসের শীর্ষ,লাং এপেক্স,translation,,
+A16,rib,anatomy,পাঁজর,রিব,translation,,
+A17,lobe,anatomy,খণ্ড,লোব,translation,,
+A18,lymph nodes,anatomy,লসিকাগ্রন্থি,লিম্ফ নোড,translation,,
+D01,mild,descriptor,মৃদু,মাইল্ড,translation,,
+D02,moderate,descriptor,মাঝারি,মডারেট,translation,,
+D03,severe,descriptor,তীব্র,সিভিয়ার,translation,,
+D04,bilateral,descriptor,উভয় পাশে,বাইল্যাটারাল,translation,,laterality attribute
+D05,left,descriptor,বাম,লেফট,translation,,laterality attribute
+D06,right,descriptor,ডান,রাইট,translation,,laterality attribute
+D07,acute,descriptor,তীব্র/আকস্মিক,অ্যাকিউট,translation,,
+D08,chronic,descriptor,দীর্ঘস্থায়ী,ক্রনিক,translation,,
+D09,focal,descriptor,স্থানীয়,ফোকাল,translation,,
+D10,diffuse,descriptor,ছড়ানো,ডিফিউজ,translation,,
+D11,normal,descriptor,স্বাভাবিক,নরমাল,translation,,
+D12,clear,descriptor,পরিষ্কার,ক্লিয়ার,translation,,lungs are clear
+D13,stable,descriptor,স্থিতিশীল,স্টেবল,translation,,
+D14,unchanged,descriptor,অপরিবর্তিত,আনচেঞ্জড,translation,,
+D15,prominent,descriptor,প্রকট,প্রমিনেন্ট,translation,,
+D16,enlarged,descriptor,বর্ধিত,এনলার্জড,translation,,
+D17,patchy,descriptor,ছোপ ছোপ,প্যাচি,translation,,
+N01,no,negation,না,নো,translation,,for labeler negation detection
+N02,no evidence of,negation,কোনো প্রমাণ নেই,নো এভিডেন্স অফ,translation,,
+N03,without,negation,ছাড়া,উইদাউট,translation,,
+N04,free of,negation,মুক্ত,ফ্রি অফ,translation,,
+N05,negative for,negation,নেতিবাচক,নেগেটিভ ফর,translation,,
+N06,absent,negation,অনুপস্থিত,অ্যাবসেন্ট,translation,,
+N07,not,negation,নয়,নট,translation,,
+N08,no acute,negation,কোনো তীব্র কিছু নেই,নো অ্যাকিউট,translation,,common normal phrase

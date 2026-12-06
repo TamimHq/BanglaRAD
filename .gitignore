@@ -17,6 +17,7 @@ data/raw/
 iu_xray_processed/
 *.csv
 !results/*.csv
+!data/lexicon/*.csv   # the controlled lexicon is source material, track it
 manifest.csv
 labels.csv
 

@@ -19,7 +19,7 @@ evaluation protocol for clinical correctness in a low-resource language.
 |---|---|---|
 | Data prep | IU X-ray download, parse, patient-level split, manifest | ✅ working |
 | Tag normalization | MeSH tags → canonical multi-label set (laterality as attribute) | ✅ working |
-| Bengali corpus | MT + clinical lexicon + human verification | ⏳ next |
+| Bengali corpus | MT + clinical lexicon + human verification | 🔵 lexicon seeded, MT script ready |
 | Stage A | English baseline (DenseNet-121/CheXNet + LSTM) | ⬜ not started |
 | Stage B | English transformer decoder | ⬜ not started |
 | Stage C | Bengali generation (C1 pipeline / C2 direct) | ⬜ not started |
@@ -52,7 +52,10 @@ Key facts established so far (from `data/prepare_iu_xray.py` + `data/normalize_t
 banglarad/
 ├── data/
 │   ├── prepare_iu_xray.py   # download→parse→patient-level split→manifest.csv
-│   └── normalize_tags.py    # MeSH tags→multi-label matrix; laterality as attribute
+│   ├── normalize_tags.py    # MeSH tags→multi-label matrix; laterality as attribute
+│   ├── translate_reports.py # EN→BN via mask-translate-substitute (NLLB-200)
+│   └── lexicon/
+│       └── bn_radiology_terms.csv  # controlled EN→BN radiology lexicon (needs clinician sign-off)
 ├── docs/
 │   ├── project_pitch.md           # one-page pitch for a clinical collaborator
 │   └── study_protocol_outline.md  # BMRC/NREC-format retrospective study outline
@@ -90,9 +93,14 @@ Outputs land in `/kaggle/working/iu_xray_processed/`
 
 ## Next step
 
-Run `normalize_tags.py` (laterality-as-attribute version) and confirm pleural
-effusion + atelectasis become reliably evaluable. The evaluable label list then
-seeds the Bengali clinical lexicon (`translate_reports.py`, not yet written).
+1. Run `normalize_tags.py` and confirm pleural effusion + atelectasis become
+   reliably evaluable.
+2. Smoke-test `translate_reports.py --limit 50` on a Kaggle GPU session; check
+   the placeholder-survival QA number (target ≥95%) and eyeball the Bengali.
+3. Have a clinician verify `lexicon/bn_radiology_terms.csv` (fill the
+   `verified_by_clinician` column) — this is a citable methodology artifact.
+4. Then: Bengali clinical-efficacy labeler (with negation detection) and the
+   Stage A English baseline model.
 
 ## Clinical collaboration
 

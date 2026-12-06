@@ -1,0 +1,247 @@
+#!/usr/bin/env python3
+"""
+translate_reports.py
+====================
+Build the Bengali report corpus for BanglaRAD from the English IU X-ray
+reports in manifest.csv, using a MASK -> TRANSLATE -> SUBSTITUTE pipeline.
+
+Why not just machine-translate the reports?
+-------------------------------------------
+A neural MT model will happily turn "pleural effusion" into an inconsistent
+or wrong Bengali phrase, and it does so differently every time. Clinical
+correctness depends on these terms being rendered EXACTLY and CONSISTENTLY.
+So we:
+
+  1. MASK   : find every controlled term from the lexicon in the English
+              report and replace it with a neutral placeholder the MT model
+              will pass through untouched  ("pleural effusion" -> " __T2__ ").
+  2. TRANSLATE: machine-translate the masked English -> Bengali (NLLB-200).
+  3. SUBSTITUTE: replace each placeholder with the lexicon's agreed Bengali
+              rendering (translation or transliteration, per `preferred_form`).
+
+The surrounding prose is translated fluently; the clinical vocabulary is
+pinned to the verified lexicon. This makes the corpus reproducible and the
+terminology auditable -- which is the whole point of contribution (2).
+
+QA
+--
+The script reports, per run, how many placeholders survived the round trip.
+If MT corrupts placeholders, that number drops and you must harden the
+placeholder format before trusting the corpus. DO NOT skip the QA line.
+
+Inputs
+------
+  manifest.csv                 (from prepare_iu_xray.py)
+  lexicon/bn_radiology_terms.csv (the controlled lexicon)
+
+Output
+------
+  manifest_bn.csv  = manifest + findings_bn, impression_bn, report_full_bn,
+                     plus per-row placeholder-survival counts.
+
+Usage (Kaggle GPU recommended)
+------------------------------
+  pip install transformers sentencepiece torch --quiet
+  python translate_reports.py --limit 50      # smoke test first!
+  python translate_reports.py                 # full corpus
+
+Notes
+-----
+* Default model: facebook/nllb-200-distilled-600M (free, offline, eng_Latn->ben_Beng).
+* Always run --limit 50 first and eyeball the output before the full pass.
+* This produces a MACHINE-TRANSLATED corpus. It is a NOISY baseline that
+  still requires human verification on a stratified sample before use.
+"""
+
+import argparse
+import os
+import re
+import sys
+
+import pandas as pd
+
+
+# --------------------------------------------------------------------------- #
+# Placeholder handling
+# --------------------------------------------------------------------------- #
+# Placeholders must (a) be unique, (b) survive subword tokenization and MT.
+# Underscores + caps digits tend to pass through NLLB intact. The QA step
+# verifies this empirically per run -- do not assume, check.
+PH = lambda i: f" __T{i}__ "
+PH_RE = re.compile(r"__T(\d+)__")
+
+
+def load_lexicon(path):
+    """Return terms sorted longest-first (so 'pleural effusion' masks before 'effusion')."""
+    lex = pd.read_csv(path)
+    needed = {"id", "english_term", "bn_translation", "bn_transliteration", "preferred_form"}
+    missing = needed - set(lex.columns)
+    if missing:
+        sys.exit(f"[ERROR] lexicon missing columns: {missing}")
+
+    terms = []
+    for _, r in lex.iterrows():
+        en = str(r["english_term"]).strip()
+        if not en:
+            continue
+        pref = str(r["preferred_form"]).strip().lower()
+        bn = str(r["bn_transliteration"] if pref == "transliteration"
+                 else r["bn_translation"]).strip()
+        if not bn or bn == "nan":
+            bn = str(r["bn_translation"]).strip()
+        terms.append((en.lower(), bn))
+    # longest english term first to avoid partial-overlap masking
+    terms.sort(key=lambda t: -len(t[0]))
+    return terms
+
+
+def mask(text, terms):
+    """Replace lexicon terms with placeholders. Returns (masked_text, {idx: bn})."""
+    if not isinstance(text, str) or not text.strip():
+        return "", {}
+    masked = text
+    mapping = {}
+    idx = 0
+    for en, bn in terms:
+        # word-boundary, case-insensitive
+        pattern = re.compile(r"\b" + re.escape(en) + r"\b", re.IGNORECASE)
+        if pattern.search(masked):
+            masked = pattern.sub(PH(idx), masked)
+            mapping[idx] = bn
+            idx += 1
+    return masked, mapping
+
+
+def substitute(bn_text, mapping):
+    """Replace placeholders in translated text with Bengali terms. Returns (text, n_survived)."""
+    survived = 0
+
+    def repl(m):
+        nonlocal survived
+        i = int(m.group(1))
+        if i in mapping:
+            survived += 1
+            return mapping[i]
+        return ""  # placeholder got mangled/duplicated -> drop it
+
+    out = PH_RE.sub(repl, bn_text)
+    out = re.sub(r"\s+", " ", out).strip()
+    return out, survived
+
+
+# --------------------------------------------------------------------------- #
+def build_translator(model_name, device, batch_size):
+    """Return a function: list[str] -> list[str] (eng_Latn -> ben_Beng)."""
+    import torch
+    from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+
+    print(f"[model] loading {model_name} on {device} ...")
+    tok = AutoTokenizer.from_pretrained(model_name, src_lang="eng_Latn")
+    model = AutoModelForSeq2SeqLM.from_pretrained(model_name).to(device).eval()
+    bos = tok.convert_tokens_to_ids("ben_Beng")
+
+    @torch.inference_mode()
+    def translate(texts):
+        out = []
+        for i in range(0, len(texts), batch_size):
+            chunk = texts[i:i + batch_size]
+            enc = tok(chunk, return_tensors="pt", padding=True,
+                      truncation=True, max_length=256).to(device)
+            gen = model.generate(**enc, forced_bos_token_id=bos,
+                                 max_length=256, num_beams=4)
+            out.extend(tok.batch_decode(gen, skip_special_tokens=True))
+        return out
+
+    return translate
+
+
+# --------------------------------------------------------------------------- #
+def main():
+    ap = argparse.ArgumentParser()
+    default_dir = ("/kaggle/working/iu_xray_processed"
+                   if os.path.isdir("/kaggle/working") else "./iu_xray_processed")
+    here = os.path.dirname(os.path.abspath(__file__))
+    ap.add_argument("--manifest", default=os.path.join(default_dir, "manifest.csv"))
+    ap.add_argument("--lexicon", default=os.path.join(here, "lexicon", "bn_radiology_terms.csv"))
+    ap.add_argument("--out", default=os.path.join(default_dir, "manifest_bn.csv"))
+    ap.add_argument("--model", default="facebook/nllb-200-distilled-600M")
+    ap.add_argument("--batch-size", type=int, default=16)
+    ap.add_argument("--limit", type=int, default=None, help="Smoke-test on first N rows.")
+    ap.add_argument("--device", default=None, help="cuda / cpu (auto if unset).")
+    args, _ = ap.parse_known_args()
+
+    for p in (args.manifest, args.lexicon):
+        if not os.path.isfile(p):
+            sys.exit(f"[ERROR] not found: {p}")
+
+    import torch
+    device = args.device or ("cuda" if torch.cuda.is_available() else "cpu")
+    if device == "cpu":
+        print("[warn] running on CPU -- this will be slow. Use a Kaggle GPU session.")
+
+    df = pd.read_csv(args.manifest)
+    if args.limit:
+        df = df.head(args.limit).copy()
+    terms = load_lexicon(args.lexicon)
+    print(f"[lexicon] {len(terms)} controlled terms loaded")
+    print(f"[data] translating {len(df)} studies")
+
+    translate = build_translator(args.model, device, args.batch_size)
+
+    def run_field(series):
+        masked, maps = [], []
+        for t in series.fillna(""):
+            m, mp = mask(t, terms)
+            masked.append(m)
+            maps.append(mp)
+        bn_raw = translate(masked)
+        bn_final, survived, expected = [], [], []
+        for raw, mp in zip(bn_raw, maps):
+            txt, s = substitute(raw, mp)
+            bn_final.append(txt)
+            survived.append(s)
+            expected.append(len(mp))
+        return bn_final, survived, expected
+
+    find_bn, find_surv, find_exp = run_field(df["findings"])
+    df["findings_bn"] = find_bn
+
+    if "impression" in df.columns:
+        imp_bn, imp_surv, imp_exp = run_field(df["impression"])
+        df["impression_bn"] = imp_bn
+    else:
+        imp_bn = [""] * len(df)
+        imp_surv = imp_exp = [0] * len(df)
+
+    df["report_full_bn"] = (df["findings_bn"].fillna("") + " "
+                            + df.get("impression_bn", pd.Series([""] * len(df))).fillna("")).str.strip()
+
+    tot_exp = sum(find_exp) + sum(imp_exp)
+    tot_surv = sum(find_surv) + sum(imp_surv)
+    rate = (100.0 * tot_surv / tot_exp) if tot_exp else 100.0
+
+    df.to_csv(args.out, index=False)
+
+    print("\n" + "=" * 68)
+    print("BENGALI CORPUS BUILT")
+    print("=" * 68)
+    print(f"studies translated        : {len(df)}")
+    print(f"placeholders expected     : {tot_exp}")
+    print(f"placeholders survived MT  : {tot_surv}  ({rate:.1f}%)   <-- QA metric")
+    print(f"output                    : {args.out}")
+    print("-" * 68)
+    if rate < 95:
+        print("[warn] placeholder survival < 95% -- MT is corrupting masks.")
+        print("       Harden the placeholder format before trusting this corpus.")
+    print("\nSAMPLE (first 2):")
+    for _, r in df.head(2).iterrows():
+        print("-" * 68)
+        print("EN:", str(r["findings"])[:150])
+        print("BN:", str(r["findings_bn"])[:150])
+    print("=" * 68)
+    print("\nThis is a MACHINE-TRANSLATED corpus: a noisy baseline. Verify a")
+    print("stratified sample with a clinician before using it for training.\n")
+
+
+if __name__ == "__main__":
+    main()
