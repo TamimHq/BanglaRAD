@@ -240,7 +240,13 @@ def rewrite_verbless(s):
 PH = lambda i: f" __T{i}__ "
 # The MT model sometimes damages placeholders ("__T1__" -> "_ T1__", "__ T 1 __").
 # Match any of those forms so a term the model kept is not counted as lost.
-PH_RE = re.compile(r"_{1,2}\s*T\s*(\d+)\s*_{1,2}")
+# The 1.3B model sometimes transliterates it into Bengali script ("__টি১__").
+PH_RE = re.compile(r"_{1,2}\s*(?:T|টি)\s*([0-9০-৯]+)\s*_{1,2}")
+
+
+def ph_id(s):
+    """Placeholder number as int, Bengali digits allowed."""
+    return int(s.translate(str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")))
 
 
 def term_pattern(en):
@@ -287,7 +293,7 @@ def substitute_detail(bn_text, mapping):
 
     def repl(m):
         nonlocal dups
-        i = int(m.group(1))
+        i = ph_id(m.group(1))
         if i not in mapping:
             return ""
         if i in seen:
@@ -321,13 +327,16 @@ def repair(bn_text, repair_terms):
 # --------------------------------------------------------------------------- #
 SRC_NEG = re.compile(r"\b(no|not|without|negative|free of|clear of|absent|neither|nor)\b",
                      re.IGNORECASE)
-BN_NEG = {nfc(w) for w in ("নেই", "না", "নয়", "নাই", "অনুপস্থিত", "ছাড়া", "মুক্ত", "নেতিবাচক")}
+# "নি" alone: older spelling writes the verb suffix apart ("চিহ্নিত করা হয় নি").
+BN_NEG = {nfc(w) for w in ("নেই", "না", "নয়", "নাই", "নি", "অনুপস্থিত", "ছাড়া", "মুক্ত", "নেতিবাচক")}
+FREE = nfc("মুক্ত")
+EN_FREE_OF = re.compile(r"\b(free|clear) of\b", re.IGNORECASE)
 BN_SPLIT = re.compile(r"[\s।,.;:!?()\-]+")
 BN_SENT = re.compile(r"[।.!?]+")
 EN_SENT = re.compile(r"[.!?;]+")
 LATIN_WORD = re.compile(r"[A-Za-z]{2,}")
 NEG_SUFFIX = nfc("নি")   # verb negation suffix: দেখা যায়নি, হয়নি, পাওয়া যায়নি
-EMPHATIC = nfc("ই")      # emphatic ending: ছাড়া -> ছাড়াই
+EMPHATICS = (nfc("ই"), nfc("ও"))   # emphatic endings: ছাড়া -> ছাড়াই, না -> নাও
 
 
 def bn_tokens(text):
@@ -340,9 +349,17 @@ def is_bn_negation(tok):
     tok = nfc(tok)
     if tok in BN_NEG:
         return True
-    if tok.endswith(EMPHATIC) and tok[:-len(EMPHATIC)] in BN_NEG:
-        return True
+    for e in EMPHATICS:
+        if tok.endswith(e) and tok[:-len(e)] in BN_NEG:
+            return True
     return len(tok) > 2 and tok.endswith(NEG_SUFFIX)
+
+
+def bn_negations(bn, src):
+    """Negation tokens in the Bengali. মুক্ত ('free') counts only when the
+    English says 'free of' / 'clear of'; in 'free air' it is not a negation."""
+    allow_free = bool(EN_FREE_OF.search(src or ""))
+    return [t for t in bn_tokens(bn) if is_bn_negation(t) and (allow_free or nfc(t) != FREE)]
 
 
 def negated_sentences(src):
@@ -361,7 +378,7 @@ def negation_added(src, bn):
     if not en_sents or len(en_sents) != len(bn_sents):
         return False
     for e, b in zip(en_sents, bn_sents):
-        if not SRC_NEG.search(e) and any(is_bn_negation(t) for t in bn_tokens(b)):
+        if not SRC_NEG.search(e) and bn_negations(b, e):
             return True
     return False
 
@@ -426,7 +443,7 @@ EN_ADVICE = re.compile(r"\b(recommend|recommended|recommendation|please|consider
 
 WITHOUT_EN = re.compile(r"\bwithout\b", re.IGNORECASE)
 BN_WITHOUT = {nfc("ছাড়া"), nfc("ছাড়াই")}
-TOKEN_OR_PH = re.compile(r"_{1,2}\s*T\s*\d+\s*_{1,2}|[^\s।,.;:!?()]+")
+TOKEN_OR_PH = re.compile(r"_{1,2}\s*(?:T|টি)\s*[0-9০-৯]+\s*_{1,2}|[^\s।,.;:!?()]+")
 
 
 def without_inverted(masked_src, raw_bn):
@@ -439,24 +456,36 @@ def without_inverted(masked_src, raw_bn):
     want = set()
     for m in WITHOUT_EN.finditer(masked_src or ""):
         clause = re.split(r"[.;]", masked_src[m.end():], maxsplit=1)[0]
-        want |= {int(x) for x in PH_RE.findall(clause)}
+        want |= {ph_id(x) for x in PH_RE.findall(clause)}
     if not want:
         return False
     toks = TOKEN_OR_PH.findall(nfc(raw_bn or ""))
     for j, t in enumerate(toks):
         if nfc(t) in BN_WITHOUT and j > 0:
             m = PH_RE.fullmatch(toks[j - 1].strip())
-            if m and int(m.group(1)) not in want:
+            if m and ph_id(m.group(1)) not in want:
                 return True
     return False
 
 
+BN_ORDINAL_WORDS = {1: "প্রথম", 2: "দ্বিতীয়", 3: "তৃতীয়", 4: "চতুর্থ", 5: "পঞ্চম",
+                    6: "ষষ্ঠ", 7: "সপ্তম", 8: "অষ্টম", 9: "নবম", 10: "দশম",
+                    11: "একাদশ", 12: "দ্বাদশ"}
+
+
 def missing_numbers(src, bn):
     """Numbers in the English that do not appear in the Bengali.
-    Bengali digits are converted first, so '৪.৫' matches '4.5'."""
+    Bengali digits are converted first, so '৪.৫' matches '4.5'; an ordinal
+    may also be written as a Bengali word ('10th' -> 'দশম')."""
     want = Counter(NUMBER.findall(src or ""))
     have = Counter(NUMBER.findall((bn or "").translate(BN_DIGITS_TO_ASCII)))
-    return sorted((want - have).elements())
+    missing = want - have
+    bnn = nfc(bn or "")
+    for n in list(missing):
+        word = BN_ORDINAL_WORDS.get(int(float(n))) if "." not in n else None
+        if word and nfc(word) in bnn:
+            del missing[n]
+    return sorted(missing.elements())
 
 
 def imperative_error(src, bn):
@@ -477,7 +506,7 @@ def verify(src, bn, n_expected, n_survived, n_dups, max_latin):
         reasons.append("lost_term")
 
     neg_src = negated_sentences(src)
-    neg_bn = sum(1 for t in bn_tokens(bn) if is_bn_negation(t))
+    neg_bn = len(bn_negations(bn, src))
     neg_missing = max(0, neg_src - neg_bn)
     flip = negation_flip(bn)
     malformed = negation_malformed(bn)

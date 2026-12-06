@@ -41,3 +41,36 @@ first-pass estimate until a clinician reviews them.
 ## Next
 Re-run rows 300–399 with the larger NLLB models and judge the same sentences
 with the same criteria, to measure whether model size reduces the error rate.
+
+## Round 2: NLLB 600M vs 1.3B, rows 300–399 (after round-1 fixes)
+
+Files: `eval_round2_rows300-399_600m_labelled.csv`, `eval_round2_rows300-399_1b_labelled.csv`
+
+Same 309 unique sentences translated by both models with the same pipeline
+(lexicon, checks, retries). Judged with the same criteria and by the same AI
+assistant (Claude); **not clinician-verified**.
+
+| Intact-source sentences (n = 271) | 600M | 1.3B |
+|---|---|---|
+| Accepted by the pipeline | 256 | 252 |
+| Meaning errors among accepted | **8 (3.1%)** | 17 (6.7%) |
+| Meaning errors, all | 16 | 26 |
+| Good translations rejected | 7 | 10 |
+| Median round-trip chrF (accepted) | 0.681 | 0.698 |
+
+Errors shared by both: 12. Only 600M: 4. Only 1.3B: 14 (e.g. apical →
+"coastal", air space → "atmosphere", grossly → "seriously", ascending →
+"upgrading").
+
+**Decision:** keep NLLB-200-distilled-600M. The 1.3B writes more fluent
+Bengali (higher chrF) but makes more meaning errors, and is slower.
+
+**Caveats (important):**
+- The round-1 lexicon fixes were derived from the 600M's errors on these same
+  rows, so 3.1% is optimistic for the 600M, and the comparison may favour it.
+  The 15.4% → 3.1% drop shows the fixes work on the errors they target, not
+  the corpus-wide error rate.
+- An unbiased error rate needs sentences neither model was tuned on: after the
+  full run, judge a random sample from rows never used during development.
+- Higher chrF with more meaning errors is further evidence that round-trip
+  scores track fluency, not clinical correctness.

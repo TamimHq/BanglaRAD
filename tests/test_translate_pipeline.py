@@ -517,6 +517,43 @@ def test_run8_terms_masked():
         check(f"pinned, never '{wrong}': {src}", len(mp) >= 1 and wrong not in out)
 
 
+# ----------------------------------------------------------------- fixes from model comparison
+def test_model_comparison_false_alarms():
+    v = tr.verify("No non-calcified nodules are identified.",
+                  "কোন নন-ক্যালসিফাইড নডিউল চিহ্নিত করা হয় নি।", 0, 0, 0, 0.10)
+    check("'হয় নি' written apart counts as negation", "negation_missing" not in v["reasons"])
+    v = tr.verify("Please note that fractures may not be demonstrated.",
+                  "অনুগ্রহ করে মনে রাখবেন যে ফ্র্যাকচার প্রদর্শিত নাও হতে পারে।", 0, 0, 0, 0.10)
+    check("'নাও' (না + emphatic ও) counts as negation", "negation_missing" not in v["reasons"])
+    v = tr.verify("Concern for left subphrenic free air.",
+                  "বাম সাবফ্রেনিক মুক্ত বাতাসের জন্য উদ্বেগ।", 0, 0, 0, 0.10)
+    check("'free air' -> মুক্ত is not an added negation", "negation_added" not in v["reasons"])
+    v = tr.verify("The lungs are free of focal airspace disease.",
+                  "ফুসফুস ফোকাল এয়ারস্পেস ডিজিজ থেকে মুক্ত।", 0, 0, 0, 0.10)
+    check("'free of' -> মুক্ত still counts as negation", v["ok"])
+    v = tr.verify("Healed right 10th and left 9th rib fracture.",
+                  "ডান দশম ও বাম নবম পাঁজর ভাঙা নিরাময়।", 0, 0, 0, 0.10)
+    check("ordinals as Bengali words ('10th' -> দশম) are not missing numbers",
+          "number_mismatch" not in v["reasons"])
+    v = tr.verify("A 10 mm nodule.", "একটি মিমি নডিউল।", 0, 0, 0, 0.10)
+    check("a truly missing number still fails", "number_mismatch" in v["reasons"])
+    out, surv, _ = tr.substitute("বিবাসিলার __টি১__ এবং দ্বিপাক্ষিক __টি০__।",
+                                 {0: "প্লুরাল ইফিউশন", 1: "এয়ারস্পেস অপাসিটি"})
+    check("placeholder in Bengali script (__টি১__) is substituted",
+          surv == 2 and "এয়ারস্পেস অপাসিটি" in out and "টি১" not in out)
+
+
+def test_model_comparison_terms_masked():
+    for src, wrong in [("Small right apical pneumothorax.", "উপকূলীয়"),
+                       ("No acute air space infiltrate.", "বায়ুমণ্ডল"),
+                       ("Bony thorax grossly unremarkable.", "গুরুতর"),
+                       ("No evidence of pneumonia or aspiration.", "আকাঙ্ক্ষা"),
+                       ("Consistent with known ascending aortic aneurysm.", "আপগ্রেডিং")]:
+        m, mp = tr.mask(src, MASK)
+        out, _, _ = tr.substitute(m, mp)
+        check(f"pinned, never '{wrong}': {src}", len(mp) >= 1 and wrong not in out)
+
+
 if __name__ == "__main__":
     test_verifier()
     test_repair()
@@ -550,4 +587,6 @@ if __name__ == "__main__":
     test_run7_terms_masked()
     test_without_inversion()
     test_run8_terms_masked()
+    test_model_comparison_false_alarms()
+    test_model_comparison_terms_masked()
     print("\nall tests passed")
