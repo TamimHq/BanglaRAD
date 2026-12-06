@@ -149,6 +149,20 @@ def substitute(bn_text, mapping):
     return out, len(seen), dups
 
 
+_LATIN_WORD = re.compile(r"[A-Za-z]{2,}")
+_ANY_WORD = re.compile(r"\w+", re.UNICODE)
+
+
+def latin_ratio(text):
+    """Share of words in a Bengali output that are still Latin script."""
+    if not isinstance(text, str) or not text.strip():
+        return 0.0
+    words = _ANY_WORD.findall(text)
+    if not words:
+        return 0.0
+    return len(_LATIN_WORD.findall(text)) / len(words)
+
+
 # --------------------------------------------------------------------------- #
 def build_translator(model_name, device, batch_size):
     """Return a function: list[str] -> list[str] (eng_Latn -> ben_Beng)."""
@@ -190,6 +204,8 @@ def main():
     ap.add_argument("--mask-categories", default="finding,anatomy",
                     help="Comma-separated lexicon categories to MASK. Negation and "
                          "descriptor are left to MT on purpose (see load_lexicon).")
+    ap.add_argument("--max-latin", type=float, default=0.10,
+                    help="Max share of Latin-script words before a report fails QA.")
     ap.add_argument("--device", default=None, help="cuda / cpu (auto if unset).")
     args, _ = ap.parse_known_args()
     mask_categories = {c.strip().lower() for c in args.mask_categories.split(",") if c.strip()}
@@ -247,6 +263,16 @@ def main():
     tot_dup = sum(find_dup) + sum(imp_dup)
     rate = (100.0 * tot_surv / tot_exp) if tot_exp else 100.0
 
+    # Per-report QA columns, so problem reports can be excluded or reviewed.
+    # bn_lost_terms : clinical terms whose placeholder did not survive MT
+    #                 (the finding is silently missing from the Bengali).
+    # bn_latin_ratio: share of words still in Latin script (untranslated English).
+    df["bn_lost_terms"] = [(fe - fs) + (ie - is_)
+                           for fe, fs, ie, is_ in zip(find_exp, find_surv, imp_exp, imp_surv)]
+    df["bn_latin_ratio"] = df["report_full_bn"].map(latin_ratio).round(3)
+    df["bn_qa_ok"] = ((df["bn_lost_terms"] == 0)
+                      & (df["bn_latin_ratio"] <= args.max_latin)).astype(int)
+
     df.to_csv(args.out, index=False)
 
     print("\n" + "=" * 68)
@@ -256,6 +282,11 @@ def main():
     print(f"placeholders expected     : {tot_exp}")
     print(f"placeholders survived MT  : {tot_surv}  ({rate:.1f}%)   <-- QA metric")
     print(f"duplicate masks dropped   : {tot_dup}")
+    n_lost = int((df["bn_lost_terms"] > 0).sum())
+    n_leak = int((df["bn_latin_ratio"] > args.max_latin).sum())
+    print(f"reports with a lost term  : {n_lost}")
+    print(f"reports with English leak : {n_leak}  (> {args.max_latin:.0%} Latin words)")
+    print(f"reports passing QA        : {int(df['bn_qa_ok'].sum())} / {len(df)}")
     print(f"output                    : {args.out}")
     print("-" * 68)
     if rate < 95:
