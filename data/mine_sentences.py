@@ -33,7 +33,7 @@ from collections import Counter
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from translate_reports import load_tm, norm_sentence, split_sentences  # noqa: E402
+from translate_reports import REDACT, load_tm, norm_sentence, split_sentences  # noqa: E402
 
 
 def main():
@@ -52,12 +52,19 @@ def main():
     df = pd.read_csv(args.manifest)
     tm = load_tm(args.tm)
 
-    counts, example = Counter(), {}
+    counts, example, damaged = Counter(), {}, Counter()
     for col in ("findings", "impression"):
-        if col not in df.columns:
+        # use the marked copy if present, so de-identification damage is skipped
+        src = f"{col}_marked" if f"{col}_marked" in df.columns else col
+        if src not in df.columns:
             continue
-        for text in df[col].dropna():
+        for text in df[src].dropna():
             for s in split_sentences(str(text)):
+                if REDACT in s:
+                    k = norm_sentence(s.replace(REDACT, " "))
+                    if any(ch.isalnum() for ch in k):
+                        damaged[k] += 1
+                    continue
                 k = norm_sentence(s)
                 if k:
                     counts[k] += 1
@@ -79,6 +86,8 @@ def main():
     print("=" * 72)
     print(f"sentences (total)        : {total}")
     print(f"unique sentences         : {len(counts)}")
+    print(f"skipped, de-id damaged   : {sum(damaged.values())}  "
+          f"(e.g. {', '.join(repr(k) for k, _ in damaged.most_common(3))})")
     print(f"covered by memory now    : {in_mem}  ({100 * in_mem / total:.1f}%)  "
           f"from {len(tm)} entries")
     for n in (25, 50, 100, 200):
@@ -88,6 +97,8 @@ def main():
     missing = out[out.in_memory == 0].head(args.top)
     print(f"MOST FREQUENT SENTENCES NOT YET IN MEMORY (top {len(missing)}):")
     for _, r in missing.iterrows():
+        if r["key"] and r["key"][0].isdigit() and len(r["key"]) <= 3:
+            continue   # list numbers are handled by rule
         print(f"{r['count']:>5}  {r['sentence']}")
     print("=" * 72)
     print(f"full table -> {args.out}")

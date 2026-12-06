@@ -223,9 +223,10 @@ def test_real_run_3_cases():
     check("pulmonary vasculature pinned to lexicon", "স্নায়ুতন্ত্র" not in out and "ভাস্কুলেচার" in out)
 
 
-def test_unmask_fallback():
-    """A translator that always drops placeholder 0: the first 4 strategies
-    fail with lost_term, then the 5th stops masking that term and succeeds."""
+def test_inline_fallback():
+    """Translator always drops placeholder 0. The first three strategies fail
+    with lost_term; the last writes the Bengali term into the sentence and
+    succeeds only because that term is present in the output."""
     def drops_t0(texts, gen):
         outs = []
         for t in texts:
@@ -237,12 +238,24 @@ def test_unmask_fallback():
     res = tr.translate_field(["No acute cardiopulmonary abnormality."], [1], "impression",
                              MASK, REPAIR, drops_t0, tr.STRATEGIES, 0.10, log)
     r = res[0]
-    check("fallback accepted the report on the last attempt",
+    check("inline attempt accepted on the last strategy",
           r["ok"] and r["attempts"] == len(tr.STRATEGIES))
-    check("the dropped term is recorded as unmasked",
-          "acute cardiopulmonary abnormality" in r["unmasked"])
+    check("the inlined term is recorded", "acute cardiopulmonary abnormality" in r["inline"])
     check("earlier attempts were logged as lost_term",
           all("lost_term" in e["reasons"] for e in log[:len(tr.STRATEGIES) - 1]))
+
+
+def test_inline_fallback_fails_if_term_dropped_again():
+    # uid 163: "no airspace opacities to suggest pneumonia" ->
+    # "no reason to be infected with pneumonia". The old fallback accepted it.
+    def drops_everything(texts, gen):
+        return ["নিউমোনিয়ায় আক্রান্ত হওয়ার কোনো কারণ নেই।" for _ in texts]
+    log = []
+    res = tr.translate_field(["There are no airspace opacities to suggest pneumonia."], [1],
+                             "findings", MASK, REPAIR, drops_everything, tr.STRATEGIES,
+                             0.10, log)
+    check("uid 163: finding dropped even when inlined -> needs review, not accepted",
+          not res[0]["ok"] and "lost_term" in res[0]["reasons"])
 
 
 # ----------------------------------------------------------------- sentence-level pipeline
@@ -313,11 +326,9 @@ def test_mixed_report_memory_plus_model():
 
 def test_report_status():
     ok = {"ok": True, "unmasked": []}
-    unm = {"ok": True, "unmasked": ["acute cardiopulmonary abnormality"]}
     bad = {"ok": False, "unmasked": []}
     check("clean -> accepted", tr.report_status(ok, ok) == "accepted")
-    check("unmasked term -> accepted_unmasked", tr.report_status(ok, unm) == "accepted_unmasked")
-    check("any failure -> needs_review", tr.report_status(bad, unm) == "needs_review")
+    check("any failure -> needs_review", tr.report_status(bad, ok) == "needs_review")
 
 
 # ----------------------------------------------------------------- fixes from runs 5a/5b
@@ -370,6 +381,45 @@ def test_run5_false_alarms():
           tr.rewrite_verbless("No visualized pneumothorax.") == "There is no visualized pneumothorax.")
 
 
+# ----------------------------------------------------------------- fixes from run 6
+def test_redaction_flagged():
+    def good(texts, gen):
+        return ["কাঠামো অক্ষত।" for _ in texts]
+    log = []
+    res = tr.translate_field([f"The {tr.REDACT} are intact. {tr.REDACT}. No pneumothorax."], [1],
+                             "findings", MASK, REPAIR, good, tr.STRATEGIES, 0.10, log,
+                             tm={tr.norm_sentence("No pneumothorax."): "নিউমোথোরাক্স নেই।"})
+    r = res[0]
+    check("de-id damaged sentence is flagged", r["redacted"] == 1)
+    check("a sentence that was only XXXX is dropped", r["n_sents"] == 2)
+    check("marker never reaches the output", tr.REDACT not in r["text"])
+
+
+def test_leak_policy():
+    t = "বাম hemidiaphragm উঁচু"
+    check("strict: medical English word is leakage", tr.latin_ratio(t) > 0)
+    tr.LEAK_POLICY = "codemix"
+    try:
+        check("codemix: medical English word allowed", tr.latin_ratio(t) == 0)
+        check("codemix: English function words still leakage",
+              tr.latin_ratio("ক্ষয়জনিত পরিবর্তন of the মেরুদণ্ড noted") > 0)
+    finally:
+        tr.LEAK_POLICY = "strict"
+    check("leaked words are listed",
+          tr.leaked_words("বাম hemidiaphragm এবং CABG") == ["hemidiaphragm"])
+
+
+def test_run6_meaning_errors_pinned():
+    for src, wrong in [("Left lower lobe infiltrate is present.", "অনুপ্রবেশ"),
+                       ("There is degenerative joint disease.", "বিষণ্ন"),
+                       ("A nodule in the right midlung is seen.", "পাউন্ড"),
+                       ("PA and lateral views were taken.", "এপি")]:
+        m, mp = tr.mask(src, MASK)
+        out, _, _ = tr.substitute(m, mp)
+        check(f"pinned, never '{wrong}': {src}", "__T" not in m or wrong not in out)
+        check(f"masked: {src}", len(mp) >= 1)
+
+
 if __name__ == "__main__":
     test_verifier()
     test_repair()
@@ -381,7 +431,8 @@ if __name__ == "__main__":
     test_real_run_2_cases()
     test_meaning_errors_are_masked()
     test_real_run_3_cases()
-    test_unmask_fallback()
+    test_inline_fallback()
+    test_inline_fallback_fails_if_term_dropped_again()
     test_rewrite_verbless()
     test_negative_counts_as_negation()
     test_translation_memory_bypasses_model()
@@ -392,4 +443,7 @@ if __name__ == "__main__":
     test_translation_memory_entries_pass_the_checker()
     test_list_markers_and_abbreviations()
     test_run5_false_alarms()
+    test_redaction_flagged()
+    test_leak_policy()
+    test_run6_meaning_errors_pinned()
     print("\nall tests passed")

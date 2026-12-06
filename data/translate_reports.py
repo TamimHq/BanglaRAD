@@ -51,12 +51,22 @@ Reward (ranks attempts; 1.0 = perfect)
     1 - 0.5*lost_frac - 0.4*negation_frac - 1.0*latin_ratio
       - 0.2*length_bad - 0.05*duplicates_dropped
 
+Last-resort attempt
+-------------------
+If a masked term keeps getting dropped, its Bengali form is written directly
+into the English sentence before translating, and the output must contain
+that Bengali form. If the model drops it again, the sentence fails. (An
+earlier version let the model translate the term freely; it then dropped
+the finding silently, e.g. "no airspace opacities to suggest pneumonia" ->
+"no reason to be infected with pneumonia".)
+
 Report status
 -------------
-accepted           every sentence passed (from memory or the loop)
-accepted_unmasked  passed, but a masked term had to be left to the model in
-                   the last-resort attempt -> review these first
-needs_review       at least one sentence failed every attempt
+accepted      every sentence passed (from memory or the loop)
+needs_review  at least one sentence failed every attempt
+Extra columns flag reports to look at first: bn_inline_terms (last-resort
+attempt used), bn_redacted_sentences (sentence damaged by de-identification,
+e.g. "The are intact."), bn_english_words (English left in the output).
 
 What this is and is not
 -----------------------
@@ -98,14 +108,14 @@ STRATEGIES = [
     {"name": "beam12_norepeat",
      "gen": {"num_beams": 12, "no_repeat_ngram_size": 3, "length_penalty": 1.2}},
     # Last resort, only for sentences where a masked term kept getting dropped:
-    # stop masking that term and let the model translate it itself. The term
-    # is recorded in bn_unmasked_terms and the report is marked
-    # accepted_unmasked, so a reviewer checks it first.
-    {"name": "beam5_unmask_lost", "unmask_lost": True, "gen": {"num_beams": 5}},
+    # write the term's Bengali form into the English sentence and require it
+    # to appear in the output. Recorded in bn_inline_terms.
+    {"name": "beam5_inline_lost", "inline_lost": True, "gen": {"num_beams": 5}},
 ]
 
 LENGTH_MIN, LENGTH_MAX = 0.4, 2.5
 LENGTH_MIN_WORDS = 4      # length check only for sentences this long
+REDACT = "⟦R⟧"            # inserted by prepare_iu_xray.py where XXXX was removed
 
 
 def nfc(s):
@@ -356,15 +366,35 @@ def negation_flip(text):
     return False
 
 
+# Leak policy, set from --leak-policy:
+#   strict  : any English word left in the output counts as leakage
+#   codemix : only English function words count ("of the", "noted"); English
+#             medical terms are allowed, as Bangladeshi clinicians often write
+#             them that way. They are still listed in bn_english_words.
+LEAK_POLICY = "strict"
+FUNCTION_WORDS = {"of", "the", "and", "or", "with", "in", "on", "at", "to", "for",
+                  "from", "by", "is", "are", "was", "were", "be", "noted", "seen",
+                  "a", "an", "as", "which", "that", "this", "there", "than",
+                  "into", "within", "has", "have", "not", "no"}
+
+
+def leaked_words(text):
+    """English words left in Bengali output. Uppercase abbreviations (CABG,
+    CT, COPD, PA) are kept in English in Bengali clinical writing, so they
+    are not counted."""
+    return [t for t in bn_tokens(text) if LATIN_WORD.fullmatch(t) and not t.isupper()]
+
+
 def latin_ratio(text):
     if not isinstance(text, str) or not text.strip():
         return 0.0
     toks = bn_tokens(text)
     if not toks:
         return 0.0
-    # Uppercase abbreviations (CABG, CT, COPD, PA) are kept in English in
-    # Bengali clinical writing, so they do not count as leakage.
-    return sum(1 for t in toks if LATIN_WORD.fullmatch(t) and not t.isupper()) / len(toks)
+    leaked = leaked_words(text)
+    if LEAK_POLICY == "codemix":
+        leaked = [w for w in leaked if w.lower() in FUNCTION_WORDS]
+    return len(leaked) / len(toks)
 
 
 def verify(src, bn, n_expected, n_survived, n_dups, max_latin):
@@ -469,6 +499,7 @@ def translate_sentences(sents, field, terms, repair_terms, translate,
     maps = [d[1] for d in details]
     en_maps = [d[2] for d in details]
     lost_terms = [set() for _ in range(n)]   # English terms dropped in any attempt
+    term_bn = dict(terms)
 
     best = [None] * n
     pending = list(range(n))
@@ -477,38 +508,50 @@ def translate_sentences(sents, field, terms, repair_terms, translate,
         if not pending:
             break
 
-        if strat.get("unmask_lost"):
+        if strat.get("inline_lost"):
             rows = [i for i in pending if lost_terms[i]]
             if not rows:
                 continue
-            row_masked, row_maps, unmasked = [], [], []
+            row_masked, row_maps, inline, row_expect = [], [], [], []
             for i in rows:
                 drop = lost_terms[i]
                 keep = [t for t in terms if not any(t[0] in d for d in drop)]
                 m, mp, _ = mask_detail(sents[i], keep)
+                expect = Counter()     # Bengali term -> times it must appear
+                for en in sorted(drop, key=len, reverse=True):
+                    pat = re.compile(r"\b" + term_pattern(en) + r"\b", re.IGNORECASE)
+                    n_occ = len(pat.findall(m))
+                    if n_occ:
+                        m = pat.sub(f" {term_bn[en]} ", m)
+                        expect[term_bn[en]] += n_occ
                 row_masked.append(m)
                 row_maps.append(mp)
-                unmasked.append(sorted(drop))
+                inline.append(sorted(drop))
+                row_expect.append(expect)
         else:
             rows = pending
             row_masked = [masked[i] for i in rows]
             row_maps = [maps[i] for i in rows]
-            unmasked = [[] for _ in rows]
+            inline = [[] for _ in rows]
+            row_expect = [Counter() for _ in rows]
 
         print(f"[{field}] attempt {k} ({strat['name']}): {len(rows)} sentences")
         outs = translate(row_masked, strat["gen"])
         failed = set()
-        for i, raw, mp, um in zip(rows, outs, row_maps, unmasked):
+        for i, raw, mp, il, expect in zip(rows, outs, row_maps, inline, row_expect):
             txt, seen, dups = substitute_detail(nfc(raw), mp)
-            if not strat.get("unmask_lost"):
+            if not strat.get("inline_lost"):
                 lost_terms[i] |= {en_maps[i][j] for j in set(mp) - seen}
             txt = repair(txt, repair_terms)
-            v = verify(sents[i], txt, len(mp), len(seen), dups, max_latin)
+            # inline terms count as expected terms: each must be in the output
+            n_exp = len(mp) + sum(expect.values())
+            n_surv = len(seen) + sum(min(txt.count(bn), c) for bn, c in expect.items())
+            v = verify(sents[i], txt, n_exp, n_surv, dups, max_latin)
             log.append({"field": field, "sentence": sents[i], "attempt": k,
                         "strategy": strat["name"], "reward": v["reward"],
                         "ok": int(v["ok"]), "reasons": ";".join(v["reasons"]),
                         "bn": txt})
-            cand = {**v, "text": txt, "strategy": strat["name"], "unmasked": um,
+            cand = {**v, "text": txt, "strategy": strat["name"], "inline": il,
                     "tm": False}
             if v["ok"]:
                 best[i] = cand                       # reward: accept
@@ -526,8 +569,8 @@ def translate_sentences(sents, field, terms, repair_terms, translate,
 def _empty_result():
     return {"text": "", "reward": 1.0, "ok": True, "reasons": [], "lost": 0,
             "latin": 0.0, "neg_src": 0, "neg_bn": 0, "dups": 0, "attempts": 0,
-            "strategy": "", "first_try_ok": True, "unmasked": [], "tm": False,
-            "tm_hits": 0, "rule_hits": 0, "n_sents": 0}
+            "strategy": "", "first_try_ok": True, "inline": [], "tm": False,
+            "tm_hits": 0, "rule_hits": 0, "redacted": 0, "n_sents": 0}
 
 
 def translate_field(texts, uids, field, terms, repair_terms, translate,
@@ -540,9 +583,16 @@ def translate_field(texts, uids, field, terms, repair_terms, translate,
     # 1. split, look up memory, rewrite, queue unique sentences for the model
     row_segments = []          # per row: list of ("tm", bn) or ("mt", cache_key)
     queue = {}                 # cache_key -> sentence text to translate
+    row_redacted = []
     for t in texts:
-        segs = []
+        segs, n_red = [], 0
         for s in split_sentences(t):
+            if REDACT in s:
+                # words were removed by de-identification; flag, then translate
+                s = re.sub(r"\s+", " ", s.replace(REDACT, " ")).strip()
+                if not re.search(r"[A-Za-z0-9]", s):
+                    continue
+                n_red += 1
             marker = list_marker(s)
             if marker:
                 segs.append(("rule", marker))
@@ -557,6 +607,7 @@ def translate_field(texts, uids, field, terms, repair_terms, translate,
             if ck not in cache and ck not in queue:
                 queue[ck] = rw
         row_segments.append(segs)
+        row_redacted.append(n_red)
 
     # 2. self-verifying loop, once per unique sentence
     if queue:
@@ -569,7 +620,7 @@ def translate_field(texts, uids, field, terms, repair_terms, translate,
 
     # 3. reassemble each row
     out = []
-    for segs in row_segments:
+    for segs, n_red in zip(row_segments, row_redacted):
         if not segs:
             out.append(_empty_result())
             continue
@@ -600,10 +651,11 @@ def translate_field(texts, uids, field, terms, repair_terms, translate,
             "attempts": max([r["attempts"] for r in seg_results], default=0),
             "strategy": "",
             "first_try_ok": all(r["first_try_ok"] for r in seg_results),
-            "unmasked": sorted({u for r in seg_results for u in r["unmasked"]}),
+            "inline": sorted({u for r in seg_results for u in r["inline"]}),
             "tm": tm_hits + rule_hits == len(segs),
             "tm_hits": tm_hits,
             "rule_hits": rule_hits,
+            "redacted": n_red,
             "n_sents": len(segs),
         })
     return out
@@ -611,11 +663,7 @@ def translate_field(texts, uids, field, terms, repair_terms, translate,
 
 # --------------------------------------------------------------------------- #
 def report_status(f, i):
-    if not (f["ok"] and i["ok"]):
-        return "needs_review"
-    if f["unmasked"] or i["unmasked"]:
-        return "accepted_unmasked"
-    return "accepted"
+    return "accepted" if (f["ok"] and i["ok"]) else "needs_review"
 
 
 def print_row(r, full=False):
@@ -625,7 +673,9 @@ def print_row(r, full=False):
     print(f"[uid {r['uid']} | {r['bn_status']}, reward {r['bn_reward']}, "
           f"attempts {r['bn_attempts']}"
           + (f" | {r['bn_fail_reasons']}" if r["bn_fail_reasons"] else "")
-          + (f" | unmasked: {r['bn_unmasked_terms']}" if r["bn_unmasked_terms"] else "")
+          + (f" | inline: {r['bn_inline_terms']}" if r["bn_inline_terms"] else "")
+          + (f" | redacted sentences: {r['bn_redacted_sentences']}"
+             if r["bn_redacted_sentences"] else "")
           + "]")
     print("EN findings  :", str(r["findings"])[:cut])
     print("BN findings  :", str(r["findings_bn"])[:cut])
@@ -658,8 +708,13 @@ def main():
                     help="Skip the first N rows (test on reports not used before).")
     ap.add_argument("--show-review", type=int, default=5,
                     help="How many needs_review reports to print in full.")
+    ap.add_argument("--leak-policy", choices=["strict", "codemix"], default="strict",
+                    help="strict: any English word fails; codemix: only English "
+                         "function words fail, English medical terms allowed.")
     ap.add_argument("--device", default=None, help="cuda / cpu (auto if unset).")
     args, _ = ap.parse_known_args()
+    global LEAK_POLICY
+    LEAK_POLICY = args.leak_policy
 
     for p in (args.manifest, args.lexicon):
         if not os.path.isfile(p):
@@ -689,10 +744,18 @@ def main():
 
     log, cache = [], {}
     uids = df["uid"].tolist()
-    res_f = translate_field(df["findings"].tolist(), uids, "findings", mask_terms,
+    # Prefer the marked copies (from prepare_iu_xray.py) so sentences damaged
+    # by de-identification are flagged. Older manifests fall back to plain text.
+    fcol = "findings_marked" if "findings_marked" in df.columns else "findings"
+    icol = "impression_marked" if "impression_marked" in df.columns else "impression"
+    if fcol == "findings":
+        print("[warn] manifest has no *_marked columns; re-run prepare_iu_xray.py "
+              "to flag de-identification damage")
+    df[fcol] = df[fcol].fillna("")
+    res_f = translate_field(df[fcol].tolist(), uids, "findings", mask_terms,
                             repair_terms, translate, strategies, args.max_latin, log,
                             tm=tm, cache=cache)
-    imp = df["impression"].tolist() if "impression" in df.columns else [""] * len(df)
+    imp = df[icol].fillna("").tolist() if icol in df.columns else [""] * len(df)
     res_i = translate_field(imp, uids, "impression", mask_terms, repair_terms,
                             translate, strategies, args.max_latin, log, tm=tm, cache=cache)
 
@@ -706,8 +769,9 @@ def main():
     df["bn_attempts"] = [max(f["attempts"], i["attempts"]) for f, i in pairs]
     df["bn_fail_reasons"] = [";".join(sorted(set(f["reasons"]) | set(i["reasons"])))
                              for f, i in pairs]
-    df["bn_unmasked_terms"] = [";".join(sorted(set(f["unmasked"]) | set(i["unmasked"])))
-                               for f, i in pairs]
+    df["bn_inline_terms"] = [";".join(sorted(set(f["inline"]) | set(i["inline"])))
+                             for f, i in pairs]
+    df["bn_redacted_sentences"] = [f["redacted"] + i["redacted"] for f, i in pairs]
     df["bn_lost_terms"] = [f["lost"] + i["lost"] for f, i in pairs]
     df["bn_neg_src"] = [f["neg_src"] + i["neg_src"] for f, i in pairs]
     df["bn_neg_bn"] = [f["neg_bn"] + i["neg_bn"] for f, i in pairs]
@@ -715,6 +779,7 @@ def main():
     df["bn_tm_sentences"] = [f["tm_hits"] + i["tm_hits"] for f, i in pairs]
     df["bn_rule_sentences"] = [f["rule_hits"] + i["rule_hits"] for f, i in pairs]
     df["bn_latin_ratio"] = df["report_full_bn"].map(latin_ratio).round(3)
+    df["bn_english_words"] = df["report_full_bn"].map(lambda t: ";".join(leaked_words(t)))
     df["bn_qa_ok"] = (df["bn_status"] == "accepted").astype(int)
     first_ok = [int(f["first_try_ok"] and i["first_try_ok"]) for f, i in pairs]
 
@@ -742,11 +807,15 @@ def main():
     print(f"  list numbers (rule)        : {n_rule}")
     print(f"  unique sentences to model  : {len(cache)}")
     print(f"passed on first attempt      : {pct(n_first)}")
-    print(f"accepted (clean)             : {pct(status['accepted'])}")
-    print(f"accepted, term unmasked      : {pct(status['accepted_unmasked'])}  (review these first)")
+    n_inline = int(((df.bn_status == "accepted") & (df.bn_inline_terms != "")).sum())
+    n_red = int((df.bn_redacted_sentences > 0).sum())
+    print(f"accepted                     : {pct(status['accepted'])}")
+    print(f"  of which a term was inlined: {n_inline}  (presence verified)")
     print(f"needs review                 : {pct(status['needs_review'])}")
+    print(f"reports with de-id damage    : {pct(n_red)}  (bn_redacted_sentences > 0)")
+    print(f"leak policy                  : {LEAK_POLICY}")
     print(f"mean reward                  : {df['bn_reward'].mean():.3f}")
-    print("clean accepted at attempt    : "
+    print("accepted at attempt          : "
           + ", ".join(f"#{k}: {attempts_hist[k]}" for k in sorted(attempts_hist)))
     if reason_counts:
         print("why reviews failed           : "
@@ -760,10 +829,15 @@ def main():
     for idx in list(accepted.index[:1]):
         print_row(df.loc[idx])
 
-    unm = df[df.bn_status == "accepted_unmasked"]
-    if len(unm):
-        print(f"\nACCEPTED WITH UNMASKED TERM (first {min(2, len(unm))} of {len(unm)}):")
-        for idx in list(unm.index[:2]):
+    leaked = Counter(w.lower() for ws in df["bn_english_words"] for w in ws.split(";") if w)
+    if leaked:
+        print("\nENGLISH LEFT IN OUTPUT (top 20; candidates for the lexicon):")
+        print("  " + ", ".join(f"{w} {c}" for w, c in leaked.most_common(20)))
+
+    inl = df[(df.bn_status == "accepted") & (df.bn_inline_terms != "")]
+    if len(inl):
+        print(f"\nACCEPTED VIA INLINE TERM (first {min(2, len(inl))} of {len(inl)}):")
+        for idx in list(inl.index[:2]):
             print_row(df.loc[idx], full=True)
 
     if len(review):

@@ -126,3 +126,21 @@ F43,levoscoliosis,finding,লেভোস্কোলিওসিস,লেভ�
 D19,pleural,descriptor,প্লুরাল,প্লুরাল,transliteration,,repair only: adjective (masking adjectives makes MT drop them)
 D20,parenchymal,descriptor,প্যারেনকাইমাল,প্যারেনকাইমাল,transliteration,,repair only; leaked as English
 D21,noncalcified,descriptor,নন-ক্যালসিফাইড,নন-ক্যালসিফাইড,transliteration,,repair only; leaked as English
+F44,infiltrate,finding,ইনফিলট্রেট,ইনফিলট্রেট,transliteration,,MT rendered as অনুপ্রবেশ (trespass/intrusion) every time
+F45,atelectasis,finding,ফুসফুস চুপসে যাওয়া,অ্যাটেলেকটেসিস,transliteration,,leaked as English (only 'pulmonary atelectasis' was in the lexicon)
+F46,degenerative joint disease,finding,ক্ষয়জনিত জয়েন্ট রোগ,ডিজেনারেটিভ জয়েন্ট ডিজিজ,transliteration,,MT rendered as বিষণ্ন যৌথ রোগ (depressed joint disease)
+F47,costophrenic blunting,finding,কস্টোফ্রেনিক কোণ ভোঁতা হওয়া,কস্টোফ্রেনিক ব্লান্টিং,transliteration,,MT gave ব্লাউটিং
+A28,midlung,anatomy,ফুসফুসের মধ্যভাগ,মিডলাং,translation,,MT rendered as পাউন্ড (pound)
+A29,thoracic aorta,anatomy,বক্ষীয় মহাধমনী,থোরাসিক অ্যাওর্টা,transliteration,,leaked as English
+P25,PA and lateral views,phrase,পিএ ও ল্যাটেরাল ভিউ,পিএ ও ল্যাটেরাল ভিউ,transliteration,,MT turned PA into এপি (AP) - a different projection
+P26,PA and lateral,phrase,পিএ ও ল্যাটেরাল,পিএ ও ল্যাটেরাল,transliteration,,
+P27,lateral view,phrase,ল্যাটেরাল ভিউ,ল্যাটেরাল ভিউ,transliteration,,MT gave সাইডাল ভিউ
+D22,apical,descriptor,শীর্ষস্থ,এপিকাল,transliteration,,repair only; leaked as English
+D23,basilar,descriptor,ভিত্তিস্থ,বেসিলার,transliteration,,repair only; leaked as English
+D24,lobulated,descriptor,খণ্ডিত,লোবুলেটেড,transliteration,,repair only; leaked as English
+D25,ectatic,descriptor,প্রসারিত,এক্টাটিক,transliteration,,repair only; leaked as English
+D26,intraperitoneal,descriptor,উদরগহ্বরস্থ,ইন্ট্রাপেরিটোনিয়াল,transliteration,,repair only; leaked as English
+D27,tortuous,descriptor,আঁকাবাঁকা,টরটুয়াস,transliteration,,repair only; leaked as English
+D28,acromioclavicular,descriptor,অ্যাক্রোমিওক্ল্যাভিকুলার,অ্যাক্রোমিওক্ল্যাভিকুলার,transliteration,,repair only; leaked as English
+D29,humeral,descriptor,হিউমেরাল,হিউমেরাল,transliteration,,repair only; leaked as English
+D30,anterior,descriptor,সম্মুখবর্তী,অ্যান্টেরিয়র,translation,,repair only; leaked as English

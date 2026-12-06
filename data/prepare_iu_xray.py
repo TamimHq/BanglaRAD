@@ -109,6 +109,23 @@ _WS = re.compile(r"\s+")
 _DOTS = re.compile(r"\.\s*\.(\s*\.)*")     # collapse runs of dots left by redaction
 
 
+REDACT = "⟦R⟧"   # marks where de-identification removed words (see mark_text)
+
+
+def mark_text(value):
+    """Like clean_text, but leaves a marker where XXXX was removed.
+
+    IU X-ray's automatic de-identification also replaced some ordinary words
+    with XXXX, so removing them leaves broken sentences ("The XXXX are intact"
+    -> "The are intact."). The marked copy lets later steps flag those
+    sentences instead of treating them as normal English."""
+    if value is None or (isinstance(value, float) and pd.isna(value)):
+        return ""
+    text = _XXXX.sub(f" {REDACT} ", str(value))
+    text = _WS.sub(" ", text)
+    return text.strip()
+
+
 def clean_text(value):
     """Normalise a report field: drop de-id tokens, collapse whitespace/dots."""
     if value is None or (isinstance(value, float) and pd.isna(value)):
@@ -257,6 +274,8 @@ def main():
             "n_images": 1 + len(laterals),
             "findings": findings,
             "impression": impression,
+            "findings_marked": mark_text(rrow[c_find]) if c_find else "",
+            "impression_marked": mark_text(rrow[c_imp]) if c_imp else "",
             "indication": indication,
             "mesh": mesh,
             "report_full": (findings + " " + impression).strip(),

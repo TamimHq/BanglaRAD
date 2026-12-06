@@ -99,16 +99,20 @@ Outputs land in `/kaggle/working/iu_xray_processed/`
 
 1. Run `normalize_tags.py` and confirm pleural effusion + atelectasis become
    reliably evaluable.
-2. Run `mine_sentences.py` to find the most frequent sentences, add verified
-   Bengali for the top ones to `lexicon/translation_memory.csv`.
-3. Run `translate_reports.py`. Reports are translated sentence by sentence:
-   memory first, then verb-less fragments rewritten ("No X." → "There is no X."),
-   then each unique sentence goes through the check-and-retry loop once.
-   Status per report: `accepted`, `accepted_unmasked` (review first), or
-   `needs_review`.
-4. Have a clinician verify the lexicon and translation memory, and review a
+2. Re-run `prepare_iu_xray.py` (adds `findings_marked` / `impression_marked`,
+   which flag sentences damaged by de-identification, e.g. "The are intact.").
+3. Run `mine_sentences.py` and add verified Bengali for the most frequent
+   sentences to `lexicon/translation_memory.csv`.
+4. Run `translate_reports.py`. Per sentence: memory → list-number rule →
+   verb-less rewrite → check-and-retry loop (cached). If a masked term keeps
+   being dropped, its Bengali form is written into the sentence and must
+   appear in the output, or the sentence fails. Reports end `accepted` or
+   `needs_review`; `bn_inline_terms`, `bn_redacted_sentences` and
+   `bn_english_words` mark what to review first. `--leak-policy codemix`
+   allows English medical terms in the Bengali.
+5. Have a clinician verify the lexicon and translation memory, and review a
    stratified sample of translations, including some `accepted` ones.
-5. Then: Bengali clinical-efficacy labeler and the Stage A English baseline.
+6. Then: Bengali clinical-efficacy labeler and the Stage A English baseline.
 
 Tests: `python tests/test_translate_pipeline.py` (no GPU needed).
 
