@@ -30,6 +30,7 @@ Usage on Kaggle (after translate_reports.py has finished):
 import argparse
 import math
 import os
+import re
 import sys
 import unicodedata
 
@@ -45,6 +46,7 @@ DEFAULT_DIR = ("/kaggle/working/iu_xray_processed"
 SHEET_REVIEW = "Review"
 SHEET_REPORTS = "Reports"
 SHEET_GUIDE = "Instructions"
+SHEET_FIXED = "_list_numbers"   # hidden: "1." "2." markers, needed only to rebuild reports
 
 VERDICTS = ["Correct", "Minor fix", "Serious error", "Can't judge"]
 SECTIONS = (("findings", "Findings"), ("impression", "Impression"))
@@ -73,6 +75,12 @@ def shown(r, field):
     """English section as the clinician sees it: XXXX where words were removed."""
     v = r.get(f"{field}_marked", r.get(field))
     return cell(v).replace(tr.REDACT, "XXXX")
+
+
+def words_only(t):
+    """Text without tokens that are only punctuation, for comparing a rebuilt
+    section with the stored one (older corpora kept '. .' for empty sentences)."""
+    return " ".join(w for w in str(t).split() if re.search(r"\w", w))
 
 
 def is_normal(mesh):
@@ -138,7 +146,8 @@ def report_rows(r, tm, sent_bn, sent_ok):
                 d["auto_ok"] = 1
             parts.append(d["bn"] or "")
         rebuilt = nfc(" ".join(p for p in parts if p))
-        if segs and (rebuilt != stored or any(d["bn"] is None for d in segs)):
+        if segs and (words_only(rebuilt) != words_only(stored)
+                     or any(d["bn"] is None for d in segs)):
             missing = [d["english"] for d in segs if d["bn"] is None]
             mismatched.append((field, missing, rebuilt, stored))
             shown = nfc(text.replace(tr.REDACT, "XXXX"))
@@ -154,7 +163,7 @@ def report_rows(r, tm, sent_bn, sent_ok):
     return rows, mismatched
 
 
-def write_workbook(path, review, reports, meta):
+def write_workbook(path, review, fixed, reports, meta):
     from openpyxl import Workbook
     from openpyxl.formatting.rule import CellIsRule, FormulaRule
     from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
@@ -267,8 +276,6 @@ def write_workbook(path, review, reports, meta):
             for j in range(1, hide_from):
                 ws.cell(i, j).border = top_rule
             prev_report = rec["Report"]
-        if rec["source"] == "rule":          # bare list numbers: nothing to judge
-            ws.row_dimensions[i].hidden = True
     last = len(review) + 1
     ws.freeze_panes = "D2"
     ws.auto_filter.ref = f"A1:{get_column_letter(hide_from - 1)}{last}"
@@ -310,6 +317,14 @@ def write_workbook(path, review, reports, meta):
     rp.freeze_panes = "C2"
     rp.protection.sheet = True          # context only; no password
 
+    # ---------------- list numbers (hidden; nothing to judge)
+    fx = wb.create_sheet(SHEET_FIXED)
+    fcols = ["uid", "field", "sent_idx", "Bengali (machine)"]
+    fx.append(fcols)
+    for rec in fixed.to_dict("records"):
+        fx.append([rec[c] for c in fcols])
+    fx.sheet_state = "hidden"
+
     wb.active = wb.index(ws)
     wb.save(path)
 
@@ -347,15 +362,16 @@ def cmd_make(a):
             "Impression (Bengali, machine)": cell(r.get("impression_bn")),
         })
     review = pd.DataFrame(rows)
+    fixed = review[review["source"] == "rule"].reset_index(drop=True)
+    review = review[review["source"] != "rule"].reset_index(drop=True)
+    review["#"] = review.groupby(["Report", "field"]).cumcount() + 1
 
     # first occurrence of each English sentence (rule rows never need review)
     first = {}
     notes, firsts, to_review = [], [], []
     for i, rec in enumerate(review.to_dict("records"), 2):
         note = []
-        if rec["source"] == "rule":
-            fr, tr_flag = i, 0
-        elif rec["en_key"] in first:
+        if rec["en_key"] in first:
             fr, tr_flag = first[rec["en_key"]], 0
             note.append(f"Same as row {fr}: leave blank to reuse")
         else:
@@ -372,11 +388,11 @@ def cmd_make(a):
     review["Verdict"] = review["Corrected Bengali"] = review["Comment"] = ""
 
     n_rev = int(review["to_review"].sum())
-    n_vis = int((review["source"] != "rule").sum())
+    n_vis = len(review)
     meta = (f"{len(pick)} test-split reports ({n_norm} normal, {n_abn} abnormal), seed {a.seed}; "
             f"{n_vis} sentences, {n_rev} unique to review. Source: {os.path.basename(manifest)}.")
     out = a.out or os.path.join(os.path.dirname(manifest), "gold_review_sheet.xlsx")
-    write_workbook(out, review, reports, meta)
+    write_workbook(out, review, fixed, reports, meta)
 
     print(f"[pool] {len(pool)} '{a.split}' reports"
           + (" (accepted only)" if a.only_accepted else ""))
@@ -422,9 +438,7 @@ def cmd_collect(a):
     for rec in rv.to_dict("records"):
         v, fix = rec["Verdict"], rec["Corrected Bengali"]
         inh = 0
-        if rec["source"] == "rule":
-            v = v or "Correct"
-        elif not v and not fix and int(rec["first_row"]) != rec["row"]:
+        if not v and not fix and int(rec["first_row"]) != rec["row"]:
             src = by_row.loc[int(rec["first_row"])]
             v, fix, inh = src["Verdict"], nfc(src["Corrected Bengali"]), 1
         if fix and not v:
@@ -434,17 +448,25 @@ def cmd_collect(a):
         inherited.append(inh)
     rv["final_verdict"], rv["gold_bn"], rv["inherited"] = final_v, final_bn, inherited
 
-    # gold references: rebuild each section in sentence order
+    # gold references: rebuild each section in sentence order, putting the
+    # list numbers back from the hidden sheet
     rv["sent_idx"] = rv["sent_idx"].astype(int)
+    try:
+        fx = pd.read_excel(a.sheet, sheet_name=SHEET_FIXED, dtype=str).fillna("")
+        fx = fx.rename(columns={"Bengali (machine)": "gold_bn"})
+        fx["sent_idx"] = fx["sent_idx"].astype(int)
+    except ValueError:
+        fx = pd.DataFrame(columns=["uid", "field", "sent_idx", "gold_bn"])
+    parts = pd.concat([rv[["uid", "field", "sent_idx", "gold_bn"]], fx], ignore_index=True)
     gold = []
     for uid, g in rv.groupby("uid", sort=False):
         rec = {"uid": uid}
         for field, _ in SECTIONS:
-            s = g[g["field"] == field].sort_values("sent_idx")
+            s = parts[(parts["uid"] == uid) & (parts["field"] == field)].sort_values("sent_idx")
             rec[f"{field}_gold_bn"] = " ".join(x for x in s["gold_bn"] if x).strip()
         rec["report_full_gold_bn"] = (rec["findings_gold_bn"] + " "
                                       + rec["impression_gold_bn"]).strip()
-        judged = g[g["source"] != "rule"]
+        judged = g
         rec["n_sentences"] = len(judged)
         rec["n_unreviewed"] = int((judged["final_verdict"] == "").sum())
         rec["n_minor"] = int((judged["final_verdict"] == "Minor fix").sum())

@@ -791,9 +791,9 @@ def segment_text(text, tm=None):
         if REDACT in s:
             # words were removed by de-identification; flag, then translate
             s = re.sub(r"\s+", " ", s.replace(REDACT, " ")).strip()
-            if not re.search(r"[A-Za-z0-9]", s):
-                continue
             red = 1
+        if not re.search(r"[A-Za-z0-9]", s):
+            continue                    # punctuation only ("." left by de-identification)
         d = {"english": s, "shown": shown, "redacted": red, "model_input": ""}
         marker = list_marker(s)
         if marker:
