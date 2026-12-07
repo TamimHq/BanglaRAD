@@ -580,6 +580,61 @@ def test_heldout_terms_masked():
         check(f"pinned: {src}", len(mp) >= 1 and wrong not in out)
 
 
+
+def test_reuse_skips_accepted_sentences():
+    import tempfile
+    sents = ["Heart size is normal.", "There is mild bibasilar atelectasis.", "The aorta is tortuous."]
+    prev = pd.DataFrame([
+        {"sentence": tr.norm_sentence(sents[0]), "bn": "হৃদপিণ্ডের আকার স্বাভাবিক।", "ok": 1,
+         "attempts": 1, "chrf": 0.7, "back": "Heart size is normal."},
+        # accepted earlier but English left in: must be re-translated
+        {"sentence": tr.norm_sentence(sents[1]), "bn": "হালকা bibasilar অ্যাটেলেকটেসিস আছে।",
+         "ok": 1, "attempts": 2, "chrf": "", "back": ""},
+        # failed earlier: must be re-translated
+        {"sentence": tr.norm_sentence(sents[2]), "bn": "মহাধমনী।", "ok": 0, "attempts": 4,
+         "chrf": "", "back": ""},
+    ])
+    path = os.path.join(tempfile.mkdtemp(), "prev_sentences.csv")
+    prev.to_csv(path, index=False)
+    reuse = tr.load_reuse(path)
+    check("reuse keeps only accepted, English-free sentences",
+          list(reuse) == [tr.norm_sentence(sents[0])])
+
+    sent_to_model = []
+
+    def translate(texts, gen):
+        sent_to_model.extend(texts)
+        return [" ".join(f"__T{p}__" for p in tr.PH_RE.findall(t)) + " আছে।" for t in texts]
+
+    res = tr.translate_field([" ".join(sents)], [1], "findings", MASK, REPAIR, translate,
+                             tr.STRATEGIES, 0.10, [], tm={}, cache={}, reuse=reuse)
+    check("reused sentence not sent to the model",
+          not any("Heart size" in t for t in sent_to_model))
+    check("other sentences re-translated", len(set(sent_to_model)) >= 2)
+    check("reused text kept in the report",
+          res[0]["text"].startswith("হৃদপিণ্ডের আকার স্বাভাবিক।"))
+
+    # a reused translation that fails a current check is re-translated
+    pd.DataFrame([{"sentence": tr.norm_sentence("There is no pneumothorax."),
+                   "bn": "নিউমোথোরাক্স আছে।", "ok": 1, "attempts": 1, "chrf": "",
+                   "back": ""}]).to_csv(path, index=False)
+    sent_to_model.clear()
+    tr.translate_field(["There is no pneumothorax."], [1], "findings", MASK, REPAIR, translate,
+                       tr.STRATEGIES[:1], 0.10, [], tm={}, cache={}, reuse=tr.load_reuse(path))
+    check("reuse re-checks with the current verifier", len(sent_to_model) == 1)
+
+
+def test_redacted_fragments_dropped():
+    R = tr.REDACT
+    segs = tr.segment_text(f"Findings called to Dr. {R} at {R} p.m. Unremarkable. "
+                           f"The {R} are intact. No {R}. .", {})
+    eng = [d["english"] for d in segs]
+    check("short redacted fragments dropped", not any(e in ("at p.m.", "No.", "No") for e in eng))
+    check("short real sentence kept", "Unremarkable." in eng)
+    check("longer redacted sentence kept and flagged",
+          any(e.startswith("The are intact") and d["redacted"] for e, d in zip(eng, segs)))
+    check("punctuation-only sentence dropped", all(any(c.isalnum() for c in e) for e in eng))
+
 if __name__ == "__main__":
     test_verifier()
     test_repair()
@@ -617,4 +672,6 @@ if __name__ == "__main__":
     test_model_comparison_terms_masked()
     test_laterality()
     test_heldout_terms_masked()
+    test_reuse_skips_accepted_sentences()
+    test_redacted_fragments_dropped()
     print("\nall tests passed")

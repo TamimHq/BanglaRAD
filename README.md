@@ -124,8 +124,16 @@ for the test set. Plan: clinician-corrected **gold** test set.
    → `gold_test.csv` (gold references), `gold_sentence_review.csv`, the
    clinician-measured error rate with CIs, and `gold_tm_candidates.csv` to
    merge into the translation memory.
-4. Clinician review of the lexicon and translation memory.
-5. Then: Bengali clinical-efficacy labeler and the Stage A English baseline.
+4. Corpus v2 (lexicon additions + junk-fragment filter), re-translating only
+   what still needs it. In a new session, attach the saved notebook output, then:
+   ```
+   python data/prepare_iu_xray.py --data-root /kaggle/input
+   python data/translate_reports.py --reuse /kaggle/input/<saved-output>/iu_xray_processed/manifest_bn_sentences.csv
+   ```
+   Don't re-run `gold_set.py make` afterwards: the sheet already sent to the
+   clinician stays the reference.
+5. Clinician review of the lexicon and translation memory.
+6. Then: Bengali clinical-efficacy labeler and the Stage A English baseline.
 
 Tests (no GPU needed):
 `python tests/test_translate_pipeline.py` and `python tests/test_gold_set.py`.

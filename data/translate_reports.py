@@ -138,6 +138,7 @@ REPAIR_CATEGORIES = MASK_CATEGORIES | {"descriptor"}
 LENGTH_MIN, LENGTH_MAX = 0.4, 2.5
 LENGTH_MIN_WORDS = 4      # length check only for sentences this long
 REDACT = "⟦R⟧"            # inserted by prepare_iu_xray.py where XXXX was removed
+REDACTED_MIN_WORDS = 3   # shorter sentences that lost words to de-identification are dropped
 
 
 def nfc(s):
@@ -773,6 +774,37 @@ def _empty_result():
             "roundtrip_min": None}
 
 
+def load_reuse(path):
+    """A previous run's <out>_sentences.csv -> {cache key: row}, keeping only
+    sentences that passed every check and have no English left. Used by
+    --reuse so a re-run (e.g. after lexicon changes) re-translates only the
+    sentences that still need work."""
+    if not path:
+        return {}
+    if not os.path.isfile(path):
+        sys.exit(f"[ERROR] --reuse file not found: {path}")
+    s = pd.read_csv(path, dtype=str, keep_default_na=False)   # keys like "" or "null" stay text
+    return {r["sentence"]: r for r in s.to_dict("records")
+            if r.get("ok") == "1" and r.get("bn", "").strip() and not leaked_words(r["bn"])}
+
+
+def reused_result(src, prev, max_latin):
+    """Re-check a previously accepted translation with the current verifier.
+    Returns a result dict like translate_sentences, or None to re-translate."""
+    bn = nfc(prev["bn"])
+    v = verify(src, bn, 0, 0, 0, max_latin)
+    if not v["ok"]:
+        return None
+    att = int(prev["attempts"]) if str(prev.get("attempts", "")).isdigit() else 1
+    try:
+        rt_score = float(prev.get("chrf", ""))
+    except ValueError:
+        rt_score = None
+    return {**v, "text": bn, "strategy": "reused", "inline": [], "tm": False,
+            "attempts": att, "first_try_ok": att == 1, "roundtrip": rt_score,
+            "back": prev.get("back", ""), "reused": True}
+
+
 def segment_text(text, tm=None):
     """Split one report field into the units the pipeline translates.
 
@@ -794,6 +826,8 @@ def segment_text(text, tm=None):
             red = 1
         if not re.search(r"[A-Za-z0-9]", s):
             continue                    # punctuation only ("." left by de-identification)
+        if red and sum(bool(re.search(r"[A-Za-z0-9]", w)) for w in s.split()) < REDACTED_MIN_WORDS:
+            continue                    # fragment: "at", "by dr", "No" -- nothing left to translate
         d = {"english": s, "shown": shown, "redacted": red, "model_input": ""}
         marker = list_marker(s)
         if marker:
@@ -808,7 +842,8 @@ def segment_text(text, tm=None):
 
 
 def translate_field(texts, uids, field, terms, repair_terms, translate,
-                    strategies, max_latin, log, tm=None, cache=None, rt=None):
+                    strategies, max_latin, log, tm=None, cache=None, rt=None,
+                    reuse=None):
     """Translate one report field for every row, sentence by sentence.
     Returns one aggregated result dict per row."""
     tm = tm or {}
@@ -826,6 +861,19 @@ def translate_field(texts, uids, field, terms, repair_terms, translate,
                 queue[d["value"]] = d["model_input"]
         row_segments.append(segs)
         row_redacted.append(sum(d["redacted"] for d in full))
+
+    # 1b. keep previously accepted translations that still pass the checks
+    if reuse:
+        n_kept = 0
+        for k in list(queue):
+            if k in reuse:
+                r = reused_result(queue[k], reuse[k], max_latin)
+                if r:
+                    cache[k] = r
+                    del queue[k]
+                    n_kept += 1
+        print(f"[{field}] reused {n_kept} accepted sentences from the previous run; "
+              f"{len(queue)} to translate")
 
     # 2. self-verifying loop, once per unique sentence
     if queue:
@@ -939,6 +987,9 @@ def main():
     ap.add_argument("--leak-policy", choices=["strict", "codemix"], default="strict",
                     help="strict: any English word fails; codemix: only English "
                          "function words fail, English medical terms allowed.")
+    ap.add_argument("--reuse", default=None,
+                    help="A previous run's <out>_sentences.csv: keep its accepted, English-free "
+                         "translations and re-translate only the rest.")
     ap.add_argument("--device", default=None, help="cuda / cpu (auto if unset).")
     args, _ = ap.parse_known_args()
     global LEAK_POLICY
@@ -973,6 +1024,9 @@ def main():
     rt = {"fn": back_translate, "mode": args.roundtrip, "min": args.roundtrip_min}
 
     log, cache = [], {}
+    reuse = load_reuse(args.reuse)
+    if args.reuse:
+        print(f"[reuse] {len(reuse)} accepted, English-free sentences in {args.reuse}")
     uids = df["uid"].tolist()
     # Prefer the marked copies (from prepare_iu_xray.py) so sentences damaged
     # by de-identification are flagged. Older manifests fall back to plain text.
@@ -984,11 +1038,11 @@ def main():
     df[fcol] = df[fcol].fillna("")
     res_f = translate_field(df[fcol].tolist(), uids, "findings", mask_terms,
                             repair_terms, translate, strategies, args.max_latin, log,
-                            tm=tm, cache=cache, rt=rt)
+                            tm=tm, cache=cache, rt=rt, reuse=reuse)
     imp = df[icol].fillna("").tolist() if icol in df.columns else [""] * len(df)
     res_i = translate_field(imp, uids, "impression", mask_terms, repair_terms,
                             translate, strategies, args.max_latin, log, tm=tm, cache=cache,
-                            rt=rt)
+                            rt=rt, reuse=reuse)
 
     df["findings_bn"] = [r["text"] for r in res_f]
     df["impression_bn"] = [r["text"] for r in res_i]
@@ -1052,6 +1106,10 @@ def main():
     print(f"  from translation memory    : {n_tm}  ({100 * n_tm / max(n_sent, 1):.1f}%)")
     print(f"  list numbers (rule)        : {n_rule}")
     print(f"  unique sentences to model  : {len(cache)}")
+    n_reused = sum(1 for r in cache.values() if r.get("reused"))
+    if args.reuse:
+        print(f"    reused from previous run : {n_reused}  "
+              f"(re-translated: {len(cache) - n_reused})")
     print(f"passed on first attempt      : {pct(n_first)}")
     n_inline = int(((df.bn_status == "accepted") & (df.bn_inline_terms != "")).sum())
     n_red = int((df.bn_redacted_sentences > 0).sum())

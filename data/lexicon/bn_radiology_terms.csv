@@ -214,3 +214,21 @@ P37,bony findings,phrase,হাড়ের ফাইন্ডিং,হাড�
 P38,lower thoracic,phrase,নিম্ন বক্ষীয়,লোয়ার থোরাসিক,translation,,held-out: rendered as নিম্ন স্তরের (low-grade)
 P39,fixation screw,phrase,ফিক্সেশন স্ক্রু,ফিক্সেশন স্ক্রু,transliteration,,held-out: sentence garbled
 P40,size and contour,phrase,আকার ও কনট্যুর,আকার ও কনট্যুর,translation,,held-out: rendered as আকার এবং আকার (size and size)
+F77,congestion,finding,রক্তসঞ্চয়,কনজেশন,translation,,full run: left in English
+F78,thickening,finding,পুরু হওয়া,থিকেনিং,translation,,full run: left in English
+P41,vascular congestion,phrase,রক্তনালীতে রক্তসঞ্চয়,ভাস্কুলার কনজেশন,translation,,full run: left in English
+P42,pulmonary vascular congestion,phrase,ফুসফুসের রক্তনালীতে রক্তসঞ্চয়,পালমোনারি ভাস্কুলার কনজেশন,translation,,full run: left in English
+P43,lung apices,phrase,ফুসফুসের শীর্ষাংশ,লাং অ্যাপিসেস,translation,,full run: left in English
+P44,left atrium,phrase,বাম অলিন্দ,লেফট অ্যাট্রিয়াম,translation,,full run: left in English
+P45,right atrium,phrase,ডান অলিন্দ,রাইট অ্যাট্রিয়াম,translation,,full run: left in English
+A36,apices,anatomy,শীর্ষাংশ,অ্যাপিসেস,translation,,full run: left in English
+A37,atrium,anatomy,অলিন্দ,অ্যাট্রিয়াম,translation,,full run: left in English
+M14,bibasilar,modifier,বাইবেসিলার,বাইবেসিলার,transliteration,,full run: left in English
+M15,granulomatous,modifier,গ্রানুলোমাটাস,গ্রানুলোমাটাস,transliteration,,full run: left in English
+M16,hyperinflated,modifier,অতিস্ফীত,হাইপারইনফ্লেটেড,translation,,full run: left in English
+M17,displaced,modifier,স্থানচ্যুত,ডিসপ্লেসড,translation,,full run: left in English
+M18,aortic,modifier,অ্যাওর্টিক,অ্যাওর্টিক,transliteration,,full run: left in English
+M19,retrosternal,modifier,রেট্রোস্টার্নাল,রেট্রোস্টার্নাল,transliteration,,full run: left in English
+M20,superimposed,modifier,উপরিপাতিত,সুপারইম্পোজড,translation,,full run: left in English
+D40,large,descriptor,বড়,লার্জ,translation,,full run: left in English
+D41,evidence,descriptor,প্রমাণ,এভিডেন্স,translation,,full run: left in English
