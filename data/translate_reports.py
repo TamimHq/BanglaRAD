@@ -773,6 +773,40 @@ def _empty_result():
             "roundtrip_min": None}
 
 
+def segment_text(text, tm=None):
+    """Split one report field into the units the pipeline translates.
+
+    Returns a list of dicts, one per kept sentence:
+      kind         "rule" (list number), "tm" (translation memory) or "mt" (model)
+      value        Bengali for rule/tm; the cache key for mt
+      english      the source sentence (redaction marker removed)
+      shown        the source sentence with XXXX where words were removed
+      model_input  what the model is given (after the verb-less rewrite), mt only
+      redacted     1 if de-identification removed words from this sentence
+    Shared by translate_field and the gold-set tools so both split identically."""
+    tm = tm or {}
+    out = []
+    for s in split_sentences(text):
+        red, shown = 0, re.sub(r"\s+", " ", s.replace(REDACT, "XXXX")).strip()
+        if REDACT in s:
+            # words were removed by de-identification; flag, then translate
+            s = re.sub(r"\s+", " ", s.replace(REDACT, " ")).strip()
+            if not re.search(r"[A-Za-z0-9]", s):
+                continue
+            red = 1
+        d = {"english": s, "shown": shown, "redacted": red, "model_input": ""}
+        marker = list_marker(s)
+        if marker:
+            d.update(kind="rule", value=marker)
+        elif norm_sentence(s) in tm:
+            d.update(kind="tm", value=tm[norm_sentence(s)])
+        else:
+            rw = rewrite_verbless(s)
+            d.update(kind="mt", value=norm_sentence(rw), model_input=rw)
+        out.append(d)
+    return out
+
+
 def translate_field(texts, uids, field, terms, repair_terms, translate,
                     strategies, max_latin, log, tm=None, cache=None, rt=None):
     """Translate one report field for every row, sentence by sentence.
@@ -785,29 +819,13 @@ def translate_field(texts, uids, field, terms, repair_terms, translate,
     queue = {}                 # cache_key -> sentence text to translate
     row_redacted = []
     for t in texts:
-        segs, n_red = [], 0
-        for s in split_sentences(t):
-            if REDACT in s:
-                # words were removed by de-identification; flag, then translate
-                s = re.sub(r"\s+", " ", s.replace(REDACT, " ")).strip()
-                if not re.search(r"[A-Za-z0-9]", s):
-                    continue
-                n_red += 1
-            marker = list_marker(s)
-            if marker:
-                segs.append(("rule", marker))
-                continue
-            key = norm_sentence(s)
-            if key in tm:
-                segs.append(("tm", tm[key]))
-                continue
-            rw = rewrite_verbless(s)
-            ck = norm_sentence(rw)
-            segs.append(("mt", ck))
-            if ck not in cache and ck not in queue:
-                queue[ck] = rw
+        full = segment_text(t, tm)
+        segs = [(d["kind"], d["value"]) for d in full]
+        for d in full:
+            if d["kind"] == "mt" and d["value"] not in cache and d["value"] not in queue:
+                queue[d["value"]] = d["model_input"]
         row_segments.append(segs)
-        row_redacted.append(n_red)
+        row_redacted.append(sum(d["redacted"] for d in full))
 
     # 2. self-verifying loop, once per unique sentence
     if queue:

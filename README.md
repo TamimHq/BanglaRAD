@@ -19,7 +19,8 @@ evaluation protocol for clinical correctness in a low-resource language.
 |---|---|---|
 | Data prep | IU X-ray download, parse, patient-level split, manifest | ✅ working |
 | Tag normalization | MeSH tags → canonical multi-label set (laterality as attribute) | ✅ working |
-| Bengali corpus | MT + clinical lexicon + human verification | 🔵 pipeline validated on rows 0–399; held-out eval next |
+| Bengali corpus | MT + clinical lexicon + human verification | 🔵 held-out error 11.2% (7.9% serious); full-corpus run as silver training data |
+| Gold test set | Clinician-corrected Bengali for ~100 test reports | 🔵 review workbook tool ready (`data/gold_set.py`) |
 | Stage A | English baseline (DenseNet-121/CheXNet + LSTM) | ⬜ not started |
 | Stage B | English transformer decoder | ⬜ not started |
 | Stage C | Bengali generation (C1 pipeline / C2 direct) | ⬜ not started |
@@ -55,6 +56,7 @@ banglarad/
 │   ├── normalize_tags.py    # MeSH tags→multi-label matrix; laterality as attribute
 │   ├── translate_reports.py # EN→BN per sentence: memory, rewrite, cache, self-verifying retry loop
 │   ├── mine_sentences.py    # most frequent sentences, to fill the translation memory
+│   ├── gold_set.py          # clinician review workbook for the gold test set, and reading it back
 │   └── lexicon/
 │       ├── bn_radiology_terms.csv  # controlled EN→BN radiology lexicon (needs clinician sign-off)
 │       └── translation_memory.csv  # verified EN→BN sentences, reused without the model
@@ -62,7 +64,8 @@ banglarad/
 │   ├── project_pitch.md           # one-page pitch for a clinical collaborator
 │   └── study_protocol_outline.md  # BMRC/NREC-format retrospective study outline
 ├── tests/
-│   └── test_translate_pipeline.py  # offline tests for the verifier and retry loop
+│   ├── test_translate_pipeline.py  # offline tests for the verifier and retry loop
+│   └── test_gold_set.py            # offline test: corpus → workbook → simulated review → gold
 ├── results/
 │   └── tag_normalization_v1_output.txt  # recorded run output
 ├── DISCLAIMER.md
@@ -97,27 +100,35 @@ Outputs land in `/kaggle/working/iu_xray_processed/`
 
 ## Next step
 
-**Where we stopped (7 Dec 2026):** the translation pipeline is built and tested
-(137 offline tests). Model choice settled: NLLB-200-distilled-600M (the 1.3B
-made more meaning errors; see `results/EVAL_NOTES.md`). On rows 300–399,
-accepted meaning errors fell from 15.4% to 3.1%, but that set was used for
-tuning, so the true error rate is still unmeasured.
+**Where we stopped (7 Dec 2026):** held-out evaluation done: 11.2% of accepted
+sentences have a meaning error (95% CI 7.4–16.7%), 7.9% serious (AI-judged,
+see `results/EVAL_NOTES.md`). Good enough for **silver** training data, not
+for the test set. Plan: clinician-corrected **gold** test set.
 
 **Resume here:**
-1. Held-out evaluation on rows never used during development:
+1. Full corpus on Kaggle, then Save Version:
    ```
    python data/prepare_iu_xray.py --data-root /kaggle/input
-   python data/translate_reports.py --offset 2500 --limit 200 --out /kaggle/working/iu_xray_processed/heldout.csv
+   python data/translate_reports.py
    ```
-   Judge a random sample of `heldout_sentences.csv` with the criteria in
-   `results/EVAL_NOTES.md` → the reportable error rate.
-2. If the rate is acceptable, run the full corpus (all 3,199 reports) and
-   Save Version on Kaggle.
-3. Clinician review of the lexicon, translation memory and a stratified
-   sample of translations.
-4. Then: Bengali clinical-efficacy labeler and the Stage A English baseline.
+2. Build the clinician workbook (100 test reports, half normal, half abnormal):
+   ```
+   python data/gold_set.py make
+   ```
+   → `gold_review_sheet.xlsx` (Instructions / Review / Reports sheets).
+   One row per sentence; repeated sentences are judged once.
+3. When it comes back, upload it as a Kaggle dataset and run
+   ```
+   python data/gold_set.py collect --sheet <path>/gold_review_sheet.xlsx
+   ```
+   → `gold_test.csv` (gold references), `gold_sentence_review.csv`, the
+   clinician-measured error rate with CIs, and `gold_tm_candidates.csv` to
+   merge into the translation memory.
+4. Clinician review of the lexicon and translation memory.
+5. Then: Bengali clinical-efficacy labeler and the Stage A English baseline.
 
-Tests: `python tests/test_translate_pipeline.py` (no GPU needed).
+Tests (no GPU needed):
+`python tests/test_translate_pipeline.py` and `python tests/test_gold_set.py`.
 
 ## Clinical collaboration
 
