@@ -811,10 +811,16 @@ def load_reuse(path):
             if r.get("ok") == "1" and r.get("bn", "").strip() and not leaked_words(r["bn"])}
 
 
-def reused_result(src, prev, max_latin):
-    """Re-check a previously accepted translation with the current verifier.
-    Returns a result dict like translate_sentences, or None to re-translate."""
+def reused_result(src, prev, max_latin, terms=None):
+    """Re-check a previously accepted translation with the current verifier
+    and lexicon. Returns a result dict like translate_sentences, or None to
+    re-translate (a check now fails, or a lexicon term in the English is
+    missing from the Bengali -- e.g. a term added since the earlier run)."""
     bn = nfc(prev["bn"])
+    if terms:
+        _, found, _ = mask_detail(src, terms)
+        if any(nfc(b) not in bn for b in found.values()):
+            return None
     v = verify(src, bn, 0, 0, 0, max_latin)
     if not v["ok"]:
         return None
@@ -891,7 +897,7 @@ def translate_field(texts, uids, field, terms, repair_terms, translate,
         n_kept = 0
         for k in list(queue):
             if k in reuse:
-                r = reused_result(queue[k], reuse[k], max_latin)
+                r = reused_result(queue[k], reuse[k], max_latin, terms)
                 if r:
                     cache[k] = r
                     del queue[k]

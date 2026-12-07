@@ -247,3 +247,10 @@ M27,reticulonodular,modifier,রেটিকুলোনোডুলার,র�
 M28,postoperative,modifier,অস্ত্রোপচার-পরবর্তী,পোস্টঅপারেটিভ,translation,,run 2: left in English
 A40,ankle,anatomy,গোড়ালি,অ্যাঙ্কেল,translation,,run 2: left in English
 D42,obscure,descriptor,অস্পষ্ট করে,অবস্কিওর,translation,,run 2: left in English
+F80,scar,finding,ক্ষতচিহ্ন,স্কার,translation,,run 3: left in English
+M29,intrathoracic,modifier,বক্ষগহ্বরের,ইন্ট্রাথোরাসিক,translation,,run 3: left in English
+A41,sulcus,anatomy,খাঁজ,সালকাস,translation,,run 3: left in English
+M30,reticular,modifier,রেটিকুলার,রেটিকুলার,transliteration,,run 3: left in English
+M31,pericardial,modifier,পেরিকার্ডিয়াল,পেরিকার্ডিয়াল,transliteration,,run 3: left in English
+M32,nodular,modifier,নোডুলার,নোডুলার,transliteration,,run 3: left in English
+M33,pleuroparenchymal,modifier,প্লুরোপ্যারেনকাইমাল,প্লুরোপ্যারেনকাইমাল,transliteration,,run 3: left in English

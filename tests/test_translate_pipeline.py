@@ -623,6 +623,19 @@ def test_reuse_skips_accepted_sentences():
                        tr.STRATEGIES[:1], 0.10, [], tm={}, cache={}, reuse=tr.load_reuse(path))
     check("reuse re-checks with the current verifier", len(sent_to_model) == 1)
 
+    # a lexicon term added since the earlier run sends the sentence back
+    pd.DataFrame([{"sentence": tr.norm_sentence("Ankle."), "bn": "আঙুল।", "ok": 1,
+                   "attempts": 1, "chrf": "", "back": ""},
+                  {"sentence": tr.norm_sentence("There is no pleural effusion."),
+                   "bn": "কোনো প্লুরাল ইফিউশন নেই।", "ok": 1, "attempts": 1, "chrf": "",
+                   "back": ""}]).to_csv(path, index=False)
+    sent_to_model.clear()
+    tr.translate_field(["Ankle. There is no pleural effusion."], [1], "findings", MASK, REPAIR,
+                       translate, tr.STRATEGIES[:1], 0.10, [], tm={}, cache={},
+                       reuse=tr.load_reuse(path))
+    check("reuse re-translates when a lexicon term is missing (ankle -> finger)",
+          len(sent_to_model) == 1 and "effusion" not in sent_to_model[0].lower())
+
 
 def test_redacted_fragments_dropped():
     R = tr.REDACT
