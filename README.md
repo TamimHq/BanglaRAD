@@ -19,7 +19,7 @@ evaluation protocol for clinical correctness in a low-resource language.
 |---|---|---|
 | Data prep | IU X-ray download, parse, patient-level split, manifest | ✅ working |
 | Tag normalization | MeSH tags → canonical multi-label set (laterality as attribute) | ✅ working |
-| Bengali corpus | MT + clinical lexicon + human verification | 🔵 held-out error 11.2% (7.9% serious); full-corpus run as silver training data |
+| Bengali corpus | MT + clinical lexicon + human verification | ✅ silver corpus final (run 4: 90.1% accepted); held-out error 11.2% (7.9% serious) |
 | Gold test set | Clinician-corrected Bengali for ~100 test reports | 🔵 review workbook tool ready (`data/gold_set.py`) |
 | Stage A | English baseline (DenseNet-121/CheXNet + LSTM) | ⬜ not started |
 | Stage B | English transformer decoder | ⬜ not started |
@@ -124,14 +124,10 @@ for the test set. Plan: clinician-corrected **gold** test set.
    → `gold_test.csv` (gold references), `gold_sentence_review.csv`, the
    clinician-measured error rate with CIs, and `gold_tm_candidates.csv` to
    merge into the translation memory.
-4. Corpus v2 (lexicon additions + junk-fragment filter), re-translating only
-   what still needs it. In a new session, attach the saved notebook output, then:
-   ```
-   python data/prepare_iu_xray.py --data-root /kaggle/input
-   python data/translate_reports.py --reuse /kaggle/input/<saved-output>/iu_xray_processed/manifest_bn_sentences.csv
-   ```
-   Don't re-run `gold_set.py make` afterwards: the sheet already sent to the
-   clinician stays the reference.
+4. ✅ Corpus runs 2–4 done (`--reuse`, lexicon additions, junk filter);
+   run 4 is the silver training corpus. See `results/EVAL_NOTES.md`.
+   Re-run recipe: `python data/translate_reports.py --reuse <previous>/manifest_bn_sentences.csv`
+   (don't re-run `gold_set.py make`: the sheet with the clinician is the reference).
 5. Clinician review of the lexicon and translation memory.
 6. Then: Bengali clinical-efficacy labeler and the Stage A English baseline.
 

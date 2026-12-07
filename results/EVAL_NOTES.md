@@ -115,3 +115,38 @@ measure their effect.
 data. Build a small *gold* test set by having a clinician post-edit a
 stratified sample of test-split reports, and report all clinical-efficacy
 results on the gold set.
+
+---
+
+## Full corpus: runs 1–4 (7 Dec 2026)
+
+All 3,199 studies, NLLB-200-distilled-600M. Runs 2–4 used `--reuse`: sentences
+accepted in the previous run with no English left (and, from run 4, containing
+the Bengali of every lexicon term in their English) were kept; only the rest
+went back to the model.
+
+| | Run 1 | Run 2 | Run 3 | Run 4 (final) |
+|---|---|---|---|---|
+| Change | — | +18 lexicon terms, drop de-id fragments | repetition check, +15 terms | lexicon-aware reuse, +7 terms |
+| Sentences | 20,533 | 20,065 | 20,065 | 20,065 |
+| Re-translated | 6,654 (all) | 462 | 358 | 707 |
+| Accepted reports | 87.3% | 89.7% | 90.3% | 90.1% |
+| Needs review | 406 | 331 | 309 | 316 |
+| `english_leak` | 197 | 117 | 91 | 85 |
+
+Run 4 accepts slightly fewer reports than run 3 because sentences that had
+passed with a wrong term (e.g. ankle → আঙুল "finger", displaced → স্থানান্তরিত
+"moved") were re-translated and some of them now fail a check: flagged rather
+than silently accepted.
+
+The remaining English is mostly whole untranslated clauses ("of the", "with"),
+which more lexicon entries won't fix. **Run 4 is the silver training corpus.**
+Needs-review reports (9.9%) are excluded from training.
+
+The clinician gold sheet (`gold_set.py make`, 100 test reports) was built from
+**run 1**, so the clinician-measured error rate describes run-1 translations;
+runs 2–4 changed only a small share of sentences.
+
+Known residual errors seen in run 4 output (accepted, not caught by checks):
+"Follow up to resolution recommended" → imperative with "resolution" in the
+screen-resolution sense; "midline sternotomy" → মাঝারি লাইন ("medium line").
