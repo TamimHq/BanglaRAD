@@ -232,3 +232,18 @@ M19,retrosternal,modifier,রেট্রোস্টার্নাল,রে�
 M20,superimposed,modifier,উপরিপাতিত,সুপারইম্পোজড,translation,,full run: left in English
 D40,large,descriptor,বড়,লার্জ,translation,,full run: left in English
 D41,evidence,descriptor,প্রমাণ,এভিডেন্স,translation,,full run: left in English
+M21,atrial,modifier,অলিন্দের,অ্যাট্রিয়াল,translation,,run 2: left in English
+A38,azygos,anatomy,অ্যাজাইগোস,অ্যাজাইগোস,transliteration,,run 2: left in English
+F79,pneumomediastinum,finding,নিউমোমিডিয়াস্টিনাম,নিউমোমিডিয়াস্টিনাম,transliteration,,run 2: left in English
+M22,emphysematous,modifier,এমফাইসিমেটাস,এমফাইসিমেটাস,transliteration,,run 2: left in English
+M23,decubitus,modifier,ডিকিউবিটাস,ডিকিউবিটাস,transliteration,,run 2: left in English
+P46,costophrenic sulci,phrase,কস্টোফ্রেনিক কোণ,কস্টোফ্রেনিক সালসাই,translation,,run 2: left in English
+A39,sulci,anatomy,খাঁজ,সালসাই,translation,,run 2: left in English
+M24,subpleural,modifier,সাবপ্লুরাল,সাবপ্লুরাল,transliteration,,run 2: left in English
+M25,subsegmental,modifier,সাবসেগমেন্টাল,সাবসেগমেন্টাল,transliteration,,run 2: left in English
+P47,congestive heart failure,phrase,কনজেস্টিভ হার্ট ফেইলিউর,কনজেস্টিভ হার্ট ফেইলিউর,transliteration,,run 2: left in English
+M26,congestive,modifier,কনজেস্টিভ,কনজেস্টিভ,transliteration,,run 2: left in English
+M27,reticulonodular,modifier,রেটিকুলোনোডুলার,রেটিকুলোনোডুলার,transliteration,,run 2: left in English
+M28,postoperative,modifier,অস্ত্রোপচার-পরবর্তী,পোস্টঅপারেটিভ,translation,,run 2: left in English
+A40,ankle,anatomy,গোড়ালি,অ্যাঙ্কেল,translation,,run 2: left in English
+D42,obscure,descriptor,অস্পষ্ট করে,অবস্কিওর,translation,,run 2: left in English

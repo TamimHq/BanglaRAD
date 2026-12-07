@@ -635,6 +635,18 @@ def test_redacted_fragments_dropped():
           any(e.startswith("The are intact") and d["redacted"] for e, d in zip(eng, segs)))
     check("punctuation-only sentence dropped", all(any(c.isalnum() for c in e) for e in eng))
 
+
+def test_repetition():
+    src = "There is a mild dextro scoliotic curvature of the midthoracic spine."
+    bad = "ডেক্সট্রো স্কোলিওটিক ডেক্সট্রো স্কোলিওটিক " + "ডেক্সট্রোস্কোলিওটিক " * 6 + "ডেক্স"
+    check("run-2 degenerate repetition flagged", "repetition" in tr.verify(src, bad, 0, 0, 0, 0.1)["reasons"])
+    check("three in a row flagged", tr.repetition_error("Small effusion.", "ছোট ছোট ছোট ইফিউশন।"))
+    good = "কোনো ফোকাল কনসোলিডেশন, প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।"
+    check("normal sentence not flagged", not tr.repetition_error("No focal consolidation, effusion or pneumothorax.", good))
+    lst = "ডান ফুসফুসে নোডিউল, বাম ফুসফুসে নোডিউল এবং ডান ফুসফুসে অপাসিটি আছে।"
+    check("source-driven repeats not flagged",
+          not tr.repetition_error("Right lung nodule, left lung nodule and right lung opacity.", lst))
+
 if __name__ == "__main__":
     test_verifier()
     test_repair()
@@ -674,4 +686,5 @@ if __name__ == "__main__":
     test_heldout_terms_masked()
     test_reuse_skips_accepted_sentences()
     test_redacted_fragments_dropped()
+    test_repetition()
     print("\nall tests passed")

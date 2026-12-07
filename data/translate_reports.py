@@ -557,6 +557,10 @@ def verify(src, bn, n_expected, n_survived, n_dups, max_latin):
     if side_lost:
         reasons.append("laterality_missing")
 
+    repeated = repetition_error(src, bn)
+    if repeated:
+        reasons.append("repetition")
+
     src_words = len((src or "").split())
     bn_words = len(bn_tokens(bn))
     length_bad = False
@@ -568,7 +572,8 @@ def verify(src, bn, n_expected, n_survived, n_dups, max_latin):
 
     reward = (1.0 - 0.5 * lost_frac - 0.4 * neg_frac - 1.0 * lat
               - 0.2 * length_bad - 0.05 * n_dups
-              - 0.3 * bool(missing_num) - 0.3 * imperative - 0.4 * side_lost)
+              - 0.3 * bool(missing_num) - 0.3 * imperative - 0.4 * side_lost
+              - 0.5 * repeated)
     return {
         "reward": round(max(0.0, reward), 4),
         "ok": not reasons,
@@ -579,6 +584,24 @@ def verify(src, bn, n_expected, n_survived, n_dups, max_latin):
         "neg_bn": neg_bn,
         "dups": n_dups,
     }
+
+
+def repetition_error(src, bn):
+    """Degenerate decoding: the same word three times in a row, or one word
+    making up a quarter or more of the sentence (at least 4 times), when the
+    English doesn't repeat that much itself."""
+    toks = bn_tokens(bn)
+    if len(toks) < 3:
+        return False
+    run = 1
+    for a, b in zip(toks, toks[1:]):
+        run = run + 1 if a == b else 1
+        if run >= 3:
+            return True
+    top = Counter(toks).most_common(1)[0][1]
+    en = Counter(w.lower() for w in re.findall(r"[A-Za-z]+", src or ""))
+    en_top = en.most_common(1)[0][1] if en else 0
+    return top >= 4 and top / len(toks) >= 0.25 and top > en_top + 1
 
 
 def chrf(hyp, ref, max_n=6, beta=2.0):
@@ -800,7 +823,8 @@ def reused_result(src, prev, max_latin):
         rt_score = float(prev.get("chrf", ""))
     except ValueError:
         rt_score = None
-    return {**v, "text": bn, "strategy": "reused", "inline": [], "tm": False,
+    inline = [t for t in str(prev.get("inline", "")).split(";") if t]
+    return {**v, "text": bn, "strategy": "reused", "inline": inline, "tm": False,
             "attempts": att, "first_try_ok": att == 1, "roundtrip": rt_score,
             "back": prev.get("back", ""), "reused": True}
 
@@ -1077,6 +1101,7 @@ def main():
     # human review and for comparing models on the same sentences
     sent_rows = [{"sentence": k, "bn": r["text"], "back": r.get("back", ""),
                   "chrf": r.get("roundtrip"), "ok": int(r["ok"]),
+                  "inline": ";".join(r.get("inline") or []),
                   "reasons": ";".join(r["reasons"]), "attempts": r.get("attempts"),
                   "model": args.model}
                  for k, r in cache.items()]
