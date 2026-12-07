@@ -554,6 +554,32 @@ def test_model_comparison_terms_masked():
         check(f"pinned, never '{wrong}': {src}", len(mp) >= 1 and wrong not in out)
 
 
+# ----------------------------------------------------------------- fixes from held-out evaluation
+def test_laterality():
+    v = tr.verify("Right mid lung nodule stable.", "ঠিক মাঝামাঝি ফুসফুস নডিউল স্থিতিশীল।", 0, 0, 0, 0.10)
+    check("held-out #97: 'right' read as 'exactly' is caught", "laterality_missing" in v["reasons"])
+    v = tr.verify("Right mid lung nodule stable.", "ডান মধ্য ফুসফুসে নডিউল স্থিতিশীল।", 0, 0, 0, 0.10)
+    check("correct side passes", "laterality_missing" not in v["reasons"])
+    v = tr.verify("Opacity in the left lower lobe.", "বাঁদিকে নিচের খণ্ডে অপাসিটি।", 0, 0, 0, 0.10)
+    check("বাঁদিকে counts as left", "laterality_missing" not in v["reasons"])
+    v = tr.verify("Right larger than left.", "ডানটা বড়।", 0, 0, 0, 0.10)
+    check("a dropped second side is caught", "laterality_missing" in v["reasons"])
+
+
+def test_heldout_terms_masked():
+    for src, wrong in [("Vascular calcification is noted.", "স্নায়ু"),
+                       ("There is mild vascular congestion.", "স্নায়বিক"),
+                       ("Aorta is mildly tortuous.", "বাঁধা"),
+                       ("The lungs are well inflated.", "উঁচু"),
+                       ("Lucencies throughout the chest.", "উজ্জ্বলতা"),
+                       ("Senescent changes of the spine.", "ক্ষতিকারক"),
+                       ("No confluent lobar pneumonia.", "সমান্তরাল"),
+                       ("No evidence for dislocation.", "প্রমাণ নেই।")]:
+        m, mp = tr.mask(src, MASK)
+        out, _, _ = tr.substitute(m, mp)
+        check(f"pinned: {src}", len(mp) >= 1 and wrong not in out)
+
+
 if __name__ == "__main__":
     test_verifier()
     test_repair()
@@ -589,4 +615,6 @@ if __name__ == "__main__":
     test_run8_terms_masked()
     test_model_comparison_false_alarms()
     test_model_comparison_terms_masked()
+    test_laterality()
+    test_heldout_terms_masked()
     print("\nall tests passed")

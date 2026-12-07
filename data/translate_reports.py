@@ -52,6 +52,8 @@ without_inverted   "A without B" came out as "B without A": in the raw output
                    the term just before ছাড়া is not one the English negated
                    ("lungs clear without infiltrate" -> "infiltrate clear
                    without lungs")
+laterality_missing the English says right/left but the Bengali has no ডান/বাম
+                   ("right mid lung nodule" -> "exactly in the middle")
 imperative         Bengali command form (করুন, দেখুন ...) where the English
                    gives no recommendation: "Clear lungs" -> "clean the lungs"
 roundtrip_low      (only with --roundtrip gate) back-translation chrF below
@@ -488,6 +490,21 @@ def missing_numbers(src, bn):
     return sorted(missing.elements())
 
 
+EN_SIDE = re.compile(r"\b(right|left)\b", re.IGNORECASE)
+BN_RIGHT = (nfc("ডান"),)
+BN_LEFT = (nfc("বাম"), nfc("বাঁ"))
+
+
+def laterality_missing(src, bn):
+    """True if a side named in the English is absent from the Bengali.
+    The model reads 'right' as 'correct' (ঠিক) and the side is lost."""
+    sides = {m.lower() for m in EN_SIDE.findall(src or "")}
+    toks = bn_tokens(bn)
+    has_right = any(t.startswith(BN_RIGHT) for t in toks)
+    has_left = any(t.startswith(BN_LEFT) for t in toks)
+    return ("right" in sides and not has_right) or ("left" in sides and not has_left)
+
+
 def imperative_error(src, bn):
     """A Bengali command form ('করুন') where the English gives no advice.
     'Clear lungs bilaterally' -> 'ফুসফুস পরিষ্কার করুন' ('clean the lungs')."""
@@ -535,6 +552,9 @@ def verify(src, bn, n_expected, n_survived, n_dups, max_latin):
     imperative = imperative_error(src, bn)
     if imperative:
         reasons.append("imperative")
+    side_lost = laterality_missing(src, bn)
+    if side_lost:
+        reasons.append("laterality_missing")
 
     src_words = len((src or "").split())
     bn_words = len(bn_tokens(bn))
@@ -547,7 +567,7 @@ def verify(src, bn, n_expected, n_survived, n_dups, max_latin):
 
     reward = (1.0 - 0.5 * lost_frac - 0.4 * neg_frac - 1.0 * lat
               - 0.2 * length_bad - 0.05 * n_dups
-              - 0.3 * bool(missing_num) - 0.3 * imperative)
+              - 0.3 * bool(missing_num) - 0.3 * imperative - 0.4 * side_lost)
     return {
         "reward": round(max(0.0, reward), 4),
         "ok": not reasons,

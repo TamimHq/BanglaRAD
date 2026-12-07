@@ -74,3 +74,44 @@ Bengali (higher chrF) but makes more meaning errors, and is slower.
   full run, judge a random sample from rows never used during development.
 - Higher chrF with more meaning errors is further evidence that round-trip
   scores track fluency, not clinical correctness.
+
+## Round 3: held-out evaluation, rows 2500–2699 (NLLB 600M)
+
+File: `eval_round3_heldout_rows2500-2699_sample200_labelled.csv`
+
+These rows were never used during development or tuning. From the 535
+accepted unique model-translated sentences, 200 were drawn at random
+(`pandas.sample(n=200, random_state=7)`) and judged with the same criteria
+by the same AI assistant (Claude); **not clinician-verified**.
+
+| | count | rate (95% Wilson CI) |
+|---|---|---|
+| Judged | 200 | |
+| English source damaged by de-identification | 22 | excluded |
+| Intact source | 178 | |
+| **Meaning errors** | **20** | **11.2% (7.4–16.7%)** |
+| – serious (a clinical finding changed) | 14 | 7.9% (4.7–12.8%) |
+| – minor (attribute or non-finding sentence) | 6 | |
+
+**This is the reportable estimate** for model-translated sentences that pass
+the pipeline's checks. It is much higher than the 3.1% measured on the rows
+used for tuning (round 2), which confirms that figure was optimistic.
+
+Context: in this run 40% of sentences came from the translation memory and
+5% from list-number rules (not model-translated; their correctness depends
+on clinician verification of the memory), so the share of *all* corpus
+sentences with an error is lower than 11%, roughly 6%, and the chance that a
+*report* contains at least one error is substantially higher than 11%.
+
+Error patterns: recurring word senses (vascular → "nervous/neurological" ×2,
+tortuous → "constriction", lucency → "brightness", senescent → "harmful",
+confluent → "parallel") and one laterality loss ("right mid lung nodule" →
+"exactly in the middle"). Fixes after this round: a laterality check
+(English right/left must appear as ডান/বাম) and 14 lexicon entries. These
+fixes were derived from this sample, so a new held-out sample is needed to
+measure their effect.
+
+**Recommendation:** treat the machine-translated corpus as *silver* training
+data. Build a small *gold* test set by having a clinician post-edit a
+stratified sample of test-split reports, and report all clinical-efficacy
+results on the gold set.

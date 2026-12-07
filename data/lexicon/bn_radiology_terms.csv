@@ -140,7 +140,7 @@ D23,basilar,descriptor,ভিত্তিস্থ,বেসিলার,transli
 D24,lobulated,descriptor,খণ্ডিত,লোবুলেটেড,transliteration,,repair only; leaked as English
 D25,ectatic,descriptor,প্রসারিত,এক্টাটিক,transliteration,,repair only; leaked as English
 D26,intraperitoneal,descriptor,উদরগহ্বরস্থ,ইন্ট্রাপেরিটোনিয়াল,transliteration,,repair only; leaked as English
-D27,tortuous,descriptor,আঁকাবাঁকা,টরটুয়াস,transliteration,,repair only; leaked as English
+D27,tortuous,modifier,আঁকাবাঁকা,টরটুয়াস,transliteration,,masked: MT rendered as বাঁধা (constriction) repeatedly
 D28,acromioclavicular,descriptor,অ্যাক্রোমিওক্ল্যাভিকুলার,অ্যাক্রোমিওক্ল্যাভিকুলার,transliteration,,repair only; leaked as English
 D29,humeral,descriptor,হিউমেরাল,হিউমেরাল,transliteration,,repair only; leaked as English
 D30,anterior,modifier,সম্মুখবর্তী,অ্যান্টেরিয়র,translation,,masked: MT rendered as পূর্বের (previous)
@@ -200,3 +200,17 @@ P35,air space,phrase,এয়ারস্পেস,এয়ারস্পে�
 A35,t-spine,anatomy,বক্ষীয় মেরুদণ্ড,টি-স্পাইন,transliteration,,1.3B rendered as টি-রেপাইন
 M07,grossly,modifier,সামগ্রিকভাবে,সামগ্রিকভাবে,translation,,rendered as গুরুতর (seriously) and অদ্ভুতভাবে (strangely)
 M08,rotated,modifier,ঘোরানো,রোটেটেড,transliteration,,1.3B rendered as ঘোরাফেরা (wandering)
+M09,vascular,modifier,রক্তনালীর,ভাস্কুলার,transliteration,,held-out: rendered as স্নায়ুতন্ত্রের (nervous system) and স্নায়বিক (neurological)
+M10,senescent,modifier,বার্ধক্যজনিত,বার্ধক্যজনিত,translation,,held-out: rendered as ক্ষতিকারক (harmful)
+M11,confluent,modifier,মিলিত,কনফ্লুয়েন্ট,transliteration,,held-out: rendered as সমান্তরাল (parallel)
+M12,biliary,modifier,পিত্তনালীর,বিলিয়ারি,transliteration,,held-out: garbled as ব্যালিয়ার
+M13,overt,modifier,সুস্পষ্ট,সুস্পষ্ট,translation,,held-out: rendered as উন্মুক্ত (open)
+F73,habitus,finding,দৈহিক গঠন,দৈহিক গঠন,translation,,held-out: 'patient habitus' rendered as বাসস্থান (habitat)
+F74,lucency,finding,স্বচ্ছতা,লুসেন্সি,transliteration,,"held-out: rendered as উজ্জ্বলতা (brightness), near-opposite in radiograph terms"
+F75,dislocation,finding,স্থানচ্যুতি,ডিসলোকেশন,transliteration,,held-out: dropped entirely
+F76,tapering,finding,সরু হয়ে আসা,টেপারিং,transliteration,,held-out: rendered as সংক্ষিপ্ততা (brevity)
+P36,well inflated,phrase,ভালভাবে স্ফীত,ভালভাবে স্ফীত,translation,,held-out: unhyphenated form rendered as ভালভাবে উঁচু (well high)
+P37,bony findings,phrase,হাড়ের ফাইন্ডিং,হাড়ের ফাইন্ডিং,translation,,held-out: rendered as অস্থিরতা (instability)
+P38,lower thoracic,phrase,নিম্ন বক্ষীয়,লোয়ার থোরাসিক,translation,,held-out: rendered as নিম্ন স্তরের (low-grade)
+P39,fixation screw,phrase,ফিক্সেশন স্ক্রু,ফিক্সেশন স্ক্রু,transliteration,,held-out: sentence garbled
+P40,size and contour,phrase,আকার ও কনট্যুর,আকার ও কনট্যুর,translation,,held-out: rendered as আকার এবং আকার (size and size)
