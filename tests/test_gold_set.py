@@ -163,6 +163,13 @@ def main():
     wb.save(sheet)
     p = run("collect", "--sheet", sheet, "--out-dir", d)
     check("unknown verdict rejected", p.returncode != 0)
+    # keys pandas would read as missing values must survive the CSV round trip
+    kp = os.path.join(d, "keys.csv")
+    pd.DataFrame({"sentence": ["", "null", "n/a", "nan"], "bn": [". .", "a", "b", "c"],
+                  "ok": [1, 1, 0, 1]}).to_csv(kp, index=False)
+    bn, ok = gs.load_sentence_map(kp)
+    check("empty / null / n/a / nan sentence keys kept",
+          bn.get("") == ". ." and bn.get("null") == "a" and ok.get("n/a") == 0)
     print("\nall gold-set tests passed")
 
 

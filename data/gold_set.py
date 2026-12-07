@@ -98,9 +98,11 @@ def load_sentence_map(path):
     if not os.path.isfile(path):
         sys.exit(f"[ERROR] not found: {path}\n"
                  "It is written next to manifest_bn.csv by translate_reports.py.")
-    s = pd.read_csv(path)
-    return ({str(k): nfc(b) for k, b in zip(s["sentence"], s["bn"].fillna(""))},
-            {str(k): int(o) for k, o in zip(s["sentence"], s["ok"])})
+    # read keys as plain text: pandas would otherwise turn sentences such as
+    # "" or "null" into missing values and the lookup would fail
+    s = pd.read_csv(path, dtype=str, keep_default_na=False)
+    return ({k: nfc(b) for k, b in zip(s["sentence"], s["bn"])},
+            {k: int(o) if o.strip().isdigit() else "" for k, o in zip(s["sentence"], s["ok"])})
 
 
 def choose_reports(df, n, normal_frac, seed):
@@ -137,7 +139,8 @@ def report_rows(r, tm, sent_bn, sent_ok):
             parts.append(d["bn"] or "")
         rebuilt = nfc(" ".join(p for p in parts if p))
         if segs and (rebuilt != stored or any(d["bn"] is None for d in segs)):
-            mismatched.append(field)
+            missing = [d["english"] for d in segs if d["bn"] is None]
+            mismatched.append((field, missing, rebuilt, stored))
             shown = nfc(text.replace(tr.REDACT, "XXXX"))
             segs = [{"kind": "section", "shown": shown, "english": shown,
                      "bn": stored, "auto_ok": "", "redacted": int(tr.REDACT in text)}]
@@ -328,10 +331,11 @@ def cmd_make(a):
         pool = pool[pool["bn_status"] == "accepted"]
     pick, n_norm, n_abn = choose_reports(pool, a.n, a.normal_frac, a.seed)
 
-    rows, reports, n_fallback = [], [], 0
+    rows, reports, n_fallback, details = [], [], 0, []
     for k, r in pick.iterrows():
         rr, mism = report_rows(r, tm, sent_bn, sent_ok)
         n_fallback += bool(mism)
+        details += [(r["uid"],) + m for m in mism]
         for x in rr:
             x["Report"] = k + 1
         rows.extend(rr)
@@ -386,7 +390,11 @@ def cmd_make(a):
     if n_fallback:
         print(f"[warn] {n_fallback} reports shown as whole sections: the stored translation "
               "didn't match a sentence-by-sentence rebuild (translation memory changed "
-              "after the run?)")
+              "after the run?). Details:")
+        for uid, field, missing, rebuilt, stored in details[:5]:
+            print(f"  uid {uid} {field}: "
+                  + (f"no translation found for {missing}" if missing else
+                     f"\n    rebuilt: {rebuilt[:160]}\n    stored : {stored[:160]}"))
     print(f"[time] at ~20 s per unique sentence: about {n_rev * 20 / 3600:.1f} hours of review")
     print(f"[saved] {out}")
 
