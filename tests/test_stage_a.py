@@ -120,6 +120,7 @@ def test_training():
     p, out = run_train(d, "bn")
     check("bengali training runs", p.returncode == 0)
     check("bengali uses accepted reports only", "accepted Bengali reports" in p.stdout)
+    check("image cache reused by the second run", "using cache" in p.stdout)
     m = json.load(open(os.path.join(out, "metrics.json")))
     check("no METEOR for Bengali", m["test"]["METEOR"] is None)
     vocab = json.load(open(os.path.join(out, "vocab.json")))
@@ -138,7 +139,7 @@ def test_learns_fake_task():
     """The pipeline must learn: bright images -> cardiomegaly, dark -> normal."""
     d = tempfile.mkdtemp()
     make_fake_corpus(d, n=48)
-    p, out = run_train(d, "en", ["--epochs", "25", "--patience", "25", "--lr-enc", "3e-3",
+    p, out = run_train(d, "en", ["--epochs", "25", "--patience", "25", "--min-epochs", "1", "--lr-enc", "3e-3",
                                  "--lr-dec", "3e-3", "--dropout", "0", "--label-smoothing", "0",
                                  "--out", os.path.join(d, "learn")])
     check("learning run finishes", p.returncode == 0)

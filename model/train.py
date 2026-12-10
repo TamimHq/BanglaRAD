@@ -9,7 +9,7 @@ Kaggle (GPU on), after prepare_iu_xray.py:
   !python BanglaRAD/model/train.py --lang en
 
 Outputs in --out (default /kaggle/working/runs/stage_a_<lang>):
-  best.pt                 best checkpoint (by validation BLEU-4)
+  best.pt                 best checkpoint (by validation CIDEr, see --select)
   vocab.json, args.json
   log.csv                 per-epoch loss and validation scores
   metrics.json            final validation and test scores (beam search)
@@ -39,6 +39,10 @@ from metrics import format_scores, nlg_scores  # noqa: E402
 from network import ReportGenerator  # noqa: E402
 from text import Vocab, clean_report  # noqa: E402
 
+# words that, in IU X-ray, nearly always report a positive finding (not "no effusion"):
+# a rough check that the model says more than the all-normal report
+FINDING_WORDS = ["cardiomegaly", "granuloma", "atelectasis", "nodule", "degenerative",
+                 "emphysema", "scoliosis", "calcified"]
 KAGGLE = os.path.isdir("/kaggle/working")
 DEFAULT_DIR = "/kaggle/working/iu_xray_processed" if KAGGLE else "./iu_xray_processed"
 
@@ -57,8 +61,17 @@ def parse():
     ap.add_argument("--out", default=None)
     ap.add_argument("--keep-xxxx", type=int, default=1,
                     help="keep the de-identification token 'xxxx' in English text (R2Gen does)")
-    ap.add_argument("--epochs", type=int, default=30)
-    ap.add_argument("--patience", type=int, default=8, help="stop after this many epochs without a better val BLEU-4")
+    ap.add_argument("--epochs", type=int, default=40)
+    ap.add_argument("--patience", type=int, default=10,
+                    help="stop after this many epochs without a better validation score")
+    ap.add_argument("--select", default="CIDEr", choices=["CIDEr", "BLEU-4"],
+                    help="validation score that picks the best epoch. CIDEr: BLEU-4 rewards the "
+                         "generic all-normal report on IU X-ray (run 1 kept epoch 1 that way)")
+    ap.add_argument("--min-epochs", type=int, default=5,
+                    help="earlier epochs can't be chosen as best (they write near-identical reports)")
+    ap.add_argument("--image-cache", default=None,
+                    help="resized-image cache (.npz); default: next to the manifest. Reused if the "
+                         "studies match, so images are decoded once per session")
     ap.add_argument("--batch-size", type=int, default=16)
     ap.add_argument("--lr-enc", type=float, default=5e-5)
     ap.add_argument("--lr-dec", type=float, default=2e-4)
@@ -102,6 +115,31 @@ def run_generation(model, loader, vocab, device, beam, no_repeat, max_len):
         refs += texts
         hyps += [vocab.decode(o) for o in out]
     return uids, refs, hyps
+
+
+def cached_images(parts, a):
+    """Decode + resize all studies once; reuse the .npz in later runs of the session."""
+    cache = a.image_cache or os.path.join(os.path.dirname(os.path.abspath(a.manifest)),
+                                          "images_256.npz")
+    want = pd.concat(parts.values())["uid"].tolist()
+    arr, uids = None, []
+    if os.path.isfile(cache):
+        z = np.load(cache)
+        uids, arr = z["uids"].tolist(), z["images"]
+        if not set(want) <= set(uids):
+            arr = None
+        else:
+            print(f"[images] using cache {cache}")
+    if arr is None:
+        allp = pd.concat(parts.values())
+        arr = load_images(allp, a.image_root, workers=4 if a.workers else 1)
+        uids = allp["uid"].tolist()
+        try:
+            np.savez(cache, uids=np.array(uids), images=arr)
+        except OSError as e:
+            print(f"[images] cache not saved: {e}")
+    pos = {u: i for i, u in enumerate(uids)}
+    return {s: arr[[pos[u] for u in p["uid"]]] for s, p in parts.items()}
 
 
 def diversity(hyps):
@@ -149,8 +187,8 @@ def main():
         json.dump(vars(a), f, indent=1)
 
     t0 = time.time()
-    imgs = {s: load_images(p, a.image_root, workers=4 if a.workers else 1) for s, p in parts.items()}
-    print(f"[images] {sum(len(x) for x in imgs.values())} studies loaded in {time.time() - t0:.0f}s")
+    imgs = cached_images(parts, a)
+    print(f"[images] {sum(len(x) for x in imgs.values())} studies ready in {time.time() - t0:.0f}s")
 
     col = partial(collate, pad=vocab.pad)
     mk = lambda s, train, bs: DataLoader(  # noqa: E731
@@ -180,6 +218,7 @@ def main():
         csv.writer(f).writerow(["epoch", "train_loss", "val_BLEU-4", "val_CIDEr", "val_ROUGE-L",
                                 "unique_val_reports", "seconds"])
     best, best_ep, bad = -1.0, 0, 0
+    a.min_epochs = min(a.min_epochs, a.epochs)
     for ep in range(1, a.epochs + 1):
         model.train()
         t0, tot, n = time.time(), 0.0, 0
@@ -205,21 +244,23 @@ def main():
         div = diversity(hyps)
         secs = time.time() - t0
         mark = ""
-        if s["BLEU-4"] > best:
-            best, best_ep, bad, mark = s["BLEU-4"], ep, 0, "  * best"
+        score = s[a.select]
+        if ep >= a.min_epochs and score > best:
+            best, best_ep, bad, mark = score, ep, 0, "  * best"
             torch.save({"model": model.state_dict(), "epoch": ep, "args": vars(a)},
                        os.path.join(a.out, "best.pt"))
-        else:
+        elif ep >= a.min_epochs:
             bad += 1
         print(f"[epoch {ep:2d}] loss {tot / max(1, n):.3f} | val BLEU-4 {s['BLEU-4']:.3f} "
               f"CIDEr {s['CIDEr']:.3f} ROUGE-L {s['ROUGE-L']:.3f} | {div['unique_reports']} "
-              f"different reports | {secs:.0f}s{mark}", flush=True)
+              f"different reports, top one {100 * div['share_most_common']:.0f}% | {secs:.0f}s{mark}",
+              flush=True)
         with open(log_path, "a", newline="") as f:
             csv.writer(f).writerow([ep, round(tot / max(1, n), 4), round(s["BLEU-4"], 4),
                                     round(s["CIDEr"], 4), round(s["ROUGE-L"], 4),
                                     div["unique_reports"], round(secs)])
         if bad >= a.patience:
-            print(f"[stop] no better val BLEU-4 for {a.patience} epochs")
+            print(f"[stop] no better val {a.select} for {a.patience} epochs")
             break
 
     # final evaluation with the best checkpoint and beam search
@@ -237,6 +278,10 @@ def main():
             pd.DataFrame({"uid": uids, "reference": refs, "generated": hyps}).to_csv(
                 os.path.join(a.out, "test_predictions.csv"), index=False)
             div = diversity(hyps)
+            if a.lang == "en":
+                cov = " ".join(f"{w} {sum(w in h for h in hyps)}/{sum(w in r for r in refs)}"
+                               for w in FINDING_WORDS)
+                print(f"[test] findings mentioned (generated/reference): {cov}")
             print(f"[test] {div['unique_reports']} different reports for {len(hyps)} studies; "
                   f"most common ({100 * div['share_most_common']:.0f}%): {div['most_common'][:150]}")
             for u, r, h in list(zip(uids, refs, hyps))[:4]:
