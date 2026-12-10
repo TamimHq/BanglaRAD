@@ -95,6 +95,9 @@ def main():
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--pred", help="predictions CSV with 'reference' and 'generated' columns")
     ap.add_argument("--lang", choices=["en", "bn"], default="en")
+    ap.add_argument("--only-uids", help="CSV with a uid column (e.g. gold_test.csv): score only "
+                                        "these studies (gold_usable == 1 if that column exists), "
+                                        "so English and Bengali models are compared on the same 98")
     ap.add_argument("--check-mesh", help="manifest.csv: English labeler vs MeSH tags")
     ap.add_argument("--check-parallel", help="manifest_bn.csv: Bengali vs English labeler")
     ap.add_argument("--out", default=None, help="write the scores as JSON here")
@@ -103,6 +106,12 @@ def main():
 
     if a.pred:
         d = pd.read_csv(a.pred, keep_default_na=False)
+        if a.only_uids:
+            keep = pd.read_csv(a.only_uids)
+            if "gold_usable" in keep.columns:
+                keep = keep[keep["gold_usable"] == 1]
+            d = d[d["uid"].isin(set(keep["uid"]))]
+            print(f"[subset] {len(d)} studies from {os.path.basename(a.only_uids)}")
         ref = [label(t, a.lang) for t in d["reference"]]
         hyp = [label(t, a.lang) for t in d["generated"]]
         per, s = compare(ref, hyp)
