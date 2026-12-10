@@ -278,3 +278,20 @@ disagreements are true translation errors (e.g. "ক্রাউডিং ছা
 প্লুরাল ইফিউশন বা নিউমোথোরাক্স": no verb, reads as present). By design,
 uncertain mentions ("may represent edema", "cannot exclude") count as present,
 which MeSH indexing does not tag.
+
+**After the fixes (re-run 10 Dec):**
+
+| Labeler check | micro P | micro R | micro F1 | macro F1 | abnormal F1 |
+|---|---|---|---|---|---|
+| English vs MeSH (3,199) | 0.867 | 0.960 | 0.911 | 0.877 | 0.960 |
+| Bengali vs English, all (3,199) | 0.941 | 0.950 | 0.945 | 0.898 | 0.970 |
+| Bengali vs English, accepted (2,883) | 0.963 | 0.955 | 0.959 | 0.929 | 0.977 |
+
+MeSH precision rose for pneumothorax 0.30 → 0.82 and effusion 0.64 → 0.83.
+Weakest remaining: Bengali pneumothorax (F1 0.58 all / 0.71 accepted, Bengali
+over-calls) and nodule/mass recall 0.74. The labeler also gives the same labels
+on comma-free cleaned text (model output format): 362/362 gold pairs.
+
+Model clinical scores on the 98 gold studies (re-run, little change):
+English micro F1 0.138, abnormal F1 0.509; Bengali (epoch-6 checkpoint) micro
+F1 0.030, abnormal F1 0.047.

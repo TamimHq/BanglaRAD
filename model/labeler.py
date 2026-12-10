@@ -157,7 +157,7 @@ def _neg_scopes_bn(clause):
         # ("no evidence OF X") negates X too
         without = clause[n:].startswith("ছাড়া")
         before = [a for a in anys if a < n and not BN_GENITIVE.search(clause[:a])
-                  and (without or BN_VERB.search(clause[:a]))]
+                  and (without or BN_VERB.search(clause[:a]) or BN_STATEMENT_END.search(clause[:a]))]
         scopes.append((before[-1] if before else 0, n))
     return scopes
 
