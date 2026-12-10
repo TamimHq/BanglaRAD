@@ -1,0 +1,143 @@
+"""
+clinical_eval.py
+================
+Clinical-efficacy scores: does the generated report state the same findings
+as the reference report? Per finding (14, see labeler.py): precision,
+recall, F1 of "present"; plus micro/macro averages and normal-vs-abnormal.
+
+  # score a model's predictions (CSV with reference, generated)
+  python model/clinical_eval.py --pred runs/stage_a_en/test_predictions.csv --lang en
+
+  # check the labeler itself
+  python model/clinical_eval.py --check-mesh  iu_xray_processed/manifest.csv
+        English labeler vs IU X-ray's MeSH tags (assigned by human indexers)
+  python model/clinical_eval.py --check-parallel manifest_bn.csv
+        Bengali labeler on the Bengali reports vs English labeler on the same
+        reports in English (agreement = the Bengali labeler and the translation
+        keep the findings)
+"""
+import argparse
+import json
+import os
+import sys
+
+import pandas as pd
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from labeler import FINDINGS, label  # noqa: E402
+
+MESH = {
+    "cardiomegaly": ["cardiomegaly"],
+    "pleural_effusion": ["pleural effusion"],
+    "pneumothorax": ["pneumothorax"],
+    "airspace_disease": ["consolidation", "pneumonia", "infiltrate", "airspace disease"],
+    "lung_opacity": ["opacity"],
+    "atelectasis": ["atelectasis"],
+    "nodule_mass": ["nodule", "mass"],
+    "granuloma": ["granulom"],
+    "edema": ["edema"],
+    "emphysema": ["emphysema", "hyperdistention", "pulmonary disease, chronic obstructive"],
+    "degenerative_spine": ["degenerative", "osteophyte", "spondylosis"],
+    "scoliosis": ["scoliosis"],
+    "fracture": ["fracture"],
+    "calcification": ["calcinosis", "calcified"],
+}
+
+
+def prf(tp, fp, fn):
+    p = tp / (tp + fp) if tp + fp else 0.0
+    r = tp / (tp + fn) if tp + fn else 0.0
+    return p, r, (2 * p * r / (p + r) if p + r else 0.0)
+
+
+def compare(ref_sets, hyp_sets):
+    """Per-finding counts and scores; ref = truth, hyp = prediction."""
+    rows, TP, FP, FN = [], 0, 0, 0
+    for f in FINDINGS:
+        tp = sum(f in r and f in h for r, h in zip(ref_sets, hyp_sets))
+        fp = sum(f not in r and f in h for r, h in zip(ref_sets, hyp_sets))
+        fn = sum(f in r and f not in h for r, h in zip(ref_sets, hyp_sets))
+        p, r, f1 = prf(tp, fp, fn)
+        rows.append({"finding": f, "support": tp + fn, "predicted": tp + fp,
+                     "precision": p, "recall": r, "f1": f1})
+        TP, FP, FN = TP + tp, FP + fp, FN + fn
+    per = pd.DataFrame(rows)
+    p, r, f1 = prf(TP, FP, FN)
+    sup = per[per.support > 0]
+    ab_r = [bool(x) for x in ref_sets]
+    ab_h = [bool(x) for x in hyp_sets]
+    ap, ar, af = prf(sum(a and b for a, b in zip(ab_r, ab_h)),
+                     sum(not a and b for a, b in zip(ab_r, ab_h)),
+                     sum(a and not b for a, b in zip(ab_r, ab_h)))
+    summary = {"micro_precision": p, "micro_recall": r, "micro_f1": f1,
+               "macro_f1": float(sup.f1.mean()) if len(sup) else 0.0,
+               "abnormal_precision": ap, "abnormal_recall": ar, "abnormal_f1": af,
+               "exact_match": sum(a == b for a, b in zip(ref_sets, hyp_sets)) / max(1, len(ref_sets)),
+               "n": len(ref_sets)}
+    return per, summary
+
+
+def show(per, summary, title):
+    print(f"\n{title}")
+    print(f"  {'finding':20s} {'support':>7s} {'pred':>5s} {'prec':>6s} {'recall':>6s} {'F1':>6s}")
+    for r in per.itertuples():
+        if r.support or r.predicted:
+            print(f"  {r.finding:20s} {r.support:7d} {r.predicted:5d} {r.precision:6.3f} "
+                  f"{r.recall:6.3f} {r.f1:6.3f}")
+    s = summary
+    print(f"  micro P/R/F1 {s['micro_precision']:.3f}/{s['micro_recall']:.3f}/{s['micro_f1']:.3f} | "
+          f"macro F1 {s['macro_f1']:.3f} | abnormal-vs-normal F1 {s['abnormal_f1']:.3f} | "
+          f"same finding set {100 * s['exact_match']:.1f}% (n={s['n']})")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--pred", help="predictions CSV with 'reference' and 'generated' columns")
+    ap.add_argument("--lang", choices=["en", "bn"], default="en")
+    ap.add_argument("--check-mesh", help="manifest.csv: English labeler vs MeSH tags")
+    ap.add_argument("--check-parallel", help="manifest_bn.csv: Bengali vs English labeler")
+    ap.add_argument("--out", default=None, help="write the scores as JSON here")
+    a, _ = ap.parse_known_args()
+    results = {}
+
+    if a.pred:
+        d = pd.read_csv(a.pred, keep_default_na=False)
+        ref = [label(t, a.lang) for t in d["reference"]]
+        hyp = [label(t, a.lang) for t in d["generated"]]
+        per, s = compare(ref, hyp)
+        show(per, s, f"Clinical efficacy: {os.path.basename(a.pred)} ({a.lang})")
+        results["pred"] = {"summary": s, "per_finding": per.to_dict("records")}
+
+    if a.check_mesh:
+        d = pd.read_csv(a.check_mesh, keep_default_na=False)
+        text = (d["findings"].astype(str) + " " + d["impression"].astype(str))
+        mesh = d["mesh"].str.lower()
+        truth = [{f for f, keys in MESH.items() if any(k in m for k in keys)} for m in mesh]
+        got = [label(t, "en") for t in text]
+        per, s = compare(truth, got)
+        show(per, s, "English labeler vs MeSH tags (findings + impression)")
+        results["mesh"] = {"summary": s, "per_finding": per.to_dict("records")}
+
+    if a.check_parallel:
+        d = pd.read_csv(a.check_parallel, keep_default_na=False)
+        for name, part in (("all", d), ("accepted", d[d.get("bn_status", "") == "accepted"])):
+            if not len(part):
+                continue
+            en = [label(t, "en") for t in part["findings"]]
+            bn = [label(t, "bn") for t in part["findings_bn"]]
+            per, s = compare(en, bn)
+            show(per, s, f"Bengali labeler (Bengali text) vs English labeler (English text): "
+                         f"{name} reports")
+            results[f"parallel_{name}"] = {"summary": s, "per_finding": per.to_dict("records")}
+
+    if a.out:
+        with open(a.out, "w") as f:
+            json.dump(results, f, indent=1)
+        print(f"\n[saved] {a.out}")
+    if not results:
+        ap.print_help()
+
+
+if __name__ == "__main__":
+    main()

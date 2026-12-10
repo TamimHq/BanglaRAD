@@ -66,7 +66,8 @@ banglarad/
 ├── tests/
 │   ├── test_translate_pipeline.py  # offline tests for the verifier and retry loop
 │   ├── test_gold_set.py            # offline test: corpus → workbook → simulated review → gold
-│   └── test_stage_a.py             # model: cleaning, beam search, a CPU run that must learn a fake task
+│   ├── test_stage_a.py             # model: cleaning, beam search, a CPU run that must learn a fake task
+│   └── test_labeler.py             # finding labeler (English + Bengali negation) and clinical scores
 ├── results/
 │   └── tag_normalization_v1_output.txt  # recorded run output
 ├── DISCLAIMER.md
@@ -141,7 +142,17 @@ for the test set. Plan: clinician-corrected **gold** test set.
    test_predictions.csv). Same script trains Bengali: `--lang bn`
    (accepted silver reports) and `--gold gold_test.csv` for clinician-verified
    test references.
-7. Then: Bengali clinical-efficacy labeler
+7. **Clinical efficacy** (`model/labeler.py`, `model/clinical_eval.py`): the same
+   14 findings labelled in English and Bengali, with negation; per-finding
+   precision/recall/F1 of the generated report against the reference.
+   Training prints these at the end; to score saved predictions or check the
+   labeler itself:
+   ```
+   python model/clinical_eval.py --pred runs/stage_a_en/test_predictions.csv --lang en
+   python model/clinical_eval.py --check-mesh iu_xray_processed/manifest.csv
+   python model/clinical_eval.py --check-parallel <corpus>/manifest_bn.csv
+   ```
+8. Then: Stage B Bengali model (`model/train.py --lang bn --gold ...`)
 
 Tests (no GPU needed):
 `python tests/test_translate_pipeline.py` and `python tests/test_gold_set.py`.

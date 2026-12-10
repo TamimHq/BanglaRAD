@@ -222,3 +222,24 @@ counts mentions (e.g. nodule 38 generated vs 40 in references) but some of
 those are negated ("no ... nodules or masses") and none are checked against
 the specific study. Clinical efficacy (per-finding precision/recall with
 negation) is the next measurement.
+
+
+## Stage B: Bengali model, first run (10 Dec 2026)
+
+Same architecture, trained on the 2,029 accepted run-4 Bengali reports, test
+on the 98 clinician-verified gold references: BLEU-1 0.383, BLEU-4 0.152,
+ROUGE-L 0.371; 21 different reports for 98 studies. The checkpoint was epoch 6,
+chosen on a noisy validation CIDEr spike (0.535) although epochs 13–15 had
+similar CIDEr (~0.51) with 3× more varied reports. Fix: an epoch is now judged
+on the mean of its validation score and the two before it (`--smooth 3`).
+
+## Finding labeler (10 Dec 2026)
+
+`model/labeler.py`: 14 findings, English and Bengali patterns, negation
+(English cue before the finding; Bengali negation after it, back to the clause
+start or to "কোন" when a statement ends before it; "ছাড়া" = without).
+Development check on the 362 unique gold sentence pairs: English labels on the
+English sentence = Bengali labels on the clinician's Bengali in 362/362 after
+fixes (94.5% before). These pairs were used for development, so the held-out
+checks are `--check-parallel` (full corpus) and `--check-mesh` (English
+labeler vs MeSH indexing).

@@ -67,6 +67,10 @@ def parse():
     ap.add_argument("--select", default="CIDEr", choices=["CIDEr", "BLEU-4"],
                     help="validation score that picks the best epoch. CIDEr: BLEU-4 rewards the "
                          "generic all-normal report on IU X-ray (run 1 kept epoch 1 that way)")
+    ap.add_argument("--smooth", type=int, default=3,
+                    help="judge an epoch by the mean of its validation score and the previous "
+                         "smooth-1 epochs, so one noisy spike can't win (Bengali run 1 kept "
+                         "epoch 6 that way)")
     ap.add_argument("--min-epochs", type=int, default=5,
                     help="earlier epochs can't be chosen as best (they write near-identical reports)")
     ap.add_argument("--image-cache", default=None,
@@ -217,7 +221,7 @@ def main():
     with open(log_path, "w", newline="") as f:
         csv.writer(f).writerow(["epoch", "train_loss", "val_BLEU-4", "val_CIDEr", "val_ROUGE-L",
                                 "unique_val_reports", "seconds"])
-    best, best_ep, bad = -1.0, 0, 0
+    best, best_ep, bad, history = -1.0, 0, 0, []
     a.min_epochs = min(a.min_epochs, a.epochs)
     for ep in range(1, a.epochs + 1):
         model.train()
@@ -244,7 +248,8 @@ def main():
         div = diversity(hyps)
         secs = time.time() - t0
         mark = ""
-        score = s[a.select]
+        history.append(s[a.select])
+        score = float(np.mean(history[-a.smooth:]))
         if ep >= a.min_epochs and score > best:
             best, best_ep, bad, mark = score, ep, 0, "  * best"
             torch.save({"model": model.state_dict(), "epoch": ep, "args": vars(a)},
@@ -253,7 +258,8 @@ def main():
             bad += 1
         print(f"[epoch {ep:2d}] loss {tot / max(1, n):.3f} | val BLEU-4 {s['BLEU-4']:.3f} "
               f"CIDEr {s['CIDEr']:.3f} ROUGE-L {s['ROUGE-L']:.3f} | {div['unique_reports']} "
-              f"different reports, top one {100 * div['share_most_common']:.0f}% | {secs:.0f}s{mark}",
+              f"different reports, top one {100 * div['share_most_common']:.0f}% | "
+              f"{a.select} avg {score:.3f} | {secs:.0f}s{mark}",
               flush=True)
         with open(log_path, "a", newline="") as f:
             csv.writer(f).writerow([ep, round(tot / max(1, n), 4), round(s["BLEU-4"], 4),
@@ -284,6 +290,17 @@ def main():
                 print(f"[test] findings mentioned (generated/reference): {cov}")
             print(f"[test] {div['unique_reports']} different reports for {len(hyps)} studies; "
                   f"most common ({100 * div['share_most_common']:.0f}%): {div['most_common'][:150]}")
+            from clinical_eval import compare
+            from labeler import label
+            per, ce = compare([label(r, a.lang) for r in refs], [label(h, a.lang) for h in hyps])
+            results["test_clinical"] = ce
+            results["test_clinical_per_finding"] = per.to_dict("records")
+            print(f"[test] clinical: micro P/R/F1 {ce['micro_precision']:.3f}/"
+                  f"{ce['micro_recall']:.3f}/{ce['micro_f1']:.3f} | macro F1 {ce['macro_f1']:.3f} | "
+                  f"abnormal-vs-normal F1 {ce['abnormal_f1']:.3f}")
+            for r in per[per.support > 0].sort_values("support", ascending=False).head(6).itertuples():
+                print(f"         {r.finding:20s} support {r.support:3d}  P {r.precision:.2f}  "
+                      f"R {r.recall:.2f}  F1 {r.f1:.2f}")
             for u, r, h in list(zip(uids, refs, hyps))[:4]:
                 print(f"\n  uid {u}\n  REF: {r}\n  GEN: {h}")
     with open(os.path.join(a.out, "metrics.json"), "w") as f:
