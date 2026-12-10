@@ -196,3 +196,29 @@ references** (`results/gold_final/gold_test.csv`, `gold_usable == 1`).
 
 96 of 138 translation-memory entries are now marked `verified_by_clinician=1`
 (every TM sentence she saw was judged correct).
+
+---
+
+## Stage A: English image → report baseline (10 Dec 2026)
+
+Two-view DenseNet-121 (ImageNet) + 3-layer Transformer decoder, IU X-ray
+findings, patient-level split 2,239 / 320 / 640, beam 3, trigram blocking.
+
+| Run | Best epoch chosen by | Test BLEU-1 | BLEU-4 | METEOR | ROUGE-L | Different reports (of 640) |
+|---|---|---|---|---|---|---|
+| 1 | val BLEU-4 (epoch 1) | 0.249 | 0.091 | 0.142 | 0.342 | 10 (60% one report) |
+| **2** | **val CIDEr (epoch 11)** | **0.428** | **0.150** | **0.176** | **0.366** | **117 (29% one report)** |
+
+Run 1 collapsed to the all-normal template: BLEU-4 rewards it on IU X-ray, so
+selecting on BLEU-4 kept the epoch-1 model, and no positive finding was ever
+generated. Selecting on CIDEr (which down-weights text common to every report)
+fixed this.
+
+For orientation only (different split and preprocessing): R2Gen (Chen et al.,
+2020) reports BLEU-1 0.470, BLEU-4 0.165, METEOR 0.187, ROUGE-L 0.371 on IU X-ray.
+
+Word overlap does not show whether findings are *right*: the test summary
+counts mentions (e.g. nodule 38 generated vs 40 in references) but some of
+those are negated ("no ... nodules or masses") and none are checked against
+the specific study. Clinical efficacy (per-finding precision/recall with
+negation) is the next measurement.
