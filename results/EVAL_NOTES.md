@@ -243,3 +243,24 @@ English sentence = Bengali labels on the clinician's Bengali in 362/362 after
 fixes (94.5% before). These pairs were used for development, so the held-out
 checks are `--check-parallel` (full corpus) and `--check-mesh` (English
 labeler vs MeSH indexing).
+
+### Labeler check vs MeSH, and first clinical scores (10 Dec 2026)
+
+English labeler vs IU X-ray MeSH tags (3,199 reports, findings + impression;
+not used for development): micro P/R/F1 0.847 / 0.961 / 0.900, macro F1 0.837,
+normal-vs-abnormal F1 0.957. Lowest precision: pneumothorax 0.29 (49 predicted
+vs 16 tagged), edema 0.59, effusion 0.63, nodule 0.63. Likely cause: negation
+placed after the finding ("pneumothorax is not seen", "has resolved"), now
+handled; to be re-checked.
+
+Clinical efficacy on the same 98 gold studies:
+
+| Model | micro P | micro R | micro F1 | macro F1 | abnormal-vs-normal F1 |
+|---|---|---|---|---|---|
+| English (Stage A run 2, epoch 11) | 0.261 | 0.094 | 0.138 | 0.084 | 0.509 |
+| Bengali (Stage B run 1, epoch 6) | 0.091 | 0.015 | 0.026 | 0.010 | 0.038 |
+
+Both models mostly write normal reports and rarely state findings (recall
+0.09 / 0.02). With 98 studies the per-finding support is 1–14, so these are
+rough. The Bengali checkpoint is the noisy-selection one; retrain with
+`--smooth 3` before comparing.

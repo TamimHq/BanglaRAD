@@ -85,6 +85,11 @@ FINDINGS = {
 
 EN_NEG = re.compile(r"\b(no|not|without|negative for|free of|clear of|absence of|absent|"
                     r"resolved|resolution of|rather than)\b")
+# negation placed after the finding: "pneumothorax is not seen", "effusion has resolved"
+EN_POSTNEG = re.compile(r"\b(is|are|was|were|has been|have been)?\s*(not|no longer)\s+"
+                        r"(seen|identified|present|visualized|visible|evident|appreciated|"
+                        r"demonstrated|noted|detected|apparent|definitely seen)\b|"
+                        r"\b(has|have)\s+(resolved|cleared)\b|\bresolved\b|\bremoved\b")
 EN_BREAK = re.compile(r"\b(but|however|although|though|except|with the exception of)\b|;|"
                       r",(?=\s*(there|which|with|and there|the|this|stable|mild|small|"
                       r"moderate|large|left|right|bilateral)\b)")
@@ -169,10 +174,12 @@ def label(text, lang="en"):
         if lang == "en":
             for clause in _clauses_en(sent):
                 cues = [m.start() for m in EN_NEG.finditer(clause)]
+                post = [m.start() for m in EN_POSTNEG.finditer(clause)]
                 for name, pats in _EN.items():
                     for p in pats:
                         for m in p.finditer(clause):
-                            if not any(c < m.start() for c in cues):
+                            if not any(c < m.start() for c in cues) and \
+                                    not any(q > m.end() for q in post):
                                 present.add(name)
         else:
             for clause in _clauses_bn(NOT_EXCLUDED.sub(" সম্ভাব্য ", sent)):
