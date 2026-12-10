@@ -157,6 +157,8 @@ for the test set. Plan: clinician-corrected **gold** test set.
    feeds them to the decoder as 14 extra tokens. Experiment: baseline vs
    baseline + finding head, in English and Bengali, scored on the 98 gold
    studies.
+   All four runs + summary table in one go (Kaggle, "Save & Run All"):
+   `bash scripts/run_stage_ab.sh` → `/kaggle/working/runs/summary.txt`.
 
 Tests (no GPU needed):
 `python tests/test_translate_pipeline.py` and `python tests/test_gold_set.py`.
