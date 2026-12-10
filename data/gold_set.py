@@ -66,6 +66,9 @@ def nfc(s):
     return unicodedata.normalize("NFC", str(s or "")).strip()
 
 
+BN_LETTER = re.compile(r"[\u0980-\u09FF]")
+
+
 def cell(v):
     """Text for a sheet cell; empty for missing values."""
     return "" if v is None or (isinstance(v, float) and pd.isna(v)) else nfc(v)
@@ -428,13 +431,13 @@ def cmd_collect(a):
                      "columns must not be renamed or deleted.")
     rv["row"] = range(2, len(rv) + 2)
     rv["Verdict"] = rv["Verdict"].str.strip()
-    rv["Corrected Bengali"] = rv["Corrected Bengali"].map(nfc)
+    rv["Corrected Bengali"] = rv["Corrected Bengali"].map(lambda t: re.sub(r"\s+", " ", nfc(t)))
     bad = sorted(set(rv["Verdict"]) - set(VERDICTS) - {""})
     if bad:
         sys.exit(f"[ERROR] unknown verdicts {bad}; use the drop-down values.")
     by_row = rv.set_index("row")
 
-    final_v, final_bn, inherited = [], [], []
+    final_v, final_bn, inherited, no_gold, notes = [], [], [], [], []
     for rec in rv.to_dict("records"):
         v, fix = rec["Verdict"], rec["Corrected Bengali"]
         inh = 0
@@ -443,10 +446,17 @@ def cmd_collect(a):
             v, fix, inh = src["Verdict"], nfc(src["Corrected Bengali"]), 1
         if fix and not v:
             v = "Minor fix"           # typed a correction but no verdict
+        # a "correction" with no Bengali in it is a note from the reviewer
+        # ("can't determine the correct Bangla translation"): there is no
+        # gold sentence, and the machine one is known to be wrong
+        ng = int(bool(fix) and not BN_LETTER.search(fix))
+        notes.append(fix if ng else "")
         final_v.append(v)
-        final_bn.append(fix or rec["Bengali (machine)"])
+        final_bn.append("" if ng else (fix or rec["Bengali (machine)"]))
         inherited.append(inh)
+        no_gold.append(ng)
     rv["final_verdict"], rv["gold_bn"], rv["inherited"] = final_v, final_bn, inherited
+    rv["no_gold"], rv["reviewer_note"] = no_gold, notes
 
     # gold references: rebuild each section in sentence order, putting the
     # list numbers back from the hidden sheet
@@ -473,6 +483,9 @@ def cmd_collect(a):
         rec["n_serious"] = int((judged["final_verdict"] == "Serious error").sum())
         rec["n_cant_judge"] = int((judged["final_verdict"] == "Can't judge").sum())
         rec["fully_reviewed"] = int(rec["n_unreviewed"] == 0)
+        rec["n_no_gold"] = int(judged["no_gold"].sum())
+        # usable as an evaluation reference only if every sentence has a gold version
+        rec["gold_usable"] = int(rec["fully_reviewed"] and rec["n_no_gold"] == 0)
         gold.append(rec)
     gold = pd.DataFrame(gold)
 
@@ -480,13 +493,14 @@ def cmd_collect(a):
     os.makedirs(out_dir, exist_ok=True)
     gold.to_csv(os.path.join(out_dir, "gold_test.csv"), index=False)
     keep = ["uid", "field", "sent_idx", "source", "auto_ok", "English (original)",
-            "Bengali (machine)", "final_verdict", "gold_bn", "Comment", "inherited", "row"]
+            "Bengali (machine)", "final_verdict", "gold_bn", "Comment", "reviewer_note",
+            "no_gold", "inherited", "row"]
     rv[keep].to_csv(os.path.join(out_dir, "gold_sentence_review.csv"), index=False)
 
     # clinician-approved sentences -> translation-memory candidates
     uniq = rv[(rv["to_review"] == "1") & rv["final_verdict"].isin(["Correct", "Minor fix",
                                                                    "Serious error"])]
-    uniq = uniq[~uniq["Note"].str.contains("anonymisation|Whole section")]
+    uniq = uniq[~uniq["Note"].str.contains("anonymisation|Whole section") & (uniq["no_gold"] == 0)]
     tmc = pd.DataFrame({"en_sentence": uniq["English (original)"], "bn_sentence": uniq["gold_bn"],
                         "verified_by_clinician": 1, "notes": "from gold review"})
     tmc.to_csv(os.path.join(out_dir, "gold_tm_candidates.csv"), index=False)
@@ -499,7 +513,7 @@ def cmd_collect(a):
         found = []
         if v in ("Minor fix", "Serious error") and not typed:
             found.append("verdict says fix, but no corrected sentence typed")
-        if typed:
+        if typed and BN_LETTER.search(typed):
             if "?" in typed:
                 found.append("marked unsure (?)")
             if tr.laterality_missing(en, typed):
@@ -550,8 +564,15 @@ def cmd_collect(a):
         lo, hi = wilson(k, len(full))
         print(f"\nReports with >=1 serious error (machine version): {k}/{len(full)} "
               f"= {100 * k / len(full):.1f}% (95% CI {100 * lo:.1f}-{100 * hi:.1f})")
+    ng = rv[(rv["no_gold"] == 1) & (rv["inherited"] == 0)]
+    if len(ng):
+        print(f"\n[no gold] {len(ng)} sentences where the reviewer gave no Bengali version:")
+        for r in ng.to_dict("records"):
+            print(f"  row {r['row']} (uid {r['uid']}): {r['English (original)']}\n"
+                  f"     note: {r['reviewer_note']}")
+        print("  Their reports are kept but marked gold_usable=0; evaluate on gold_usable=1.")
     print(f"\n[saved] {out_dir}/gold_test.csv  ({int(gold['fully_reviewed'].sum())}/{len(gold)} "
-          "reports fully reviewed)")
+          f"reports fully reviewed, {int(gold['gold_usable'].sum())} usable as gold references)")
     print(f"[saved] {out_dir}/gold_sentence_review.csv")
     print(f"[saved] {out_dir}/gold_followup.csv  ({len(issues)} sentences)")
     print(f"[saved] {out_dir}/gold_tm_candidates.csv  ({len(tmc)} sentences; merge into "

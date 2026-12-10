@@ -177,6 +177,21 @@ def main():
     check("wrong number caught", gs.tr.missing_numbers("A nodule measuring 8 mm.", "৪ মি.মি নোডিউল।")
           and not gs.tr.missing_numbers("A nodule measuring 8 mm.", "৮ মি.মি নোডিউল।"))
 
+    # a reviewer note typed in English instead of a Bengali correction
+    ws.cell(firsts[5], col["Verdict"] + 1).value = "Serious error"
+    ws.cell(firsts[5], col["Corrected Bengali"] + 1).value = "can't determine the correct Bangla translation"
+    wb.save(sheet)
+    p = run("collect", "--sheet", sheet, "--out-dir", d)
+    gold = pd.read_csv(os.path.join(d, "gold_test.csv"))
+    sent = pd.read_csv(os.path.join(d, "gold_sentence_review.csv"), keep_default_na=False)
+    check("English note not used as gold text",
+          not gold["report_full_gold_bn"].fillna("").str.contains("determine").any())
+    check("its report marked not usable", (gold["gold_usable"] == 0).sum() >= 1)
+    check("note kept for the record", sent["reviewer_note"].str.contains("determine").any())
+    tmc = pd.read_csv(os.path.join(d, "gold_tm_candidates.csv"))
+    check("note not offered to the translation memory",
+          not tmc["bn_sentence"].astype(str).str.contains("determine").any())
+
     # an invalid verdict is rejected
     ws.cell(firsts[2], col["Verdict"] + 1).value = "Looks fine"
     wb.save(sheet)

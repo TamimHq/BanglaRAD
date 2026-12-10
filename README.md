@@ -20,7 +20,7 @@ evaluation protocol for clinical correctness in a low-resource language.
 | Data prep | IU X-ray download, parse, patient-level split, manifest | ✅ working |
 | Tag normalization | MeSH tags → canonical multi-label set (laterality as attribute) | ✅ working |
 | Bengali corpus | MT + clinical lexicon + human verification | ✅ silver corpus final (run 4: 90.1% accepted); held-out error 11.2% (7.9% serious) |
-| Gold test set | Clinician-corrected Bengali for ~100 test reports | 🔵 review workbook tool ready (`data/gold_set.py`) |
+| Gold test set | Clinician-corrected Bengali for ~100 test reports | ✅ 98 usable gold reports; MT serious-error rate 4.2% (clinician-measured) |
 | Stage A | English baseline (DenseNet-121/CheXNet + LSTM) | ⬜ not started |
 | Stage B | English transformer decoder | ⬜ not started |
 | Stage C | Bengali generation (C1 pipeline / C2 direct) | ⬜ not started |

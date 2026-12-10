@@ -1,139 +1,139 @@
 en_sentence,bn_sentence,verified_by_clinician,notes
-No acute cardiopulmonary abnormality.,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,,seen in runs 1-4; most common impression
-No acute cardiopulmonary abnormalities.,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,,
+No acute cardiopulmonary abnormality.,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,1,seen in runs 1-4; most common impression; approved in gold review 2026-12
+No acute cardiopulmonary abnormalities.,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,1,approved in gold review 2026-12
 Negative acute cardiopulmonary abnormality.,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,,uid 30
-No acute cardiopulmonary findings.,কোনো তীব্র কার্ডিওপালমোনারি ফাইন্ডিং নেই।,,"uid 6, 18; MT invented ফাইন্ডমেন্ট"
+No acute cardiopulmonary findings.,কোনো তীব্র কার্ডিওপালমোনারি ফাইন্ডিং নেই।,1,"uid 6, 18; MT invented ফাইন্ডমেন্ট; approved in gold review 2026-12"
 No acute cardiopulmonary finding.,কোনো তীব্র কার্ডিওপালমোনারি ফাইন্ডিং নেই।,,
-No acute cardiopulmonary process.,কোনো তীব্র কার্ডিওপালমোনারি প্রক্রিয়া নেই।,,uid 10
-No acute cardiopulmonary disease.,কোনো তীব্র কার্ডিওপালমোনারি রোগ নেই।,,
-No acute findings.,কোনো তীব্র ফাইন্ডিং নেই।,,uid 14
-No pneumothorax.,নিউমোথোরাক্স নেই।,,"uid 13, 18; MT dropped the negation every run"
-No pleural effusion.,প্লুরাল ইফিউশন নেই।,,
-No pleural effusions.,প্লুরাল ইফিউশন নেই।,,
-No pneumothorax or pleural effusion.,নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,,uid 12
-No pleural effusion or pneumothorax.,প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,,
+No acute cardiopulmonary process.,কোনো তীব্র কার্ডিওপালমোনারি প্রক্রিয়া নেই।,1,uid 10; approved in gold review 2026-12
+No acute cardiopulmonary disease.,কোনো তীব্র কার্ডিওপালমোনারি রোগ নেই।,1,approved in gold review 2026-12
+No acute findings.,কোনো তীব্র ফাইন্ডিং নেই।,1,uid 14; approved in gold review 2026-12
+No pneumothorax.,নিউমোথোরাক্স নেই।,1,"uid 13, 18; MT dropped the negation every run; approved in gold review 2026-12"
+No pleural effusion.,প্লুরাল ইফিউশন নেই।,1,approved in gold review 2026-12
+No pleural effusions.,প্লুরাল ইফিউশন নেই।,1,approved in gold review 2026-12
+No pneumothorax or pleural effusion.,নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,1,uid 12; approved in gold review 2026-12
+No pleural effusion or pneumothorax.,প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,1,approved in gold review 2026-12
 No pneumothorax or large pleural effusion.,নিউমোথোরাক্স বা বড় প্লুরাল ইফিউশন নেই।,,uid 6; MT dropped the negation
-No focal consolidation.,কোনো ফোকাল কনসোলিডেশন নেই।,,
-No evidence of pneumothorax.,নিউমোথোরাক্সের কোনো প্রমাণ নেই।,,uid 17; MT merged it with the next sentence
-No acute bony abnormality.,কোনো তীব্র হাড়ের অস্বাভাবিকতা নেই।,,"uid 10, 12"
-Lungs are clear bilaterally.,উভয় পাশের ফুসফুস পরিষ্কার।,,uid 12
-The lungs are clear.,ফুসফুস পরিষ্কার।,,
-Lungs are clear.,ফুসফুস পরিষ্কার।,,
-Clear lungs.,ফুসফুস পরিষ্কার।,,uid 2
-Heart size within normal limits.,হৃদপিণ্ডের আকার স্বাভাবিক সীমার মধ্যে।,,uid 18
-Heart size is normal.,হৃদপিণ্ডের আকার স্বাভাবিক।,,
-Normal heart size.,হৃদপিণ্ডের আকার স্বাভাবিক।,,uid 30
-Osseous structures intact.,অস্থি কাঠামো অক্ষত।,,uid 17; MT merged it with the previous sentence
-The heart is normal in size.,হৃদপিণ্ডের আকার স্বাভাবিক।,,draft from mined frequency list
-No active disease.,কোনো সক্রিয় রোগ নেই।,,draft from mined frequency list
-The mediastinum is unremarkable.,মিডিয়াস্টিনাম স্বাভাবিক।,,draft from mined frequency list
-There is no pleural effusion or pneumothorax.,প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,,draft from mined frequency list
-No acute disease.,কোনো তীব্র রোগ নেই।,,draft from mined frequency list
-Heart size normal.,হৃদপিণ্ডের আকার স্বাভাবিক।,,draft from mined frequency list
-The lungs are clear bilaterally.,উভয় পাশের ফুসফুস পরিষ্কার।,,draft from mined frequency list
-No pleural effusion or pneumothorax is seen.,প্লুরাল ইফিউশন বা নিউমোথোরাক্স দেখা যায়নি।,,draft from mined frequency list
-Heart and mediastinum normal.,হৃদপিণ্ড ও মিডিয়াস্টিনাম স্বাভাবিক।,,draft from mined frequency list
-Both lungs are clear and expanded.,উভয় ফুসফুস পরিষ্কার ও প্রসারিত।,,draft from mined frequency list
-No evidence of active disease.,সক্রিয় রোগের কোনো প্রমাণ নেই।,,draft from mined frequency list
-No pleural effusions or pneumothoraces.,প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,,draft from mined frequency list
-No acute radiographic cardiopulmonary process.,রেডিওগ্রাফে কোনো তীব্র কার্ডিওপালমোনারি প্রক্রিয়া নেই।,,draft from mined frequency list
-There is no pneumothorax.,নিউমোথোরাক্স নেই।,,draft from mined frequency list
-"Specifically, no evidence of focal consolidation, pneumothorax, or pleural effusion.","বিশেষত, ফোকাল কনসোলিডেশন, নিউমোথোরাক্স বা প্লুরাল ইফিউশনের কোনো প্রমাণ নেই।",,draft from mined frequency list
-The lungs are free of focal airspace disease.,ফুসফুসে কোনো ফোকাল এয়ারস্পেস ডিজিজ নেই।,,draft from mined frequency list
-Visualized osseous structures of the thorax are without acute abnormality.,বক্ষের দৃশ্যমান অস্থি কাঠামোতে কোনো তীব্র অস্বাভাবিকতা নেই।,,draft from mined frequency list
+No focal consolidation.,কোনো ফোকাল কনসোলিডেশন নেই।,1,approved in gold review 2026-12
+No evidence of pneumothorax.,নিউমোথোরাক্সের কোনো প্রমাণ নেই।,1,uid 17; MT merged it with the next sentence; approved in gold review 2026-12
+No acute bony abnormality.,কোনো তীব্র হাড়ের অস্বাভাবিকতা নেই।,1,"uid 10, 12; approved in gold review 2026-12"
+Lungs are clear bilaterally.,উভয় পাশের ফুসফুস পরিষ্কার।,1,uid 12; approved in gold review 2026-12
+The lungs are clear.,ফুসফুস পরিষ্কার।,1,approved in gold review 2026-12
+Lungs are clear.,ফুসফুস পরিষ্কার।,1,approved in gold review 2026-12
+Clear lungs.,ফুসফুস পরিষ্কার।,1,uid 2; approved in gold review 2026-12
+Heart size within normal limits.,হৃদপিণ্ডের আকার স্বাভাবিক সীমার মধ্যে।,1,uid 18; approved in gold review 2026-12
+Heart size is normal.,হৃদপিণ্ডের আকার স্বাভাবিক।,1,approved in gold review 2026-12
+Normal heart size.,হৃদপিণ্ডের আকার স্বাভাবিক।,1,uid 30; approved in gold review 2026-12
+Osseous structures intact.,অস্থি কাঠামো অক্ষত।,1,uid 17; MT merged it with the previous sentence; approved in gold review 2026-12
+The heart is normal in size.,হৃদপিণ্ডের আকার স্বাভাবিক।,1,draft from mined frequency list; approved in gold review 2026-12
+No active disease.,কোনো সক্রিয় রোগ নেই।,1,draft from mined frequency list; approved in gold review 2026-12
+The mediastinum is unremarkable.,মিডিয়াস্টিনাম স্বাভাবিক।,1,draft from mined frequency list; approved in gold review 2026-12
+There is no pleural effusion or pneumothorax.,প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,1,draft from mined frequency list; approved in gold review 2026-12
+No acute disease.,কোনো তীব্র রোগ নেই।,1,draft from mined frequency list; approved in gold review 2026-12
+Heart size normal.,হৃদপিণ্ডের আকার স্বাভাবিক।,1,draft from mined frequency list; approved in gold review 2026-12
+The lungs are clear bilaterally.,উভয় পাশের ফুসফুস পরিষ্কার।,1,draft from mined frequency list; approved in gold review 2026-12
+No pleural effusion or pneumothorax is seen.,প্লুরাল ইফিউশন বা নিউমোথোরাক্স দেখা যায়নি।,1,draft from mined frequency list; approved in gold review 2026-12
+Heart and mediastinum normal.,হৃদপিণ্ড ও মিডিয়াস্টিনাম স্বাভাবিক।,1,draft from mined frequency list; approved in gold review 2026-12
+Both lungs are clear and expanded.,উভয় ফুসফুস পরিষ্কার ও প্রসারিত।,1,draft from mined frequency list; approved in gold review 2026-12
+No evidence of active disease.,সক্রিয় রোগের কোনো প্রমাণ নেই।,1,draft from mined frequency list; approved in gold review 2026-12
+No pleural effusions or pneumothoraces.,প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,1,draft from mined frequency list; approved in gold review 2026-12
+No acute radiographic cardiopulmonary process.,রেডিওগ্রাফে কোনো তীব্র কার্ডিওপালমোনারি প্রক্রিয়া নেই।,1,draft from mined frequency list; approved in gold review 2026-12
+There is no pneumothorax.,নিউমোথোরাক্স নেই।,1,draft from mined frequency list; approved in gold review 2026-12
+"Specifically, no evidence of focal consolidation, pneumothorax, or pleural effusion.","বিশেষত, ফোকাল কনসোলিডেশন, নিউমোথোরাক্স বা প্লুরাল ইফিউশনের কোনো প্রমাণ নেই।",1,draft from mined frequency list; approved in gold review 2026-12
+The lungs are free of focal airspace disease.,ফুসফুসে কোনো ফোকাল এয়ারস্পেস ডিজিজ নেই।,1,draft from mined frequency list; approved in gold review 2026-12
+Visualized osseous structures of the thorax are without acute abnormality.,বক্ষের দৃশ্যমান অস্থি কাঠামোতে কোনো তীব্র অস্বাভাবিকতা নেই।,1,draft from mined frequency list; approved in gold review 2026-12
 No acute pulmonary disease.,কোনো তীব্র ফুসফুসের রোগ নেই।,,draft from mined frequency list
-The heart size and pulmonary vascularity appear within normal limits.,হৃদপিণ্ডের আকার ও পালমোনারি ভাস্কুলারিটি স্বাভাবিক সীমার মধ্যে।,,draft from mined frequency list
-Bony structures are intact.,হাড়ের কাঠামো অক্ষত।,,draft from mined frequency list
-There is no pneumothorax or pleural effusion.,নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,,draft from mined frequency list
-Cardio mediastinal silhouette is unremarkable.,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট স্বাভাবিক।,,draft from mined frequency list
-No focal airspace consolidation.,কোনো ফোকাল এয়ারস্পেস কনসোলিডেশন নেই।,,draft from mined frequency list
-Cardiac and mediastinal contours are within normal limits.,হৃদপিণ্ড ও মিডিয়াস্টিনামের কনট্যুর স্বাভাবিক সীমার মধ্যে।,,draft from mined frequency list
-The cardiomediastinal silhouette is normal in size and contour.,কার্ডিওমিডিয়াস্টিনাল সিলুয়েটের আকার ও কনট্যুর স্বাভাবিক।,,draft from mined frequency list
-The trachea is midline.,শ্বাসনালী মধ্যরেখায় আছে।,,draft from mined frequency list
+The heart size and pulmonary vascularity appear within normal limits.,হৃদপিণ্ডের আকার ও পালমোনারি ভাস্কুলারিটি স্বাভাবিক সীমার মধ্যে।,1,draft from mined frequency list; approved in gold review 2026-12
+Bony structures are intact.,হাড়ের কাঠামো অক্ষত।,1,draft from mined frequency list; approved in gold review 2026-12
+There is no pneumothorax or pleural effusion.,নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,1,draft from mined frequency list; approved in gold review 2026-12
+Cardio mediastinal silhouette is unremarkable.,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট স্বাভাবিক।,1,draft from mined frequency list; approved in gold review 2026-12
+No focal airspace consolidation.,কোনো ফোকাল এয়ারস্পেস কনসোলিডেশন নেই।,1,draft from mined frequency list; approved in gold review 2026-12
+Cardiac and mediastinal contours are within normal limits.,হৃদপিণ্ড ও মিডিয়াস্টিনামের কনট্যুর স্বাভাবিক সীমার মধ্যে।,1,draft from mined frequency list; approved in gold review 2026-12
+The cardiomediastinal silhouette is normal in size and contour.,কার্ডিওমিডিয়াস্টিনাল সিলুয়েটের আকার ও কনট্যুর স্বাভাবিক।,1,draft from mined frequency list; approved in gold review 2026-12
+The trachea is midline.,শ্বাসনালী মধ্যরেখায় আছে।,1,draft from mined frequency list; approved in gold review 2026-12
 Low lung volumes.,ফুসফুসের আয়তন কম।,,draft from mined frequency list
-No acute bony abnormalities.,কোনো তীব্র হাড়ের অস্বাভাবিকতা নেই।,,draft from mined frequency list
+No acute bony abnormalities.,কোনো তীব্র হাড়ের অস্বাভাবিকতা নেই।,1,draft from mined frequency list; approved in gold review 2026-12
 Pulmonary vascularity is within normal limits.,পালমোনারি ভাস্কুলারিটি স্বাভাবিক সীমার মধ্যে।,,draft from mined frequency list
 Cardiomediastinal silhouette is within normal limits.,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট স্বাভাবিক সীমার মধ্যে।,,draft from mined frequency list
-There are no acute bony findings.,কোনো তীব্র হাড়ের ফাইন্ডিং নেই।,,draft from mined frequency list
+There are no acute bony findings.,কোনো তীব্র হাড়ের ফাইন্ডিং নেই।,1,draft from mined frequency list; approved in gold review 2026-12
 Normal chest.,বুকের এক্স-রে স্বাভাবিক।,,draft from mined frequency list
-Chest.,বুক।,,draft from mined frequency list
-"No focal alveolar consolidation, no definite pleural effusion seen.",কোনো ফোকাল অ্যালভিওলার কনসোলিডেশন বা নিশ্চিত প্লুরাল ইফিউশন দেখা যায়নি।,,draft from mined frequency list
-The heart is normal in size and contour.,হৃদপিণ্ডের আকার ও কনট্যুর স্বাভাবিক।,,draft from mined frequency list
-"No pneumonia, effusions, edema, pneumothorax, adenopathy, nodules or masses.","নিউমোনিয়া, ইফিউশন, ইডিমা, নিউমোথোরাক্স, অ্যাডেনোপ্যাথি, নডিউল বা ম্যাস নেই।",,draft from mined frequency list
-Thoracic spondylosis.,থোরাসিক স্পন্ডাইলোসিস।,,draft from mined frequency list
-No typical findings of pulmonary edema.,পালমোনারি ইডিমার কোনো সাধারণ ফাইন্ডিং নেই।,,draft from mined frequency list
+Chest.,বুক।,1,draft from mined frequency list; approved in gold review 2026-12
+"No focal alveolar consolidation, no definite pleural effusion seen.",কোনো ফোকাল অ্যালভিওলার কনসোলিডেশন বা নিশ্চিত প্লুরাল ইফিউশন দেখা যায়নি।,1,draft from mined frequency list; approved in gold review 2026-12
+The heart is normal in size and contour.,হৃদপিণ্ডের আকার ও কনট্যুর স্বাভাবিক।,1,draft from mined frequency list; approved in gold review 2026-12
+"No pneumonia, effusions, edema, pneumothorax, adenopathy, nodules or masses.","নিউমোনিয়া, ইফিউশন, ইডিমা, নিউমোথোরাক্স, অ্যাডেনোপ্যাথি, নডিউল বা ম্যাস নেই।",1,draft from mined frequency list; approved in gold review 2026-12
+Thoracic spondylosis.,থোরাসিক স্পন্ডাইলোসিস।,1,draft from mined frequency list; approved in gold review 2026-12
+No typical findings of pulmonary edema.,পালমোনারি ইডিমার কোনো সাধারণ ফাইন্ডিং নেই।,1,draft from mined frequency list; approved in gold review 2026-12
 Mediastinal contours are normal.,মিডিয়াস্টিনাল কনট্যুর স্বাভাবিক।,,draft from mined frequency list
-There is no pneumothorax or large pleural effusion.,নিউমোথোরাক্স বা বড় প্লুরাল ইফিউশন নেই।,,draft from mined frequency list
-"No focal consolidation, pleural effusion, or pneumothorax identified.","কোনো ফোকাল কনসোলিডেশন, প্লুরাল ইফিউশন বা নিউমোথোরাক্স পাওয়া যায়নি।",,draft from mined frequency list
+There is no pneumothorax or large pleural effusion.,নিউমোথোরাক্স বা বড় প্লুরাল ইফিউশন নেই।,1,draft from mined frequency list; approved in gold review 2026-12
+"No focal consolidation, pleural effusion, or pneumothorax identified.","কোনো ফোকাল কনসোলিডেশন, প্লুরাল ইফিউশন বা নিউমোথোরাক্স পাওয়া যায়নি।",1,draft from mined frequency list; approved in gold review 2026-12
 The heart and mediastinum are normal.,হৃদপিণ্ড ও মিডিয়াস্টিনাম স্বাভাবিক।,,draft from mined frequency list
-The cardiomediastinal silhouette and pulmonary vasculature are within normal limits in size.,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট ও পালমোনারি ভাস্কুলেচারের আকার স্বাভাবিক সীমার মধ্যে।,,draft from mined frequency list
-"No focal consolidation, pneumothorax or large pleural effusion.","কোনো ফোকাল কনসোলিডেশন, নিউমোথোরাক্স বা বড় প্লুরাল ইফিউশন নেই।",,draft from mined frequency list
+The cardiomediastinal silhouette and pulmonary vasculature are within normal limits in size.,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট ও পালমোনারি ভাস্কুলেচারের আকার স্বাভাবিক সীমার মধ্যে।,1,draft from mined frequency list; approved in gold review 2026-12
+"No focal consolidation, pneumothorax or large pleural effusion.","কোনো ফোকাল কনসোলিডেশন, নিউমোথোরাক্স বা বড় প্লুরাল ইফিউশন নেই।",1,draft from mined frequency list; approved in gold review 2026-12
 There is no effusion or pneumothorax.,ইফিউশন বা নিউমোথোরাক্স নেই।,,draft from mined frequency list
-There are no focal areas of consolidation.,কনসোলিডেশনের কোনো ফোকাল এলাকা নেই।,,draft from mined frequency list
+There are no focal areas of consolidation.,কনসোলিডেশনের কোনো ফোকাল এলাকা নেই।,1,draft from mined frequency list; approved in gold review 2026-12
 The cardiomediastinal silhouette is within normal limits.,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট স্বাভাবিক সীমার মধ্যে।,,draft from mined frequency list
 No focal airspace disease.,কোনো ফোকাল এয়ারস্পেস ডিজিজ নেই।,,draft from mined frequency list
-There is no focal air space opacity to suggest a pneumonia.,নিউমোনিয়া নির্দেশ করে এমন কোনো ফোকাল এয়ারস্পেস অপাসিটি নেই।,,draft from mined frequency list
+There is no focal air space opacity to suggest a pneumonia.,নিউমোনিয়া নির্দেশ করে এমন কোনো ফোকাল এয়ারস্পেস অপাসিটি নেই।,1,draft from mined frequency list; approved in gold review 2026-12
 "The lungs are normally inflated without evidence of focal airspace disease, pleural effusion, or pneumothorax.","ফুসফুস স্বাভাবিকভাবে স্ফীত এবং ফোকাল এয়ারস্পেস ডিজিজ, প্লুরাল ইফিউশন বা নিউমোথোরাক্সের কোনো প্রমাণ নেই।",,draft from mined frequency list
-Heart size is within normal limits.,হৃদপিণ্ডের আকার স্বাভাবিক সীমার মধ্যে।,,draft from mined frequency list
+Heart size is within normal limits.,হৃদপিণ্ডের আকার স্বাভাবিক সীমার মধ্যে।,1,draft from mined frequency list; approved in gold review 2026-12
 Normal heart size and mediastinal contours.,হৃদপিণ্ডের আকার ও মিডিয়াস্টিনাল কনট্যুর স্বাভাবিক।,,draft from mined frequency list
 The examination consists of frontal and lateral radiographs of the chest.,পরীক্ষায় বুকের ফ্রন্টাল ও ল্যাটেরাল রেডিওগ্রাফ রয়েছে।,,draft from mined frequency list
 There are mild degenerative changes of the thoracic spine.,বক্ষীয় মেরুদণ্ডে মৃদু ক্ষয়জনিত পরিবর্তন রয়েছে।,,draft from mined frequency list
 Mild degenerative change of the thoracic spine.,বক্ষীয় মেরুদণ্ডে মৃদু ক্ষয়জনিত পরিবর্তন।,,draft from mined frequency list
 Stable appearance of the chest.,বুকের চিত্র অপরিবর্তিত।,,draft from mined frequency list
-No acute abnormality.,কোনো তীব্র অস্বাভাবিকতা নেই।,,draft from mined frequency list
+No acute abnormality.,কোনো তীব্র অস্বাভাবিকতা নেই।,1,draft from mined frequency list; approved in gold review 2026-12
 No acute abnormalities are seen.,কোনো তীব্র অস্বাভাবিকতা দেখা যায়নি।,,draft from mined frequency list
-No evidence of acute cardiopulmonary process.,তীব্র কার্ডিওপালমোনারি প্রক্রিয়ার কোনো প্রমাণ নেই।,,draft from mined frequency list
-The Heart size is normal.,হৃদপিণ্ডের আকার স্বাভাবিক।,,draft from mined frequency list (round 2)
-Heart and mediastinum of normal size and contour.,হৃদপিণ্ড ও মিডিয়াস্টিনামের আকার ও কনট্যুর স্বাভাবিক।,,draft from mined frequency list (round 2)
-Heart size and pulmonary vascularity appear within normal limits.,হৃদপিণ্ডের আকার ও পালমোনারি ভাস্কুলারিটি স্বাভাবিক সীমার মধ্যে।,,draft from mined frequency list (round 2)
-The cardiac contours are normal.,হৃদপিণ্ডের কনট্যুর স্বাভাবিক।,,draft from mined frequency list (round 2)
+No evidence of acute cardiopulmonary process.,তীব্র কার্ডিওপালমোনারি প্রক্রিয়ার কোনো প্রমাণ নেই।,1,draft from mined frequency list; approved in gold review 2026-12
+The Heart size is normal.,হৃদপিণ্ডের আকার স্বাভাবিক।,1,draft from mined frequency list (round 2); approved in gold review 2026-12
+Heart and mediastinum of normal size and contour.,হৃদপিণ্ড ও মিডিয়াস্টিনামের আকার ও কনট্যুর স্বাভাবিক।,1,draft from mined frequency list (round 2); approved in gold review 2026-12
+Heart size and pulmonary vascularity appear within normal limits.,হৃদপিণ্ডের আকার ও পালমোনারি ভাস্কুলারিটি স্বাভাবিক সীমার মধ্যে।,1,draft from mined frequency list (round 2); approved in gold review 2026-12
+The cardiac contours are normal.,হৃদপিণ্ডের কনট্যুর স্বাভাবিক।,1,draft from mined frequency list (round 2); approved in gold review 2026-12
 The cardiomediastinal silhouette is within normal limits for size and contour.,কার্ডিওমিডিয়াস্টিনাল সিলুয়েটের আকার ও কনট্যুর স্বাভাবিক সীমার মধ্যে।,,draft from mined frequency list (round 2)
-There is no pneumothorax or effusion.,নিউমোথোরাক্স বা ইফিউশন নেই।,,draft from mined frequency list (round 2)
-The lungs and pleural spaces show no acute abnormality.,ফুসফুস ও প্লুরাল স্পেসে কোনো তীব্র অস্বাভাবিকতা নেই।,,draft from mined frequency list (round 2)
-No visible pneumothorax.,কোনো দৃশ্যমান নিউমোথোরাক্স নেই।,,draft from mined frequency list (round 2)
-The mediastinum is stable.,মিডিয়াস্টিনাম স্থিতিশীল।,,draft from mined frequency list (round 2)
-Negative for acute abnormality.,কোনো তীব্র অস্বাভাবিকতা নেই।,,draft from mined frequency list (round 2)
-Pulmonary vasculature is normal.,পালমোনারি ভাস্কুলেচার স্বাভাবিক।,,draft from mined frequency list (round 2)
+There is no pneumothorax or effusion.,নিউমোথোরাক্স বা ইফিউশন নেই।,1,draft from mined frequency list (round 2); approved in gold review 2026-12
+The lungs and pleural spaces show no acute abnormality.,ফুসফুস ও প্লুরাল স্পেসে কোনো তীব্র অস্বাভাবিকতা নেই।,1,draft from mined frequency list (round 2); approved in gold review 2026-12
+No visible pneumothorax.,কোনো দৃশ্যমান নিউমোথোরাক্স নেই।,1,draft from mined frequency list (round 2); approved in gold review 2026-12
+The mediastinum is stable.,মিডিয়াস্টিনাম স্থিতিশীল।,1,draft from mined frequency list (round 2); approved in gold review 2026-12
+Negative for acute abnormality.,কোনো তীব্র অস্বাভাবিকতা নেই।,1,draft from mined frequency list (round 2); approved in gold review 2026-12
+Pulmonary vasculature is normal.,পালমোনারি ভাস্কুলেচার স্বাভাবিক।,1,draft from mined frequency list (round 2); approved in gold review 2026-12
 The skeletal structures are normal.,কঙ্কালের কাঠামো স্বাভাবিক।,,draft from mined frequency list (round 2)
-No acute pulmonary abnormality.,কোনো তীব্র ফুসফুসের অস্বাভাবিকতা নেই।,,draft from mined frequency list (round 2)
-The lungs are otherwise clear.,এছাড়া ফুসফুস পরিষ্কার।,,draft from mined frequency list (round 2)
-"The lungs are clear of focal airspace disease, pneumothorax, or pleural effusion.","ফুসফুসে কোনো ফোকাল এয়ারস্পেস ডিজিজ, নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।",,draft from mined frequency list (round 2)
+No acute pulmonary abnormality.,কোনো তীব্র ফুসফুসের অস্বাভাবিকতা নেই।,1,draft from mined frequency list (round 2); approved in gold review 2026-12
+The lungs are otherwise clear.,এছাড়া ফুসফুস পরিষ্কার।,1,draft from mined frequency list (round 2); approved in gold review 2026-12
+"The lungs are clear of focal airspace disease, pneumothorax, or pleural effusion.","ফুসফুসে কোনো ফোকাল এয়ারস্পেস ডিজিজ, নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।",1,draft from mined frequency list (round 2); approved in gold review 2026-12
 No acute process.,কোনো তীব্র প্রক্রিয়া নেই।,,draft from mined frequency list (round 2)
 The cardiomediastinal contours are within normal limits.,কার্ডিওমিডিয়াস্টিনাল কনট্যুর স্বাভাবিক সীমার মধ্যে।,,draft from mined frequency list (round 2)
 Osseous structures are within normal limits for patient age.,রোগীর বয়স অনুযায়ী অস্থি কাঠামো স্বাভাবিক সীমার মধ্যে।,,draft from mined frequency list (round 2)
-No focal areas of pulmonary consolidation.,পালমোনারি কনসোলিডেশনের কোনো ফোকাল এলাকা নেই।,,draft from mined frequency list (round 2)
+No focal areas of pulmonary consolidation.,পালমোনারি কনসোলিডেশনের কোনো ফোকাল এলাকা নেই।,1,draft from mined frequency list (round 2); approved in gold review 2026-12
 There are no nodules or masses.,কোনো নডিউল বা ম্যাস নেই।,,draft from mined frequency list (round 2)
-There is no visible free intraperitoneal air under the diaphragm.,ডায়াফ্রামের নিচে কোনো দৃশ্যমান মুক্ত ইন্ট্রাপেরিটোনিয়াল বায়ু নেই।,,draft from mined frequency list (round 2)
-There is no focal consolidation.,কোনো ফোকাল কনসোলিডেশন নেই।,,draft from mined frequency list (round 2)
+There is no visible free intraperitoneal air under the diaphragm.,ডায়াফ্রামের নিচে কোনো দৃশ্যমান মুক্ত ইন্ট্রাপেরিটোনিয়াল বায়ু নেই।,1,draft from mined frequency list (round 2); approved in gold review 2026-12
+There is no focal consolidation.,কোনো ফোকাল কনসোলিডেশন নেই।,1,draft from mined frequency list (round 2); approved in gold review 2026-12
 Normal pulmonary vascularity.,পালমোনারি ভাস্কুলারিটি স্বাভাবিক।,,draft from mined frequency list (round 2)
-No pneumothorax or pleural effusions.,নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,,draft from mined frequency list (round 2)
-Mild cardiomegaly.,মৃদু কার্ডিওমেগালি।,,draft from mined frequency list (round 2)
+No pneumothorax or pleural effusions.,নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,1,draft from mined frequency list (round 2); approved in gold review 2026-12
+Mild cardiomegaly.,মৃদু কার্ডিওমেগালি।,1,draft from mined frequency list (round 2); approved in gold review 2026-12
 Visualized osseous structures appear intact.,দৃশ্যমান অস্থি কাঠামো অক্ষত।,,draft from mined frequency list (round 2)
 Heart size and pulmonary vascularity within normal limits.,হৃদপিণ্ডের আকার ও পালমোনারি ভাস্কুলারিটি স্বাভাবিক সীমার মধ্যে।,,draft from mined frequency list (round 2)
 No visible pleural fluid.,কোনো দৃশ্যমান প্লুরাল তরল নেই।,,draft from mined frequency list (round 2)
 The mediastinal contour is within normal limits.,মিডিয়াস্টিনাল কনট্যুর স্বাভাবিক সীমার মধ্যে।,,draft from mined frequency list (round 2)
-The cardiomediastinal silhouette is within normal limits for appearance.,কার্ডিওমিডিয়াস্টিনাল সিলুয়েটের চেহারা স্বাভাবিক সীমার মধ্যে।,,draft from mined frequency list (round 2)
-Cardiac and mediastinal silhouettes are normal.,হৃদপিণ্ড ও মিডিয়াস্টিনামের সিলুয়েট স্বাভাবিক।,,draft from mined frequency list (round 2)
-No large pleural effusion or pneumothorax.,কোনো বড় প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,,draft from mined frequency list (round 2)
-No acute osseous abnormality.,কোনো তীব্র অস্থির অস্বাভাবিকতা নেই।,,draft from mined frequency list (round 2)
+The cardiomediastinal silhouette is within normal limits for appearance.,কার্ডিওমিডিয়াস্টিনাল সিলুয়েটের চেহারা স্বাভাবিক সীমার মধ্যে।,1,draft from mined frequency list (round 2); approved in gold review 2026-12
+Cardiac and mediastinal silhouettes are normal.,হৃদপিণ্ড ও মিডিয়াস্টিনামের সিলুয়েট স্বাভাবিক।,1,draft from mined frequency list (round 2); approved in gold review 2026-12
+No large pleural effusion or pneumothorax.,কোনো বড় প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,1,draft from mined frequency list (round 2); approved in gold review 2026-12
+No acute osseous abnormality.,কোনো তীব্র অস্থির অস্বাভাবিকতা নেই।,1,draft from mined frequency list (round 2); approved in gold review 2026-12
 No focal lung consolidation.,ফুসফুসে কোনো ফোকাল কনসোলিডেশন নেই।,,draft from mined frequency list (round 2)
-Pulmonary vascularity is normal.,পালমোনারি ভাস্কুলারিটি স্বাভাবিক।,,draft from mined frequency list (round 2)
+Pulmonary vascularity is normal.,পালমোনারি ভাস্কুলারিটি স্বাভাবিক।,1,draft from mined frequency list (round 2); approved in gold review 2026-12
 The lungs are free of any focal infiltrates.,ফুসফুসে কোনো ফোকাল ইনফিলট্রেট নেই।,,draft from mined frequency list (round 2)
 No large pleural effusions.,কোনো বড় প্লুরাল ইফিউশন নেই।,,draft from mined frequency list (round 2)
-Heart size and mediastinal contour are normal.,হৃদপিণ্ডের আকার ও মিডিয়াস্টিনাল কনট্যুর স্বাভাবিক।,,draft from mined frequency list (round 2)
-There is no pleural effusion.,প্লুরাল ইফিউশন নেই।,,draft from mined frequency list (round 2)
-There is no mediastinal widening.,মিডিয়াস্টিনামের কোনো প্রশস্ততা নেই।,,draft from mined frequency list (round 2)
+Heart size and mediastinal contour are normal.,হৃদপিণ্ডের আকার ও মিডিয়াস্টিনাল কনট্যুর স্বাভাবিক।,1,draft from mined frequency list (round 2); approved in gold review 2026-12
+There is no pleural effusion.,প্লুরাল ইফিউশন নেই।,1,draft from mined frequency list (round 2); approved in gold review 2026-12
+There is no mediastinal widening.,মিডিয়াস্টিনামের কোনো প্রশস্ততা নেই।,1,draft from mined frequency list (round 2); approved in gold review 2026-12
 Stable cardiomediastinal silhouette.,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট স্থিতিশীল।,,draft from mined frequency list (round 2)
-No acute osseous findings.,কোনো তীব্র অস্থির ফাইন্ডিং নেই।,,draft from mined frequency list (round 2)
+No acute osseous findings.,কোনো তীব্র অস্থির ফাইন্ডিং নেই।,1,draft from mined frequency list (round 2); approved in gold review 2026-12
 "The lungs are clear, without evidence of infiltrate.","ফুসফুস পরিষ্কার, ইনফিলট্রেটের কোনো প্রমাণ নেই।",,draft from mined frequency list (round 2)
 No large pleural effusion.,কোনো বড় প্লুরাল ইফিউশন নেই।,,draft from mined frequency list (round 2)
 The lungs appear clear.,ফুসফুস পরিষ্কার দেখাচ্ছে।,,draft from mined frequency list (round 2)
-The cardiomediastinal silhouette and pulmonary vasculature are within normal limits.,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট ও পালমোনারি ভাস্কুলেচার স্বাভাবিক সীমার মধ্যে।,,draft from mined frequency list (round 2)
+The cardiomediastinal silhouette and pulmonary vasculature are within normal limits.,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট ও পালমোনারি ভাস্কুলেচার স্বাভাবিক সীমার মধ্যে।,1,draft from mined frequency list (round 2); approved in gold review 2026-12
 No acute bone abnormality.,কোনো তীব্র হাড়ের অস্বাভাবিকতা নেই।,,draft from mined frequency list (round 2)
-Degenerative changes in the thoracic spine.,বক্ষীয় মেরুদণ্ডে ক্ষয়জনিত পরিবর্তন।,,draft from mined frequency list (round 2)
+Degenerative changes in the thoracic spine.,বক্ষীয় মেরুদণ্ডে ক্ষয়জনিত পরিবর্তন।,1,draft from mined frequency list (round 2); approved in gold review 2026-12
 The cardiomediastinal silhouette is normal.,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট স্বাভাবিক।,,draft from mined frequency list (round 2)
-There is no focal airspace consolidation.,কোনো ফোকাল এয়ারস্পেস কনসোলিডেশন নেই।,,draft from mined frequency list (round 2)
+There is no focal airspace consolidation.,কোনো ফোকাল এয়ারস্পেস কনসোলিডেশন নেই।,1,draft from mined frequency list (round 2); approved in gold review 2026-12
 PA and lateral views were obtained.,পিএ ও ল্যাটেরাল ভিউ নেওয়া হয়েছে।,,draft from mined frequency list (round 2)
-Tortuous aorta.,টরটুয়াস অ্যাওর্টা।,,draft from mined frequency list (round 2)
-No focal infiltrate.,কোনো ফোকাল ইনফিলট্রেট নেই।,,draft from mined frequency list (round 2)
+Tortuous aorta.,টরটুয়াস অ্যাওর্টা।,1,draft from mined frequency list (round 2); approved in gold review 2026-12
+No focal infiltrate.,কোনো ফোকাল ইনফিলট্রেট নেই।,1,draft from mined frequency list (round 2); approved in gold review 2026-12
 Left lower lobe infiltrate.,বাম নিম্ন খণ্ডে ইনফিলট্রেট।,,draft from mined frequency list (round 2)

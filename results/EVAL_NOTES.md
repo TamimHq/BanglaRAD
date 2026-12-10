@@ -177,3 +177,22 @@ damaged by de-identification) and 1 not yet reviewed:
 Preliminary: 8 sentences sent back for a second look (2 "serious" verdicts with
 no corrected sentence, 3 corrections marked unsure, 1 dropped "right", 1 typed
 "৪ mm" for 8 mm, 1 unreviewed). `results/gold_round1/gold_followup.csv`.
+
+
+### Round 1 follow-up: final gold set (10 Dec 2026)
+
+The clinician fixed 6 of the 8 sent-back sentences (unsure marks resolved,
+ডান restored, ৮ mm). For 2 sentences she could not give a reliable Bengali
+version (uid 2935 "left bronchovascular crowding without typical findings of
+pulmonary edema"; uid 1134 "left chest XXXX with tip in the mid SVC"). Both
+keep their "serious error" verdict (the machine version is wrong); their
+reports are marked `gold_usable=0`.
+
+**Final:** 375/375 unique sentences reviewed; 360 judged:
+80.0% correct, 15.8% minor fix, **4.2% serious (95% CI 2.5–6.8)**; model
+sentences 5.7% serious, translation-memory sentences 0/97. 13/100 reports had
+≥1 serious error in the machine version. **98 of 100 reports are usable gold
+references** (`results/gold_final/gold_test.csv`, `gold_usable == 1`).
+
+96 of 138 translation-memory entries are now marked `verified_by_clinician=1`
+(every TM sentence she saw was judged correct).
