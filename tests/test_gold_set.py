@@ -163,6 +163,20 @@ def main():
           not tmc["en_sentence"].str.contains("XXXX").any())
     check("collect prints CI", "95% CI" in p.stdout)
 
+    # reviewer slips are sent back: a fix verdict with nothing typed, a
+    # correction marked unsure, a number typed wrong (8 mm -> ৪)
+    ws.cell(firsts[3], col["Verdict"] + 1).value = "Serious error"
+    ws.cell(firsts[4], col["Verdict"] + 1).value = "Minor fix"
+    ws.cell(firsts[4], col["Corrected Bengali"] + 1).value = "??অনিশ্চিত।"
+    wb.save(sheet)
+    run("collect", "--sheet", sheet, "--out-dir", d)
+    fu = pd.read_csv(os.path.join(d, "gold_followup.csv"))
+    check("fix verdict without a correction sent back",
+          fu["issue"].str.contains("no corrected sentence").any())
+    check("unsure correction sent back", fu["issue"].str.contains("unsure").any())
+    check("wrong number caught", gs.tr.missing_numbers("A nodule measuring 8 mm.", "৪ মি.মি নোডিউল।")
+          and not gs.tr.missing_numbers("A nodule measuring 8 mm.", "৮ মি.মি নোডিউল।"))
+
     # an invalid verdict is rejected
     ws.cell(firsts[2], col["Verdict"] + 1).value = "Looks fine"
     wb.save(sheet)

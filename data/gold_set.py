@@ -491,6 +491,35 @@ def cmd_collect(a):
                         "verified_by_clinician": 1, "notes": "from gold review"})
     tmc.to_csv(os.path.join(out_dir, "gold_tm_candidates.csv"), index=False)
 
+    # ---------------- check the corrections themselves (typos happen: 8 mm -> ৪ mm)
+    issues = []
+    for rec in rv[(rv["to_review"] == "1")].to_dict("records"):
+        v, typed = rec["final_verdict"], rec["Corrected Bengali"]
+        en = rec["English (original)"].replace("XXXX", " ")
+        found = []
+        if v in ("Minor fix", "Serious error") and not typed:
+            found.append("verdict says fix, but no corrected sentence typed")
+        if typed:
+            if "?" in typed:
+                found.append("marked unsure (?)")
+            if tr.laterality_missing(en, typed):
+                found.append("right/left in English, not in correction")
+            if tr.missing_numbers(en, typed):
+                found.append("number in English missing or different")
+        if v == "":
+            found.append("not reviewed")
+        if found:
+            issues.append((rec["row"], rec["English (original)"], typed or rec["Bengali (machine)"], found))
+    pd.DataFrame([{"row": r, "english": e, "bengali": b, "issue": "; ".join(f)}
+                  for r, e, b, f in issues]).to_csv(
+        os.path.join(out_dir, "gold_followup.csv"), index=False)
+    if issues:
+        print(f"[check] {len(issues)} sentences to send back to the reviewer "
+              "(also in gold_followup.csv):")
+        for r, e, b, f in issues:
+            print(f"  row {r}: {'; '.join(f)}\n     EN: {e}\n     BN: {b}")
+        print()
+
     # ---------------- report: clinician-measured translation quality
     u = rv[(rv["to_review"] == "1")]
     judged = u[u["final_verdict"].isin(["Correct", "Minor fix", "Serious error"])]
@@ -524,6 +553,7 @@ def cmd_collect(a):
     print(f"\n[saved] {out_dir}/gold_test.csv  ({int(gold['fully_reviewed'].sum())}/{len(gold)} "
           "reports fully reviewed)")
     print(f"[saved] {out_dir}/gold_sentence_review.csv")
+    print(f"[saved] {out_dir}/gold_followup.csv  ({len(issues)} sentences)")
     print(f"[saved] {out_dir}/gold_tm_candidates.csv  ({len(tmc)} sentences; merge into "
           "data/lexicon/translation_memory.csv after a look)")
 

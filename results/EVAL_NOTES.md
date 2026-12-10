@@ -150,3 +150,30 @@ runs 2–4 changed only a small share of sentences.
 Known residual errors seen in run 4 output (accepted, not caught by checks):
 "Follow up to resolution recommended" → imperative with "resolution" in the
 screen-resolution sense; "midline sternotomy" → মাঝারি লাইন ("medium line").
+
+---
+
+## Clinician review, round 1 (10 Dec 2026)
+
+100 test-split reports (50 normal / 50 abnormal, seed 42), run-1 translations,
+reviewed by a physician. Unique sentences, excluding 15 "can't judge" (English
+damaged by de-identification) and 1 not yet reviewed:
+
+| Verdict | Count | % | 95% CI |
+|---|---|---|---|
+| Correct | 287/359 | 79.9% | 75.5–83.8 |
+| Minor fix | 57/359 | 15.9% | 12.5–20.0 |
+| Serious error | 15/359 | 4.2% | 2.5–6.8 |
+
+- Translation-memory sentences: 0/97 serious. Model sentences: 15/262 = 5.7% (3.5–9.2).
+- Reports with ≥1 serious error: 13/99 = 13.1% (7.8–21.2).
+- The automatic checker flagged only 3 of the 15 serious errors (~20% recall):
+  27% of its needs-review sentences were serious vs 4.8% of its accepted ones,
+  so the flags are informative, but most serious errors pass the checks. This
+  supports a clinician-verified gold test set.
+- Clinician-measured serious rate (4.2% overall, 5.7% model) is lower than the
+  AI-judged held-out estimate (7.9%); different samples and judges.
+
+Preliminary: 8 sentences sent back for a second look (2 "serious" verdicts with
+no corrected sentence, 3 corrections marked unsure, 1 dropped "right", 1 typed
+"৪ mm" for 8 mm, 1 unreviewed). `results/gold_round1/gold_followup.csv`.
