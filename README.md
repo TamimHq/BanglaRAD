@@ -65,7 +65,8 @@ banglarad/
 │   └── study_protocol_outline.md  # BMRC/NREC-format retrospective study outline
 ├── tests/
 │   ├── test_translate_pipeline.py  # offline tests for the verifier and retry loop
-│   └── test_gold_set.py            # offline test: corpus → workbook → simulated review → gold
+│   ├── test_gold_set.py            # offline test: corpus → workbook → simulated review → gold
+│   └── test_stage_a.py             # model: cleaning, beam search, a CPU run that must learn a fake task
 ├── results/
 │   └── tag_normalization_v1_output.txt  # recorded run output
 ├── DISCLAIMER.md
@@ -129,7 +130,18 @@ for the test set. Plan: clinician-corrected **gold** test set.
    Re-run recipe: `python data/translate_reports.py --reuse <previous>/manifest_bn_sentences.csv`
    (don't re-run `gold_set.py make`: the sheet with the clinician is the reference).
 5. Clinician review of the lexicon and translation memory.
-6. Then: Bengali clinical-efficacy labeler and the Stage A English baseline.
+6. **Stage A — English baseline (image → report).** `model/`: two-view
+   DenseNet-121 encoder (ImageNet weights) + 3-layer Transformer decoder, beam
+   search (3) with trigram blocking. On Kaggle (GPU, after prep):
+   ```
+   pip install -q pycocoevalcap
+   python model/train.py --lang en
+   ```
+   Writes `runs/stage_a_en/` (best.pt, log.csv, metrics.json,
+   test_predictions.csv). Same script trains Bengali: `--lang bn`
+   (accepted silver reports) and `--gold gold_test.csv` for clinician-verified
+   test references.
+7. Then: Bengali clinical-efficacy labeler
 
 Tests (no GPU needed):
 `python tests/test_translate_pipeline.py` and `python tests/test_gold_set.py`.
