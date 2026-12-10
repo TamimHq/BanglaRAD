@@ -1,0 +1,576 @@
+uid,field,sent_idx,source,auto_ok,English (original),Bengali (machine),final_verdict,gold_bn,Comment,inherited,row
+1112,findings,1,mt,1,There is widening of the mediastinum.,মিডিয়াস্টিনাম এর সম্প্রসারণ হচ্ছে।,Correct,মিডিয়াস্টিনাম এর সম্প্রসারণ হচ্ছে।,,0,2
+1112,findings,2,mt,1,There is moderate cardiomegaly identified.,মাঝারি কার্ডিওমেগালি সনাক্ত করা হয়েছে।,Correct,মাঝারি কার্ডিওমেগালি সনাক্ত করা হয়েছে।,,0,3
+1112,findings,3,mt,1,The central pulmonary XXXX appear enlarged.,কেন্দ্রীয় ফুসফুস বড় হয়ে গেছে।,Correct,কেন্দ্রীয় ফুসফুস বড় হয়ে গেছে।,,0,4
+1112,findings,4,mt,0,Correlate for pulmonary vascular congestion.,ফুসফুস ভাস্কুলার congestion এর সাথে সম্পর্কিত।,Correct,ফুসফুস ভাস্কুলার congestion এর সাথে সম্পর্কিত।,,0,5
+1112,findings,5,tm,1,No focal infiltrate.,কোনো ফোকাল ইনফিলট্রেট নেই।,Correct,কোনো ফোকাল ইনফিলট্রেট নেই।,,0,6
+1112,findings,6,mt,1,No large effusion or pneumothorax.,কোন বড় ইফিউশন বা নিউমোথোরাক্স নেই।,Correct,কোন বড় ইফিউশন বা নিউমোথোরাক্স নেই।,,0,7
+1112,impression,2,mt,1,Moderate increase in size of the cardiac silhouette.,হৃদপিণ্ডের আকৃতি এর আকারের মাঝারি বৃদ্ধি।,Correct,হৃদপিণ্ডের আকৃতি এর আকারের মাঝারি বৃদ্ধি।,,0,8
+1112,impression,3,mt,1,Unclear whether this is secondary to cardiomegaly or pericardial effusion.,এটা অনিশ্চিত যে এটি কার্ডিওমেগালি বা পেরিকার্ডিয়াল ইফিউশন এর জন্য মাধ্যমিক কিনা।,Minor fix,কার্ডিওমেগালি বা পেরিকার্ডিয়াল ইফিউশন থেকে হয়েছে কিনা অনিশ্চিত।,,0,9
+1112,impression,5,mt,0,Pulmonary vascular congestion.,ফুসফুস ভাস্কুলার congestion।,Minor fix,ফুসফুসের ভাস্কুলার কনজেশন।,,0,10
+1112,impression,7,mt,1,Widened mediastinum.,প্রসারিত মিডিয়াস্টিনাম .,Correct,প্রসারিত মিডিয়াস্টিনাম .,,0,11
+1112,impression,8,mt,1,Maybe secondary to prominent mediastinal fat or tortuous XXXX .,হয়তো সেকেন্ডারি থেকে শীর্ষস্থানীয় মিডিয়াস্টিনাল চর্বি বা টরটুয়াস .,Can't judge,হয়তো সেকেন্ডারি থেকে শীর্ষস্থানীয় মিডিয়াস্টিনাল চর্বি বা টরটুয়াস .,,0,12
+1112,impression,9,mt,1,"However, adenopathy, or mass is not excluded.","যাইহোক, অ্যাডেনোপ্যাথি বা ম্যাস বাদ দেওয়া হয় না।",Correct,"যাইহোক, অ্যাডেনোপ্যাথি বা ম্যাস বাদ দেওয়া হয় না।",,0,13
+1112,impression,10,mt,1,CT of the chest with contrast is recommended for further evaluation of these findings.,এই ফলাফলগুলি আরও মূল্যায়ন করার জন্য বুক এর CT কনট্রাস্ট সঙ্গে সুপারিশ করা হয়।,Correct,এই ফলাফলগুলি আরও মূল্যায়ন করার জন্য বুক এর CT কনট্রাস্ট সঙ্গে সুপারিশ করা হয়।,,0,14
+292,findings,1,tm,1,The heart is normal in size and contour.,হৃদপিণ্ডের আকার ও কনট্যুর স্বাভাবিক।,Correct,হৃদপিণ্ডের আকার ও কনট্যুর স্বাভাবিক।,,0,15
+292,findings,2,mt,1,There is a vague area of airspace disease identified within the right midlung on the PA view.,PA ভিউতে ডানদিকে ফুসফুসের মধ্যভাগ এর মধ্যে অস্পষ্ট এলাকা এয়ারস্পেস ডিজিজ সনাক্ত করা হয়েছে।,Correct,PA ভিউতে ডানদিকে ফুসফুসের মধ্যভাগ এর মধ্যে অস্পষ্ট এলাকা এয়ারস্পেস ডিজিজ সনাক্ত করা হয়েছে।,,0,16
+292,findings,3,mt,1,This is not well-demonstrated on the lateral view.,এটি ল্যাটেরাল ভিউ-এ ভালভাবে প্রদর্শিত হয় না।,Correct,এটি ল্যাটেরাল ভিউ-এ ভালভাবে প্রদর্শিত হয় না।,,0,17
+292,findings,4,tm,1,There is no pneumothorax or effusion.,নিউমোথোরাক্স বা ইফিউশন নেই।,Correct,নিউমোথোরাক্স বা ইফিউশন নেই।,,0,18
+292,impression,1,mt,1,Vague area of focal airspace disease within the right midlung.,অস্পষ্ট ফোকালের এলাকা এয়ারস্পেস ডিজিজ ডানদিকে ফুসফুসের মধ্যভাগ ।,Minor fix,ডান মধ্য ফুসফুসে অস্পষ্ট ফোকাল এরিয়া ডিজিজ।,,0,19
+292,impression,2,mt,1,There is raises concern for pneumonia.,নিউমোনিয়া নিয়ে উদ্বেগ বাড়ছে।,Minor fix,নিউমোনিয়া হওয়ার সম্ভবনা আছে।,,0,20
+292,impression,3,mt,1,Recommend followup after appropriate treatment to document complete resolution.,সম্পূর্ণ রেজোলিউশন নথিভুক্ত করার জন্য উপযুক্ত চিকিত্সার পরে পর্যবেক্ষণের পরামর্শ দিন।,Minor fix,উপযুক্ত চিকিৎসার পর উন্নতি নথিভুক্ত করতে হবে।,,0,21
+478,findings,1,tm,1,The cardiac contours are normal.,হৃদপিণ্ডের কনট্যুর স্বাভাবিক।,Correct,হৃদপিণ্ডের কনট্যুর স্বাভাবিক।,,0,22
+478,findings,2,tm,1,The lungs are clear.,ফুসফুস পরিষ্কার।,Correct,ফুসফুস পরিষ্কার।,,0,23
+478,findings,3,tm,1,Thoracic spondylosis.,থোরাসিক স্পন্ডাইলোসিস।,Correct,থোরাসিক স্পন্ডাইলোসিস।,,0,24
+478,impression,1,tm,1,No acute findings.,কোনো তীব্র ফাইন্ডিং নেই।,Correct,কোনো তীব্র ফাইন্ডিং নেই।,,0,25
+2471,findings,1,tm,1,The trachea is midline.,শ্বাসনালী মধ্যরেখায় আছে।,Correct,শ্বাসনালী মধ্যরেখায় আছে।,,0,26
+2471,findings,2,mt,1,The cardiomediastinal silhouette is normal and unchanged compared to prior examination.,পূর্ববর্তী পরীক্ষার তুলনায় কার্ডিওমিডিয়াস্টিনাল সিলুয়েট স্বাভাবিক এবং অপরিবর্তিত।,Correct,পূর্ববর্তী পরীক্ষার তুলনায় কার্ডিওমিডিয়াস্টিনাল সিলুয়েট স্বাভাবিক এবং অপরিবর্তিত।,,0,27
+2471,findings,3,mt,1,"Lungs are clear, without evidence of acute infiltrate or effusion.","ফুসফুস স্পষ্ট, তীব্র ইনফিলট্রেট বা ইফিউশন এর কোন প্রমাণ নেই।",Correct,"ফুসফুস স্পষ্ট, তীব্র ইনফিলট্রেট বা ইফিউশন এর কোন প্রমাণ নেই।",,0,28
+2471,findings,4,tm,1,There is no pneumothorax.,নিউমোথোরাক্স নেই।,Correct,নিউমোথোরাক্স নেই।,,0,29
+2471,findings,5,mt,1,The visualized bony structures reveal no acute abnormalities.,উপস্থাপিত হাড়ের কাঠামো কোন তীব্র অস্বাভাবিকতা প্রকাশ করে না।,Correct,উপস্থাপিত হাড়ের কাঠামো কোন তীব্র অস্বাভাবিকতা প্রকাশ করে না।,,0,30
+2471,impression,1,tm,1,No acute cardiopulmonary abnormalities.,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,Correct,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,,0,31
+764,findings,1,tm,1,The cardiomediastinal silhouette is normal in size and contour.,কার্ডিওমিডিয়াস্টিনাল সিলুয়েটের আকার ও কনট্যুর স্বাভাবিক।,Correct,কার্ডিওমিডিয়াস্টিনাল সিলুয়েটের আকার ও কনট্যুর স্বাভাবিক।,,0,32
+764,findings,2,tm,1,"No focal consolidation, pneumothorax or large pleural effusion.","কোনো ফোকাল কনসোলিডেশন, নিউমোথোরাক্স বা বড় প্লুরাল ইফিউশন নেই।",Correct,"কোনো ফোকাল কনসোলিডেশন, নিউমোথোরাক্স বা বড় প্লুরাল ইফিউশন নেই।",,0,33
+764,findings,3,tm,1,Negative for acute abnormality.,কোনো তীব্র অস্বাভাবিকতা নেই।,Correct,কোনো তীব্র অস্বাভাবিকতা নেই।,,0,34
+764,impression,1,mt,1,Negative.,নেতিবাচক।,Correct,নেতিবাচক।,,0,35
+3610,findings,1,tm,1,Heart size normal.,হৃদপিণ্ডের আকার স্বাভাবিক।,Correct,হৃদপিণ্ডের আকার স্বাভাবিক।,,0,36
+3610,findings,2,tm,1,Lungs are clear.,ফুসফুস পরিষ্কার।,Correct,ফুসফুস পরিষ্কার।,,0,37
+3610,findings,3,mt,1,XXXX are normal.,স্বাভাবিক।,Correct,স্বাভাবিক।,,0,38
+3610,findings,4,tm,1,"No pneumonia, effusions, edema, pneumothorax, adenopathy, nodules or masses.","নিউমোনিয়া, ইফিউশন, ইডিমা, নিউমোথোরাক্স, অ্যাডেনোপ্যাথি, নডিউল বা ম্যাস নেই।",Correct,"নিউমোনিয়া, ইফিউশন, ইডিমা, নিউমোথোরাক্স, অ্যাডেনোপ্যাথি, নডিউল বা ম্যাস নেই।",,0,39
+3610,impression,1,mt,1,Normal chest No evidence of tuberculosis,স্বাভাবিক বুক যক্ষ্মা সংক্রমণের কোনো প্রমাণ নেই।,Minor fix,"স্বাভাবিক বুক, কোন যক্ষার প্রমাণ নাই।",,0,40
+2240,findings,1,tm,1,The heart is normal in size.,হৃদপিণ্ডের আকার স্বাভাবিক।,Correct,হৃদপিণ্ডের আকার স্বাভাবিক।,,0,41
+2240,findings,2,tm,1,The mediastinum is unremarkable.,মিডিয়াস্টিনাম স্বাভাবিক।,Correct,মিডিয়াস্টিনাম স্বাভাবিক।,,0,42
+2240,findings,3,tm,1,The lungs are clear.,ফুসফুস পরিষ্কার।,Correct,ফুসফুস পরিষ্কার।,,0,43
+2240,impression,1,tm,1,No acute disease.,কোনো তীব্র রোগ নেই।,Correct,কোনো তীব্র রোগ নেই।,,0,44
+1193,findings,1,mt,1,Stable enlarged cardiac silhouette.,স্থিতিশীল প্রসারিত হৃদপিণ্ডের আকৃতি .,Correct,স্থিতিশীল প্রসারিত হৃদপিণ্ডের আকৃতি .,,0,45
+1193,findings,2,mt,1,"Persistent bilateral lower lobe airspace disease, not significantly XXXX compared to prior.","দীর্ঘস্থায়ী দ্বিপাক্ষিক নিম্ন খণ্ড এয়ারস্পেস ডিজিজ, আগের তুলনায় উল্লেখযোগ্য নয়।",Serious error,পূর্বের মতই উভয়পার্শ্বীয় লোয়ার লোব এয়ারস্পেস ডিজিজ।,,0,46
+1193,findings,3,tm,1,No pleural effusion or pneumothorax.,প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,Correct,প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,,0,47
+1193,findings,4,tm,1,No acute bony abnormality.,কোনো তীব্র হাড়ের অস্বাভাবিকতা নেই।,Correct,কোনো তীব্র হাড়ের অস্বাভাবিকতা নেই।,,0,48
+1193,impression,1,mt,1,No significant change compared to prior.,আগের সময়ের তুলনায় কোন উল্লেখযোগ্য পরিবর্তন নেই।,Correct,আগের সময়ের তুলনায় কোন উল্লেখযোগ্য পরিবর্তন নেই।,,0,49
+1193,impression,2,mt,1,Bibasilar airspace disease may represent infection or mild edema.,Bibasilar এয়ারস্পেস ডিজিজ সংক্রমণ বা হালকা ইডিমা প্রতিনিধিত্ব করতে পারে।,Minor fix,বাইবেসিলার এয়ারস্পেস ডিজিজ যা সংক্রমণ অথবা মৃদু ইডিমা প্রকাশ করে।,,0,50
+3431,findings,1,tm,1,Heart size normal.,হৃদপিণ্ডের আকার স্বাভাবিক।,Correct,হৃদপিণ্ডের আকার স্বাভাবিক।,,0,51
+3431,findings,2,mt,1,"No pneumothorax, pleural effusion, or focal airspace disease.","নিউমোথোরাক্স , প্লুরাল ইফিউশন বা ফোকাল এয়ারস্পেস ডিজিজ নেই ।",Correct,"নিউমোথোরাক্স , প্লুরাল ইফিউশন বা ফোকাল এয়ারস্পেস ডিজিজ নেই ।",,0,52
+3431,findings,3,mt,1,Bony structures grossly intact.,হাড়ের কাঠামো সামগ্রিকভাবে অক্ষত।,Correct,হাড়ের কাঠামো সামগ্রিকভাবে অক্ষত।,,0,53
+3431,impression,1,tm,1,No acute cardiopulmonary abnormality.,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,Correct,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,,0,54
+1400,findings,1,tm,1,The heart is normal in size.,হৃদপিণ্ডের আকার স্বাভাবিক।,Correct,হৃদপিণ্ডের আকার স্বাভাবিক।,,0,55
+1400,findings,2,tm,1,The mediastinum is unremarkable.,মিডিয়াস্টিনাম স্বাভাবিক।,Correct,মিডিয়াস্টিনাম স্বাভাবিক।,,0,56
+1400,findings,3,tm,1,The lungs are clear.,ফুসফুস পরিষ্কার।,Correct,ফুসফুস পরিষ্কার।,,0,57
+1400,impression,1,tm,1,No acute disease.,কোনো তীব্র রোগ নেই।,Correct,কোনো তীব্র রোগ নেই।,,0,58
+1330,findings,1,mt,1,Heart size and cardiomediastinal silhouette are normal.,হৃদপিণ্ড আকার এবং কার্ডিওমিডিয়াস্টিনাল সিলুয়েট স্বাভাবিক।,Correct,হৃদপিণ্ড আকার এবং কার্ডিওমিডিয়াস্টিনাল সিলুয়েট স্বাভাবিক।,,0,59
+1330,findings,2,mt,1,"Lungs are clear without focal airspace opacity, pleural effusion, or pneumothorax.","ফুসফুস ফোকাল এয়ারস্পেস অপাসিটি , প্লুরাল ইফিউশন বা নিউমোথোরাক্স ছাড়া পরিষ্কার।",Correct,"ফুসফুস ফোকাল এয়ারস্পেস অপাসিটি , প্লুরাল ইফিউশন বা নিউমোথোরাক্স ছাড়া পরিষ্কার।",,0,60
+1330,findings,3,mt,1,Osseous structures are grossly intact.,অস্থি কাঠামো সামগ্রিকভাবে অক্ষত আছে।,Correct,অস্থি কাঠামো সামগ্রিকভাবে অক্ষত আছে।,,0,61
+1330,impression,1,mt,1,Negative for acute cardiopulmonary findings.,কোন তীব্র কার্ডিওপালমোনারি ফাইন্ডিং নেই .,Correct,কোন তীব্র কার্ডিওপালমোনারি ফাইন্ডিং নেই .,,0,62
+1656,findings,1,tm,1,The lungs are clear.,ফুসফুস পরিষ্কার।,Correct,ফুসফুস পরিষ্কার।,,0,63
+1656,findings,2,tm,1,Heart size is normal.,হৃদপিণ্ডের আকার স্বাভাবিক।,Correct,হৃদপিণ্ডের আকার স্বাভাবিক।,,0,64
+1656,findings,3,tm,1,No pneumothorax.,নিউমোথোরাক্স নেই।,Correct,নিউমোথোরাক্স নেই।,,0,65
+1656,impression,1,tm,1,Clear lungs.,ফুসফুস পরিষ্কার।,Correct,ফুসফুস পরিষ্কার।,,0,66
+1656,impression,2,tm,1,No acute cardiopulmonary abnormality.,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,Correct,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,,0,67
+2257,findings,1,mt,1,No focal areas of consolidation.,কনসোলিডেশন এর কোন ফোকাল এলাকা নেই।,Correct,কনসোলিডেশন এর কোন ফোকাল এলাকা নেই।,,0,68
+2257,findings,2,mt,1,Heart size normal limits.,হৃদপিণ্ড আকারের স্বাভাবিক সীমা।,Correct,হৃদপিণ্ড আকারের স্বাভাবিক সীমা।,,0,69
+2257,findings,3,tm,1,No pleural effusions.,প্লুরাল ইফিউশন নেই।,Correct,প্লুরাল ইফিউশন নেই।,,0,70
+2257,findings,4,tm,1,No evidence of pneumothorax.,নিউমোথোরাক্সের কোনো প্রমাণ নেই।,Correct,নিউমোথোরাক্সের কোনো প্রমাণ নেই।,,0,71
+2257,findings,5,mt,1,Degenerative changes thoracic spine.,ক্ষয়জনিত পরিবর্তন বক্ষীয় মেরুদণ্ড .,Minor fix,বক্ষীয় মেরুদন্ড এ ক্ষয়জনিত পরিবর্তন।,,0,72
+2257,impression,1,tm,1,No acute cardiopulmonary abnormality.,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,Correct,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,,0,73
+2083,findings,1,tm,1,Lungs are clear bilaterally.,উভয় পাশের ফুসফুস পরিষ্কার।,Correct,উভয় পাশের ফুসফুস পরিষ্কার।,,0,74
+2083,findings,2,tm,1,Cardiac and mediastinal silhouettes are normal.,হৃদপিণ্ড ও মিডিয়াস্টিনামের সিলুয়েট স্বাভাবিক।,Correct,হৃদপিণ্ড ও মিডিয়াস্টিনামের সিলুয়েট স্বাভাবিক।,,0,75
+2083,findings,3,tm,1,Pulmonary vasculature is normal.,পালমোনারি ভাস্কুলেচার স্বাভাবিক।,Correct,পালমোনারি ভাস্কুলেচার স্বাভাবিক।,,0,76
+2083,findings,4,tm,1,No pneumothorax or pleural effusion.,নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,Correct,নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,,0,77
+2083,findings,5,tm,1,No acute bony abnormality.,কোনো তীব্র হাড়ের অস্বাভাবিকতা নেই।,Correct,কোনো তীব্র হাড়ের অস্বাভাবিকতা নেই।,,0,78
+2083,impression,1,tm,1,No acute cardiopulmonary abnormality.,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,Correct,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,,0,79
+2935,findings,1,mt,1,Scoliosis and focal eventration of the posterior left hemidiaphragm.,স্কোলিওসিস এবং পিছন বাম হেমিডায়াফ্রাম এর ফোকাল ইভেন্ট্রেশন ।,Minor fix,পোস্টেরিওর বাম হেমিডায়াফ্রামে স্কোলিওসিস এবং ফোকাল এভেন্ট্রেশ্ন।,,0,80
+2935,findings,2,mt,1,No focal alveolar consolidation.,কোন ফোকাল অ্যালভিওলার কনসোলিডেশন নেই .,Correct,কোন ফোকাল অ্যালভিওলার কনসোলিডেশন নেই .,,0,81
+2935,findings,3,mt,1,"Rotated position, considering technical factors heart size XXXX within normal limits.","রোটেটেড অবস্থান, প্রযুক্তিগত কারণগুলি বিবেচনা করে হৃদপিণ্ড আকার স্বাভাবিক সীমার মধ্যে ।",Can't judge,"রোটেটেড অবস্থান, প্রযুক্তিগত কারণগুলি বিবেচনা করে হৃদপিণ্ড আকার স্বাভাবিক সীমার মধ্যে ।",,0,82
+2935,findings,4,mt,0,"No definite pleural effusion seen, left bronchovascular crowding without typical findings of pulmonary edema.","কোনও নির্দিষ্ট প্লুরাল ইফিউশন দেখা যায়নি, পালমোনারি ইডিমা এর প্রচলিত ফলাফল ছাড়াই ব্রেঙ্কোভাসকুলার ভিড় দেখা যায়নি।",Serious error,"কোনও নির্দিষ্ট প্লুরাল ইফিউশন দেখা যায়নি, পালমোনারি ইডিমা এর প্রচলিত ফলাফল ছাড়াই ব্রেঙ্কোভাসকুলার ভিড় দেখা যায়নি।",,0,83
+2935,findings,5,mt,1,Exaggerated kyphosis with increased AP dimension of the thorax.,থোরাক্সের এপি মাত্রা বাড়ার সাথে অত্যধিক কাইফোসিস।,Correct,থোরাক্সের এপি মাত্রা বাড়ার সাথে অত্যধিক কাইফোসিস।,,0,84
+2935,impression,1,tm,1,No acute cardiopulmonary findings,কোনো তীব্র কার্ডিওপালমোনারি ফাইন্ডিং নেই।,Correct,কোনো তীব্র কার্ডিওপালমোনারি ফাইন্ডিং নেই।,,0,85
+2026,findings,1,tm,1,The trachea is midline.,শ্বাসনালী মধ্যরেখায় আছে।,Correct,শ্বাসনালী মধ্যরেখায় আছে।,,0,86
+2026,findings,2,mt,1,Cardiomediastinal silhouette is normal.,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট স্বাভাবিক।,Correct,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট স্বাভাবিক।,,0,87
+2026,findings,3,mt,1,"The lungs are clear, without evidence of focal consolidation or pleural effusion.","ফুসফুস পরিষ্কার, ফোকাল কনসোলিডেশন বা প্লুরাল ইফিউশন এর কোন প্রমাণ নেই।",Correct,"ফুসফুস পরিষ্কার, ফোকাল কনসোলিডেশন বা প্লুরাল ইফিউশন এর কোন প্রমাণ নেই।",,0,88
+2026,findings,4,tm,1,There is no pneumothorax.,নিউমোথোরাক্স নেই।,Correct,নিউমোথোরাক্স নেই।,,0,89
+2026,findings,5,mt,1,The visualized bony structures reveal no acute abnormalities.,উপস্থাপিত হাড়ের কাঠামো কোন তীব্র অস্বাভাবিকতা প্রকাশ করে না।,Correct,উপস্থাপিত হাড়ের কাঠামো কোন তীব্র অস্বাভাবিকতা প্রকাশ করে না।,,0,90
+2026,impression,1,tm,1,No acute cardiopulmonary abnormalities.,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,Correct,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,,0,91
+780,findings,1,mt,1,Heart size is upper limits of normal.,হৃদপিণ্ড আকার স্বাভাবিকের উপরের সীমা।,Minor fix,হৃদপিণ্ডের আকার স্বাভাবিকের উপরের সীমার কাছে।,,0,92
+780,findings,2,mt,1,Mediastinal contours and pulmonary vascularity are within normal limits.,মিডিয়াস্টিনাল কনট্যুর এবং পালমোনারি ভাস্কুলারিটি হল স্বাভাবিক সীমার মধ্যে ।,Correct,মিডিয়াস্টিনাল কনট্যুর এবং পালমোনারি ভাস্কুলারিটি হল স্বাভাবিক সীমার মধ্যে ।,,0,93
+780,findings,3,mt,1,There is no focal infiltrate or suspicious pulmonary opacity.,কোন ফোকাল ইনফিলট্রেট বা সন্দেহজনক পালমোনারি অপাসিটি নেই।,Correct,কোন ফোকাল ইনফিলট্রেট বা সন্দেহজনক পালমোনারি অপাসিটি নেই।,,0,94
+780,findings,4,tm,1,No pneumothorax or pleural effusion.,নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,Correct,নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,,0,95
+780,findings,5,mt,0,"There is a lucency along the peripheral right lung base, XXXX secondary to a skin fold.","পারিবারিক ডানদিকে একটি লুসেন্সি রয়েছে, যা ত্বকের ফোল্ডের জন্য মাধ্যমিক।",Serious error,??ত্বকের ফোল্ডের সাথে ডান দিকের নিচে ফুসফুসে লুসেন্সি রয়েছে,,0,96
+780,findings,6,mt,1,No acute bony findings.,কোন তীব্র হাড়ের ফাইন্ডিং নেই .,Correct,কোন তীব্র হাড়ের ফাইন্ডিং নেই .,,0,97
+780,impression,1,tm,1,Clear lungs.,ফুসফুস পরিষ্কার।,Correct,ফুসফুস পরিষ্কার।,,0,98
+780,impression,2,tm,1,No acute cardiopulmonary findings.,কোনো তীব্র কার্ডিওপালমোনারি ফাইন্ডিং নেই।,Correct,কোনো তীব্র কার্ডিওপালমোনারি ফাইন্ডিং নেই।,,0,99
+2013,findings,1,tm,1,Heart size within normal limits.,হৃদপিণ্ডের আকার স্বাভাবিক সীমার মধ্যে।,Correct,হৃদপিণ্ডের আকার স্বাভাবিক সীমার মধ্যে।,,0,100
+2013,findings,2,mt,1,Mild XXXX left upper lobe atelectasis or scarring.,হালকা বাম উপরের খণ্ড অ্যাটেলেকটেসিস অথবা ক্ষতচিহ্ন ।,Minor fix,বাম উপরের লোবে হালকা আ্যটেলেক্টেসিস অথবা ক্ষত রয়েছে।,,0,101
+2013,findings,3,tm,1,No pneumothorax or pleural effusion.,নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,Correct,নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,,0,102
+2013,findings,4,tm,1,Tortuous aorta.,টরটুয়াস অ্যাওর্টা।,Correct,টরটুয়াস অ্যাওর্টা।,,0,103
+2013,findings,5,mt,1,Hiatal hernia.,হায়াটাল হার্নিয়া .,Correct,হায়াটাল হার্নিয়া .,,0,104
+2013,impression,1,tm,1,No acute cardiopulmonary findings.,কোনো তীব্র কার্ডিওপালমোনারি ফাইন্ডিং নেই।,Correct,কোনো তীব্র কার্ডিওপালমোনারি ফাইন্ডিং নেই।,,0,105
+2620,findings,1,mt,1,Cardiac silhouette within normal limits.,হৃদপিণ্ডের আকৃতি স্বাভাবিক সীমার মধ্যে .,Correct,হৃদপিণ্ডের আকৃতি স্বাভাবিক সীমার মধ্যে .,,0,106
+2620,findings,2,mt,1,Central pulmonary vasculature is not engorged.,সেন্ট্রাল পালমোনারি ভাস্কুলেচার গর্জন করা হয় না।,Serious error,সেন্ট্রাল পালমোনারি  ভাস্কুলেচার ফুলে উঠেনি।,,0,107
+2620,findings,3,tm,1,No pneumothorax or pleural effusion.,নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,Correct,নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,,0,108
+2620,findings,4,mt,1,Visualized osseous structures are unremarkable.,ভিজ্যুয়ালাইজড অস্থি কাঠামো হল স্বাভাবিক ।,Correct,ভিজ্যুয়ালাইজড অস্থি কাঠামো হল স্বাভাবিক ।,,0,109
+2620,findings,5,mt,1,No edema or focal consolidation in the lungs.,ফুসফুস এর মধ্যে ইডিমা বা ফোকাল কনসোলিডেশন নেই।,Correct,ফুসফুস এর মধ্যে ইডিমা বা ফোকাল কনসোলিডেশন নেই।,,0,110
+2620,impression,1,tm,1,No evidence of acute cardiopulmonary process.,তীব্র কার্ডিওপালমোনারি প্রক্রিয়ার কোনো প্রমাণ নেই।,Correct,তীব্র কার্ডিওপালমোনারি প্রক্রিয়ার কোনো প্রমাণ নেই।,,0,111
+1597,findings,1,mt,1,Heart and mediastinum within normal limits.,হৃদপিণ্ড এবং মিডিয়াস্টিনাম স্বাভাবিক সীমার মধ্যে ।,Correct,হৃদপিণ্ড এবং মিডিয়াস্টিনাম স্বাভাবিক সীমার মধ্যে ।,,0,112
+1597,findings,2,mt,1,"Negative for focal pulmonary consolidation, pleural effusion, or pneumothorax.","ফোকাল ফুসফুস কনসোলিডেশন , প্লুরাল ইফিউশন , অথবা নিউমোথোরাক্স নেই ।",Correct,"ফোকাল ফুসফুস কনসোলিডেশন , প্লুরাল ইফিউশন , অথবা নিউমোথোরাক্স নেই ।",,0,113
+1597,impression,1,tm,1,No acute abnormality.,কোনো তীব্র অস্বাভাবিকতা নেই।,Correct,কোনো তীব্র অস্বাভাবিকতা নেই।,,0,114
+686,findings,1,mt,0,Cardiomegaly with unfolded aorta.,কার্ডিওমেগালি সঙ্গে unfolded অ্যাওর্টা .,Correct,কার্ডিওমেগালি সঙ্গে unfolded অ্যাওর্টা .,,0,115
+686,findings,2,mt,1,There is no pulmonary edema.,কোন পালমোনারি ইডিমা নেই .,Correct,কোন পালমোনারি ইডিমা নেই .,,0,116
+686,findings,3,tm,1,There is no focal consolidation.,কোনো ফোকাল কনসোলিডেশন নেই।,Correct,কোনো ফোকাল কনসোলিডেশন নেই।,,0,117
+686,findings,4,mt,1,There are no XXXX of a large pleural effusion.,কোন বড় প্লুরাল ইফিউশন নেই .,Correct,কোন বড় প্লুরাল ইফিউশন নেই .,,0,118
+686,findings,5,mt,1,There is no evidence of pneumothorax.,নিউমোথোরাক্স এর কোন প্রমাণ নেই।,Correct,নিউমোথোরাক্স এর কোন প্রমাণ নেই।,,0,119
+686,impression,1,mt,1,Cardiomegaly.,কার্ডিওমেগালি .,Correct,কার্ডিওমেগালি .,,0,120
+686,impression,2,tm,1,Clear lungs.,ফুসফুস পরিষ্কার।,Correct,ফুসফুস পরিষ্কার।,,0,121
+765,findings,1,tm,1,The heart size and pulmonary vascularity appear within normal limits.,হৃদপিণ্ডের আকার ও পালমোনারি ভাস্কুলারিটি স্বাভাবিক সীমার মধ্যে।,Correct,হৃদপিণ্ডের আকার ও পালমোনারি ভাস্কুলারিটি স্বাভাবিক সীমার মধ্যে।,,0,122
+765,findings,2,tm,1,The lungs are free of focal airspace disease.,ফুসফুসে কোনো ফোকাল এয়ারস্পেস ডিজিজ নেই।,Correct,ফুসফুসে কোনো ফোকাল এয়ারস্পেস ডিজিজ নেই।,,0,123
+765,findings,3,tm,1,No pleural effusion or pneumothorax is seen.,প্লুরাল ইফিউশন বা নিউমোথোরাক্স দেখা যায়নি।,Correct,প্লুরাল ইফিউশন বা নিউমোথোরাক্স দেখা যায়নি।,,0,124
+765,findings,4,mt,0,Right XXXX -a- XXXX remains in XXXX .,ঠিক আছে-এ-এখানে থাকে .,Can't judge,ঠিক আছে-এ-এখানে থাকে .,,0,125
+765,impression,2,tm,1,No evidence of active disease.,সক্রিয় রোগের কোনো প্রমাণ নেই।,Correct,সক্রিয় রোগের কোনো প্রমাণ নেই।,,0,126
+3012,findings,1,tm,1,The cardiomediastinal silhouette is normal in size and contour.,কার্ডিওমিডিয়াস্টিনাল সিলুয়েটের আকার ও কনট্যুর স্বাভাবিক।,Correct,কার্ডিওমিডিয়াস্টিনাল সিলুয়েটের আকার ও কনট্যুর স্বাভাবিক।,,0,127
+3012,findings,2,mt,1,"The lungs are clear without focal airspace opacity, pleural effusion, or pneumothorax.","ফুসফুস ফোকাল এয়ারস্পেস অপাসিটি , প্লুরাল ইফিউশন বা নিউমোথোরাক্স ছাড়া পরিষ্কার।",Correct,"ফুসফুস ফোকাল এয়ারস্পেস অপাসিটি , প্লুরাল ইফিউশন বা নিউমোথোরাক্স ছাড়া পরিষ্কার।",,0,128
+3012,findings,3,mt,1,The osseous structures are intact.,অস্থি কাঠামো অক্ষত আছে.,Correct,অস্থি কাঠামো অক্ষত আছে.,,0,129
+3012,impression,1,tm,1,No acute cardiopulmonary process.,কোনো তীব্র কার্ডিওপালমোনারি প্রক্রিয়া নেই।,Correct,কোনো তীব্র কার্ডিওপালমোনারি প্রক্রিয়া নেই।,,0,130
+2937,findings,1,mt,1,The heart size and mediastinal contours appear within normal limits.,হৃদপিণ্ড আকার এবং মিডিয়াস্টিনাল কনট্যুর স্বাভাবিক সীমার মধ্যে প্রদর্শিত হয়।,Correct,হৃদপিণ্ড আকার এবং মিডিয়াস্টিনাল কনট্যুর স্বাভাবিক সীমার মধ্যে প্রদর্শিত হয়।,,0,131
+2937,findings,2,mt,1,"No focal airspace consolidation, pleural effusion or pneumothorax.","কোন ফোকাল এয়ারস্পেস কনসোলিডেশন , প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই ।",Correct,"কোন ফোকাল এয়ারস্পেস কনসোলিডেশন , প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই ।",,0,132
+2937,findings,3,tm,1,No acute bony abnormalities.,কোনো তীব্র হাড়ের অস্বাভাবিকতা নেই।,Correct,কোনো তীব্র হাড়ের অস্বাভাবিকতা নেই।,,0,133
+2937,impression,1,tm,1,No acute cardiopulmonary findings.,কোনো তীব্র কার্ডিওপালমোনারি ফাইন্ডিং নেই।,Correct,কোনো তীব্র কার্ডিওপালমোনারি ফাইন্ডিং নেই।,,0,134
+1836,findings,1,mt,1,The heart is top normal in size.,হৃদপিণ্ড এর আকার সর্বোচ্চ।,Minor fix,হৃদপিণ্ডের আকার স্বাভাবিক।,,0,135
+1836,findings,2,tm,1,The mediastinum is stable.,মিডিয়াস্টিনাম স্থিতিশীল।,Correct,মিডিয়াস্টিনাম স্থিতিশীল।,,0,136
+1836,findings,3,mt,1,Aorta is tortuous and atherosclerotic.,অ্যাওর্টা হল টরটুয়াস এবং এটিরোস্ক্লেরোটিক।,Correct,অ্যাওর্টা হল টরটুয়াস এবং এটিরোস্ক্লেরোটিক।,,0,137
+1836,findings,4,mt,1,Lungs are mildly hypoinflated.,ফুসফুস হালকা হাইপোইনফ্লেটেড হয়।,Correct,ফুসফুস হালকা হাইপোইনফ্লেটেড হয়।,,0,138
+1836,findings,5,mt,1,No acute infiltrate is seen.,কোন তীব্র ইনফিলট্রেট দেখা যায় না।,Correct,কোন তীব্র ইনফিলট্রেট দেখা যায় না।,,0,139
+1836,impression,1,tm,1,No acute disease.,কোনো তীব্র রোগ নেই।,Correct,কোনো তীব্র রোগ নেই।,,0,140
+3267,findings,1,tm,1,The XXXX examination consists of frontal and lateral radiographs of the chest.,পরীক্ষায় বুকের ফ্রন্টাল ও ল্যাটেরাল রেডিওগ্রাফ রয়েছে।,Correct,পরীক্ষায় বুকের ফ্রন্টাল ও ল্যাটেরাল রেডিওগ্রাফ রয়েছে।,,0,141
+3267,findings,2,mt,1,"The cardiomediastinal contours, lungs, pleura, osseous structures and visualized upper abdomen are normal.","কার্ডিওমিডিয়েস্টিনাল কনট্যুর, ফুসফুস , প্লুরা , অস্থি কাঠামো এবং ভিজ্যুয়ালাইজড উপরের পেট স্বাভাবিক।",Correct,"কার্ডিওমিডিয়েস্টিনাল কনট্যুর, ফুসফুস , প্লুরা , অস্থি কাঠামো এবং ভিজ্যুয়ালাইজড উপরের পেট স্বাভাবিক।",,0,142
+3267,impression,1,mt,1,No evidence of acute thoracic XXXX .,তীক্ষ্ণ থোরাক্সের কোন প্রমাণ নেই ।,Correct,তীক্ষ্ণ থোরাক্সের কোন প্রমাণ নেই ।,,0,143
+3330,findings,1,tm,1,The heart is normal in size.,হৃদপিণ্ডের আকার স্বাভাবিক।,Correct,হৃদপিণ্ডের আকার স্বাভাবিক।,,0,144
+3330,findings,2,tm,1,The mediastinum is unremarkable.,মিডিয়াস্টিনাম স্বাভাবিক।,Correct,মিডিয়াস্টিনাম স্বাভাবিক।,,0,145
+3330,findings,3,tm,1,The lungs are clear.,ফুসফুস পরিষ্কার।,Correct,ফুসফুস পরিষ্কার।,,0,146
+3330,impression,1,tm,1,No acute disease.,কোনো তীব্র রোগ নেই।,Correct,কোনো তীব্র রোগ নেই।,,0,147
+223,findings,1,mt,1,"Heart size within normal limits, stable mediastinal and hilar contours.","হৃদপিণ্ড আকার স্বাভাবিক সীমার মধ্যে , স্থিতিশীল মিডিয়াস্টিনাল এবং হাইলার কনট্যুর ।",Correct,"হৃদপিণ্ড আকার স্বাভাবিক সীমার মধ্যে , স্থিতিশীল মিডিয়াস্টিনাল এবং হাইলার কনট্যুর ।",,0,148
+223,findings,2,tm,1,"No focal alveolar consolidation, no definite pleural effusion seen.",কোনো ফোকাল অ্যালভিওলার কনসোলিডেশন বা নিশ্চিত প্লুরাল ইফিউশন দেখা যায়নি।,Correct,কোনো ফোকাল অ্যালভিওলার কনসোলিডেশন বা নিশ্চিত প্লুরাল ইফিউশন দেখা যায়নি।,,0,149
+223,findings,3,mt,1,Bronchovascular crowding without typical findings of pulmonary edema.,পালমোনারি ইডিমা এর প্রচলিত ফলাফল ছাড়া ব্রঙ্কোভাসকুলার ভিড়।,Minor fix,"ব্রংকভাস্কুলার ক্রাউডিং,  কোন পালমোনারি ইডিমা নাই।",,0,150
+223,impression,1,tm,1,No acute findings,কোনো তীব্র ফাইন্ডিং নেই।,Correct,কোনো তীব্র ফাইন্ডিং নেই।,,0,151
+336,findings,1,tm,1,The cardiomediastinal silhouette is within normal limits for appearance.,কার্ডিওমিডিয়াস্টিনাল সিলুয়েটের চেহারা স্বাভাবিক সীমার মধ্যে।,Correct,কার্ডিওমিডিয়াস্টিনাল সিলুয়েটের চেহারা স্বাভাবিক সীমার মধ্যে।,,0,152
+336,findings,2,tm,1,No focal areas of pulmonary consolidation.,পালমোনারি কনসোলিডেশনের কোনো ফোকাল এলাকা নেই।,Correct,পালমোনারি কনসোলিডেশনের কোনো ফোকাল এলাকা নেই।,,0,153
+336,findings,3,tm,1,No pneumothorax.,নিউমোথোরাক্স নেই।,Correct,নিউমোথোরাক্স নেই।,,0,154
+336,findings,4,tm,1,No pleural effusion.,প্লুরাল ইফিউশন নেই।,Correct,প্লুরাল ইফিউশন নেই।,,0,155
+336,findings,5,mt,1,The thoracic spine appears intact.,বক্ষীয় মেরুদণ্ড অক্ষত বলে মনে হচ্ছে।,Correct,বক্ষীয় মেরুদণ্ড অক্ষত বলে মনে হচ্ছে।,,0,156
+336,impression,2,tm,1,No acute cardiopulmonary process.,কোনো তীব্র কার্ডিওপালমোনারি প্রক্রিয়া নেই।,Correct,কোনো তীব্র কার্ডিওপালমোনারি প্রক্রিয়া নেই।,,0,157
+2802,findings,1,mt,1,Hyperexpanded lungs.,হাইপারএক্সপ্যান্ডেড ফুসফুস .,Correct,হাইপারএক্সপ্যান্ডেড ফুসফুস .,,0,158
+2802,findings,2,mt,1,"Lungs are clear without focal consolidation, effusion, or pneumothorax.","ফুসফুস ফোকাল কনসোলিডেশন , ইফিউশন বা নিউমোথোরাক্স ছাড়া পরিষ্কার।",Correct,"ফুসফুস ফোকাল কনসোলিডেশন , ইফিউশন বা নিউমোথোরাক্স ছাড়া পরিষ্কার।",,0,159
+2802,findings,3,tm,1,Normal heart size.,হৃদপিণ্ডের আকার স্বাভাবিক।,Correct,হৃদপিণ্ডের আকার স্বাভাবিক।,,0,160
+2802,findings,4,mt,1,Multiple surgical clips overlie the midabdomen.,একাধিক সার্জিক্যাল ক্লিপ গর্ভের মাঝখানে অবস্থিত।,Correct,একাধিক সার্জিক্যাল ক্লিপ গর্ভের মাঝখানে অবস্থিত।,,0,161
+2802,impression,1,mt,1,Negative for acute cardiopulmonary abnormality.,কোন তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই .,Correct,কোন তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই .,,0,162
+461,findings,1,mt,1,The cardiomediastinal silhouette is normal size and configuration.,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট এর আকার এবং কনফিগারেশন স্বাভাবিক।,Correct,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট এর আকার এবং কনফিগারেশন স্বাভাবিক।,,0,163
+461,findings,2,mt,1,Pulmonary vasculature within normal limits.,পালমোনারি ভাস্কুলেচার স্বাভাবিক সীমার মধ্যে .,Correct,পালমোনারি ভাস্কুলেচার স্বাভাবিক সীমার মধ্যে .,,0,164
+461,findings,3,mt,1,The lungs are well-aerated.,ফুসফুস ভাল বায়ুচলাচল হয়.,Minor fix,ফুস্ফুসের বায়ু চলাচল স্বাভাবিক।,,0,165
+461,findings,4,mt,1,"There is no pneumothorax, pleural effusion, or focal consolidation.","নিউমোথোরাক্স , প্লুরাল ইফিউশন বা ফোকাল কনসোলিডেশন নেই ।",Correct,"নিউমোথোরাক্স , প্লুরাল ইফিউশন বা ফোকাল কনসোলিডেশন নেই ।",,0,166
+461,impression,1,tm,1,No acute cardiopulmonary disease.,কোনো তীব্র কার্ডিওপালমোনারি রোগ নেই।,Correct,কোনো তীব্র কার্ডিওপালমোনারি রোগ নেই।,,0,167
+2357,findings,1,mt,1,Cardiomediastinal silhouette and pulmonary vasculature are within normal limits.,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট এবং পালমোনারি ভাস্কুলেচার হল স্বাভাবিক সীমার মধ্যে ।,Correct,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট এবং পালমোনারি ভাস্কুলেচার হল স্বাভাবিক সীমার মধ্যে ।,,0,168
+2357,findings,2,tm,1,Lungs are clear.,ফুসফুস পরিষ্কার।,Correct,ফুসফুস পরিষ্কার।,,0,169
+2357,findings,3,tm,1,No pneumothorax or pleural effusion.,নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,Correct,নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,,0,170
+2357,findings,4,tm,1,No acute osseous findings.,কোনো তীব্র অস্থির ফাইন্ডিং নেই।,Correct,কোনো তীব্র অস্থির ফাইন্ডিং নেই।,,0,171
+2357,impression,1,tm,1,No acute cardiopulmonary findings.,কোনো তীব্র কার্ডিওপালমোনারি ফাইন্ডিং নেই।,Correct,কোনো তীব্র কার্ডিওপালমোনারি ফাইন্ডিং নেই।,,0,172
+2581,findings,1,tm,1,CHEST.,বুক।,Correct,বুক।,,0,173
+2581,findings,2,mt,1,"The heart, pulmonary XXXX and mediastinum are within normal limits.","হৃদপিণ্ড , ফুসফুস এবং মিডিয়াস্টিনাম হল স্বাভাবিক সীমার মধ্যে ।",Correct,"হৃদপিণ্ড , ফুসফুস এবং মিডিয়াস্টিনাম হল স্বাভাবিক সীমার মধ্যে ।",,0,174
+2581,findings,3,tm,1,There is no pleural effusion or pneumothorax.,প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,Correct,প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,,0,175
+2581,findings,4,tm,1,There is no focal air space opacity to suggest a pneumonia.,নিউমোনিয়া নির্দেশ করে এমন কোনো ফোকাল এয়ারস্পেস অপাসিটি নেই।,Correct,নিউমোনিয়া নির্দেশ করে এমন কোনো ফোকাল এয়ারস্পেস অপাসিটি নেই।,,0,176
+2581,findings,5,mt,1,There are minimal degenerative changes of the spine.,মেরুদণ্ডের ন্যূনতম ক্ষয়জনিত পরিবর্তন আছে।,Correct,মেরুদণ্ডের ন্যূনতম ক্ষয়জনিত পরিবর্তন আছে।,,0,177
+2581,findings,6,mt,1,There is flattening of the hemidiaphragms.,হেমিডায়াফ্রাম এর সমতলতা ঘটেছে।,Correct,হেমিডায়াফ্রাম এর সমতলতা ঘটেছে।,,0,178
+2581,findings,7,mt,1,ABDOMEN.,আবদোমেন।,Minor fix,পেট।,,0,179
+2581,findings,8,mt,1,There is a normal bowel XXXX pattern.,অভ্রের একটি স্বাভাবিক প্যাটার্ন আছে।,Serious error,স্বাভাবিক অন্ত্রের  প্যাটার্ন,,0,180
+2581,findings,9,mt,1,There is an IVC XXXX identified.,একটি আইভিসি সনাক্ত করা হয়েছে।,Correct,একটি আইভিসি সনাক্ত করা হয়েছে।,,0,181
+2581,findings,10,mt,1,There are phleboliths in pelvis.,ব্যালভিনে ফ্লেবোলিথ রয়েছে।,Minor fix,পেলভিসে ফ্লেবলিথ (পাথর)  সনাক্ত হয়েছে।,,0,182
+2581,findings,11,mt,1,There mild degenerative changes of the spine.,মেরুদণ্ডের সামান্য ক্ষয়জনিত পরিবর্তন।,Correct,মেরুদণ্ডের সামান্য ক্ষয়জনিত পরিবর্তন।,,0,183
+2581,impression,1,tm,1,CHEST.,বুক।,Correct,বুক।,,0,184
+2581,impression,2,tm,1,No acute cardiopulmonary disease.,কোনো তীব্র কার্ডিওপালমোনারি রোগ নেই।,Correct,কোনো তীব্র কার্ডিওপালমোনারি রোগ নেই।,,0,185
+2581,impression,3,mt,1,ABDOMEN.,আবদোমেন।,Minor fix,পেট।,,0,186
+2581,impression,4,mt,1,Normal bowel XXXX pattern.,স্বাভাবিক অন্ত্রের প্যাটার্ন।,Correct,স্বাভাবিক অন্ত্রের প্যাটার্ন।,,0,187
+344,findings,1,tm,1,The lungs are clear bilaterally.,উভয় পাশের ফুসফুস পরিষ্কার।,Correct,উভয় পাশের ফুসফুস পরিষ্কার।,,0,188
+344,findings,2,tm,1,"Specifically, no evidence of focal consolidation, pneumothorax, or pleural effusion..","বিশেষত, ফোকাল কনসোলিডেশন, নিউমোথোরাক্স বা প্লুরাল ইফিউশনের কোনো প্রমাণ নেই।",Correct,"বিশেষত, ফোকাল কনসোলিডেশন, নিউমোথোরাক্স বা প্লুরাল ইফিউশনের কোনো প্রমাণ নেই।",,0,189
+344,findings,3,tm,1,Cardio mediastinal silhouette is unremarkable.,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট স্বাভাবিক।,Correct,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট স্বাভাবিক।,,0,190
+344,findings,4,tm,1,Visualized osseous structures of the thorax are without acute abnormality.,বক্ষের দৃশ্যমান অস্থি কাঠামোতে কোনো তীব্র অস্বাভাবিকতা নেই।,Correct,বক্ষের দৃশ্যমান অস্থি কাঠামোতে কোনো তীব্র অস্বাভাবিকতা নেই।,,0,191
+344,impression,1,tm,1,No acute cardiopulmonary abnormality..,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,Correct,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,,0,192
+1056,findings,1,tm,1,Normal heart size.,হৃদপিণ্ডের আকার স্বাভাবিক।,Correct,হৃদপিণ্ডের আকার স্বাভাবিক।,,0,193
+1056,findings,2,mt,1,Stable tortuous aorta.,স্থিতিশীল টরটুয়াস অ্যাওর্টা .,Correct,স্থিতিশীল টরটুয়াস অ্যাওর্টা .,,0,194
+1056,findings,3,tm,1,No pneumothorax or pleural effusion.,নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,Correct,নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,,0,195
+1056,findings,4,mt,1,No suspicious focal air space opacities.,কোন সন্দেহজনক ফোকাল এয়ারস্পেস অপাসিটি নেই .,Correct,কোন সন্দেহজনক ফোকাল এয়ারস্পেস অপাসিটি নেই .,,0,196
+1056,findings,5,mt,1,Levoscoliosis of the thoracolumbar spine.,থোরাকোলুমবার মেরুদণ্ডের লেভোস্কোলিওসিস।,Correct,থোরাকোলুমবার মেরুদণ্ডের লেভোস্কোলিওসিস।,,0,197
+1056,findings,6,mt,0,Hyperinflated lungs with flattened diaphragms are consistent with emphysematous lung changes.,Hyperinflated ফুসফুস এবং flattened ডায়াফ্রাম emphysematous ফুসফুস পরিবর্তন সঙ্গে সামঞ্জস্যপূর্ণ।,Correct,Hyperinflated ফুসফুস এবং flattened ডায়াফ্রাম emphysematous ফুসফুস পরিবর্তন সঙ্গে সামঞ্জস্যপূর্ণ।,,0,198
+1056,findings,7,mt,1,Prior granulomatous disease.,প্রিরিয়র গ্রানুলোম্যাটাস ডিজিজ .,Minor fix,পূর্বের গ্রানুলোমাটাস ডিজিজ।,,0,199
+1056,impression,1,mt,0,Stable emphysematous lung changes.,স্থিতিশীল emphysematous ফুসফুস পরিবর্তন।,Correct,স্থিতিশীল emphysematous ফুসফুস পরিবর্তন।,,0,200
+1056,impression,2,mt,1,No acute abnormality seen.,কোন তীব্র অস্বাভাবিকতা দেখা যায়নি।,Correct,কোন তীব্র অস্বাভাবিকতা দেখা যায়নি।,,0,201
+1093,findings,1,tm,1,The heart size and pulmonary vascularity appear within normal limits.,হৃদপিণ্ডের আকার ও পালমোনারি ভাস্কুলারিটি স্বাভাবিক সীমার মধ্যে।,Correct,হৃদপিণ্ডের আকার ও পালমোনারি ভাস্কুলারিটি স্বাভাবিক সীমার মধ্যে।,,0,202
+1093,findings,2,tm,1,The lungs are free of focal airspace disease.,ফুসফুসে কোনো ফোকাল এয়ারস্পেস ডিজিজ নেই।,Correct,ফুসফুসে কোনো ফোকাল এয়ারস্পেস ডিজিজ নেই।,,0,203
+1093,findings,3,tm,1,No pleural effusion or pneumothorax is seen.,প্লুরাল ইফিউশন বা নিউমোথোরাক্স দেখা যায়নি।,Correct,প্লুরাল ইফিউশন বা নিউমোথোরাক্স দেখা যায়নি।,,0,204
+1093,impression,2,tm,1,No evidence of active disease.,সক্রিয় রোগের কোনো প্রমাণ নেই।,Correct,সক্রিয় রোগের কোনো প্রমাণ নেই।,,0,205
+1580,findings,1,mt,1,Lungs are mildly hyperexpanded.,ফুসফুস হালকাভাবে হাইপারএক্সপ্যান্ডেড হয়।,Minor fix,ফুসফুস হালকাভাবে হাইপারএক্সপ্যান্ডেড।,Minor fix,0,206
+1580,findings,2,tm,1,The lungs are clear.,ফুসফুস পরিষ্কার।,Correct,ফুসফুস পরিষ্কার।,,0,207
+1580,findings,3,tm,1,There is no focal airspace consolidation.,কোনো ফোকাল এয়ারস্পেস কনসোলিডেশন নেই।,Correct,কোনো ফোকাল এয়ারস্পেস কনসোলিডেশন নেই।,,0,208
+1580,findings,4,tm,1,No pleural effusion or pneumothorax.,প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,Correct,প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,,0,209
+1580,findings,5,mt,1,Heart size and mediastinal contour are within normal limits.,হৃদপিণ্ড আকার এবং মিডিয়াস্টিনাল কনট্যুর হল স্বাভাবিক সীমার মধ্যে ।,Correct,হৃদপিণ্ড আকার এবং মিডিয়াস্টিনাল কনট্যুর হল স্বাভাবিক সীমার মধ্যে ।,,0,210
+1580,findings,6,mt,1,There are diffuse degenerative changes of the spine.,মেরুদণ্ডে বিচ্ছিন্ন ক্ষয়জনিত পরিবর্তন রয়েছে।,Correct,মেরুদণ্ডে বিচ্ছিন্ন ক্ষয়জনিত পরিবর্তন রয়েছে।,,0,211
+1580,impression,2,tm,1,No focal airspace consolidation.,কোনো ফোকাল এয়ারস্পেস কনসোলিডেশন নেই।,Correct,কোনো ফোকাল এয়ারস্পেস কনসোলিডেশন নেই।,,0,212
+1580,impression,4,mt,1,"Mildly hyperexpanded lungs, suggestive of obstructive lung disease.","হালকা হাইপারএক্সপ্যান্ডেড ফুসফুস, যা অবস্ট্রাক্টিভ ফুসফুস রোগের ইঙ্গিত দেয়।",Correct,"হালকা হাইপারএক্সপ্যান্ডেড ফুসফুস, যা অবস্ট্রাক্টিভ ফুসফুস রোগের ইঙ্গিত দেয়।",,0,213
+1687,findings,1,mt,1,Feeding tube noted with tip XXXX distal to the gastroesophageal junction.,ফুডিং টিউবটি গ্যাস্ট্রোয়েসোফেজাল জংশন পর্যন্ত টপ ডিস্টাল দিয়ে চিহ্নিত করা হয়।,Minor fix,গ্যাস্ট্রোইসোফিজিয়াল জাংশনের মাথা পর্যন্ত ফিডিং টিউব দেখা যায়।,,0,214
+1687,findings,2,mt,1,No focal areas of consolidation.,কনসোলিডেশন এর কোন ফোকাল এলাকা নেই।,Correct,কনসোলিডেশন এর কোন ফোকাল এলাকা নেই।,,0,215
+1687,findings,3,tm,1,Heart size within normal limits.,হৃদপিণ্ডের আকার স্বাভাবিক সীমার মধ্যে।,Correct,হৃদপিণ্ডের আকার স্বাভাবিক সীমার মধ্যে।,,0,216
+1687,findings,4,tm,1,No pleural effusions.,প্লুরাল ইফিউশন নেই।,Correct,প্লুরাল ইফিউশন নেই।,,0,217
+1687,findings,5,tm,1,Osseous structures intact.,অস্থি কাঠামো অক্ষত।,Correct,অস্থি কাঠামো অক্ষত।,,0,218
+1687,impression,2,tm,1,No acute cardiopulmonary abnormality.,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,Correct,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,,0,219
+1687,impression,4,mt,1,Feeding tube tip XXXX distal to the gastroesophageal junction.,ফুডিং টিউব টিপটি গ্যাস্ট্রো-ইসোফেজাল জংশনে ডিস্টাল।,Minor fix,গ্যাস্ট্রোইসোফিজিয়াল জাংশনের মাথা পর্যন্ত ফিডিং টিউব দেখা যায়।,,0,220
+2523,findings,1,tm,1,Heart size within normal limits.,হৃদপিণ্ডের আকার স্বাভাবিক সীমার মধ্যে।,Correct,হৃদপিণ্ডের আকার স্বাভাবিক সীমার মধ্যে।,,0,221
+2523,findings,2,tm,1,"No focal alveolar consolidation, no definite pleural effusion seen.",কোনো ফোকাল অ্যালভিওলার কনসোলিডেশন বা নিশ্চিত প্লুরাল ইফিউশন দেখা যায়নি।,Correct,কোনো ফোকাল অ্যালভিওলার কনসোলিডেশন বা নিশ্চিত প্লুরাল ইফিউশন দেখা যায়নি।,,0,222
+2523,findings,3,tm,1,No typical findings of pulmonary edema.,পালমোনারি ইডিমার কোনো সাধারণ ফাইন্ডিং নেই।,Correct,পালমোনারি ইডিমার কোনো সাধারণ ফাইন্ডিং নেই।,,0,223
+2523,findings,4,tm,1,No pneumothorax.,নিউমোথোরাক্স নেই।,Correct,নিউমোথোরাক্স নেই।,,0,224
+2523,impression,1,tm,1,No acute cardiopulmonary findings,কোনো তীব্র কার্ডিওপালমোনারি ফাইন্ডিং নেই।,Correct,কোনো তীব্র কার্ডিওপালমোনারি ফাইন্ডিং নেই।,,0,225
+345,findings,1,mt,1,Cardiomediastinal silhouette and pulmonary vasculature are within normal limits.,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট এবং পালমোনারি ভাস্কুলেচার হল স্বাভাবিক সীমার মধ্যে ।,Correct,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট এবং পালমোনারি ভাস্কুলেচার হল স্বাভাবিক সীমার মধ্যে ।,,0,226
+345,findings,2,tm,1,Lungs are clear.,ফুসফুস পরিষ্কার।,Correct,ফুসফুস পরিষ্কার।,,0,227
+345,findings,3,tm,1,No pneumothorax or pleural effusion.,নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,Correct,নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,,0,228
+345,findings,4,tm,1,No acute osseous findings.,কোনো তীব্র অস্থির ফাইন্ডিং নেই।,Correct,কোনো তীব্র অস্থির ফাইন্ডিং নেই।,,0,229
+345,findings,5,mt,1,XXXX degenerative changes of the thoracic spine.,ক্ষয়জনিত পরিবর্তন এর বক্ষীয় মেরুদণ্ড ..,Minor fix,বক্ষীয় মেরুদন্ড এ ক্ষয়জনিত পরিবর্তন।,,0,230
+345,impression,1,tm,1,No acute cardiopulmonary findings.,কোনো তীব্র কার্ডিওপালমোনারি ফাইন্ডিং নেই।,Correct,কোনো তীব্র কার্ডিওপালমোনারি ফাইন্ডিং নেই।,,0,231
+3809,findings,1,tm,1,Cardiac and mediastinal contours are within normal limits.,হৃদপিণ্ড ও মিডিয়াস্টিনামের কনট্যুর স্বাভাবিক সীমার মধ্যে।,Correct,হৃদপিণ্ড ও মিডিয়াস্টিনামের কনট্যুর স্বাভাবিক সীমার মধ্যে।,,0,232
+3809,findings,2,tm,1,The lungs are clear.,ফুসফুস পরিষ্কার।,Correct,ফুসফুস পরিষ্কার।,,0,233
+3809,findings,3,tm,1,Bony structures are intact.,হাড়ের কাঠামো অক্ষত।,Correct,হাড়ের কাঠামো অক্ষত।,,0,234
+3809,impression,1,mt,1,Negative chest x- XXXX .,কোন বুক x- নেই .,Serious error,কোন অস্বাভাবিকতা নাই।,,0,235
+2855,findings,1,tm,1,The lungs are clear bilaterally.,উভয় পাশের ফুসফুস পরিষ্কার।,Correct,উভয় পাশের ফুসফুস পরিষ্কার।,,0,236
+2855,findings,2,tm,1,"Specifically, no evidence of focal consolidation, pneumothorax, or pleural effusion..","বিশেষত, ফোকাল কনসোলিডেশন, নিউমোথোরাক্স বা প্লুরাল ইফিউশনের কোনো প্রমাণ নেই।",Correct,"বিশেষত, ফোকাল কনসোলিডেশন, নিউমোথোরাক্স বা প্লুরাল ইফিউশনের কোনো প্রমাণ নেই।",,0,237
+2855,findings,3,tm,1,Cardio mediastinal silhouette is unremarkable.,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট স্বাভাবিক।,Correct,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট স্বাভাবিক।,,0,238
+2855,findings,4,tm,1,Visualized osseous structures of the thorax are without acute abnormality.,বক্ষের দৃশ্যমান অস্থি কাঠামোতে কোনো তীব্র অস্বাভাবিকতা নেই।,Correct,বক্ষের দৃশ্যমান অস্থি কাঠামোতে কোনো তীব্র অস্বাভাবিকতা নেই।,,0,239
+2855,impression,1,tm,1,No acute cardiopulmonary abnormality.,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,Correct,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,,0,240
+3307,findings,1,mt,1,The cardiomediastinal silhouette is normal size and configuration.,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট এর আকার এবং কনফিগারেশন স্বাভাবিক।,Correct,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট এর আকার এবং কনফিগারেশন স্বাভাবিক।,,0,241
+3307,findings,2,mt,1,Pulmonary vasculature within normal limits.,পালমোনারি ভাস্কুলেচার স্বাভাবিক সীমার মধ্যে .,Correct,পালমোনারি ভাস্কুলেচার স্বাভাবিক সীমার মধ্যে .,,0,242
+3307,findings,3,mt,1,The lungs are well-aerated.,ফুসফুস ভাল বায়ুচলাচল হয়.,Minor fix,ফুসফুসে বায়ুচলাচল ভালো আছে।,,0,243
+3307,findings,4,mt,1,"There is no pneumothorax, pleural effusion, or focal consolidation.","নিউমোথোরাক্স , প্লুরাল ইফিউশন বা ফোকাল কনসোলিডেশন নেই ।",Correct,"নিউমোথোরাক্স , প্লুরাল ইফিউশন বা ফোকাল কনসোলিডেশন নেই ।",,0,244
+3307,impression,1,tm,1,No acute cardiopulmonary disease.,কোনো তীব্র কার্ডিওপালমোনারি রোগ নেই।,Correct,কোনো তীব্র কার্ডিওপালমোনারি রোগ নেই।,,0,245
+3069,findings,1,mt,1,Right upper lobe airspace disease consistent with pneumonia given patient's history.,ডান উপরের খণ্ড এয়ারস্পেস ডিজিজ রোগীর ইতিহাস অনুযায়ী নিউমোনিয়া এর সাথে সামঞ্জস্যপূর্ণ।,Correct,ডান উপরের খণ্ড এয়ারস্পেস ডিজিজ রোগীর ইতিহাস অনুযায়ী নিউমোনিয়া এর সাথে সামঞ্জস্যপূর্ণ।,,0,246
+3069,findings,2,tm,1,The lungs are otherwise clear.,এছাড়া ফুসফুস পরিষ্কার।,Correct,এছাড়া ফুসফুস পরিষ্কার।,,0,247
+3069,findings,3,tm,1,No pleural effusions or pneumothoraces.,প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,Correct,প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,,0,248
+3069,findings,4,tm,1,Heart and mediastinum of normal size and contour.,হৃদপিণ্ড ও মিডিয়াস্টিনামের আকার ও কনট্যুর স্বাভাবিক।,Correct,হৃদপিণ্ড ও মিডিয়াস্টিনামের আকার ও কনট্যুর স্বাভাবিক।,,0,249
+3069,impression,1,mt,1,Right upper lobe pneumonia.,ডান উপরের খণ্ড নিউমোনিয়া .,Minor fix,ডান পাশের উপরে নিউমোনিয়া পরিলক্ষিত হয়।,,0,250
+1707,findings,1,mt,1,Frontal and lateral views of the chest show normal size of the cardiac silhouette.,বুক এর ফ্রন্টাল এবং ল্যাটেরাল ভিউ হৃদপিণ্ডের আকৃতি এর স্বাভাবিক আকার দেখায়।,Correct,বুক এর ফ্রন্টাল এবং ল্যাটেরাল ভিউ হৃদপিণ্ডের আকৃতি এর স্বাভাবিক আকার দেখায়।,,0,251
+1707,findings,2,mt,1,"Normal mediastinal contour, pulmonary XXXX and vasculature, central airways and lung volumes.","স্বাভাবিক মিডিয়াস্টিনাল কনট্যুর, ফুসফুস এবং ভাস্কুলেচার, কেন্দ্রীয় শ্বাসযন্ত্র এবং ফুসফুস ভলিউম।",Correct,"স্বাভাবিক মিডিয়াস্টিনাল কনট্যুর, ফুসফুস এবং ভাস্কুলেচার, কেন্দ্রীয় শ্বাসযন্ত্র এবং ফুসফুস ভলিউম।",,0,252
+1707,findings,3,tm,1,No pleural effusion.,প্লুরাল ইফিউশন নেই।,Correct,প্লুরাল ইফিউশন নেই।,,0,253
+1707,impression,1,mt,1,"No acute or active cardiac, pulmonary or pleural disease.","কোনও তীব্র বা সক্রিয় হৃদরোগ, ফুসফুস বা প্লেরাল রোগ নেই।",Correct,"কোনও তীব্র বা সক্রিয় হৃদরোগ, ফুসফুস বা প্লেরাল রোগ নেই।",,0,254
+450,findings,1,tm,1,No focal consolidation.,কোনো ফোকাল কনসোলিডেশন নেই।,Correct,কোনো ফোকাল কনসোলিডেশন নেই।,,0,255
+450,findings,2,tm,1,No pneumothorax.,নিউমোথোরাক্স নেই।,Correct,নিউমোথোরাক্স নেই।,,0,256
+450,findings,3,tm,1,No pleural effusions.,প্লুরাল ইফিউশন নেই।,Correct,প্লুরাল ইফিউশন নেই।,,0,257
+450,findings,4,tm,1,Heart size normal.,হৃদপিণ্ডের আকার স্বাভাবিক।,Correct,হৃদপিণ্ডের আকার স্বাভাবিক।,,0,258
+450,findings,5,tm,1,Cardio mediastinal silhouette is unremarkable.,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট স্বাভাবিক।,Correct,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট স্বাভাবিক।,,0,259
+450,impression,2,tm,1,No acute cardiopulmonary findings.,কোনো তীব্র কার্ডিওপালমোনারি ফাইন্ডিং নেই।,Correct,কোনো তীব্র কার্ডিওপালমোনারি ফাইন্ডিং নেই।,,0,260
+841,findings,1,tm,1,The heart is normal in size.,হৃদপিণ্ডের আকার স্বাভাবিক।,Correct,হৃদপিণ্ডের আকার স্বাভাবিক।,,0,261
+841,findings,2,tm,1,The mediastinum is unremarkable.,মিডিয়াস্টিনাম স্বাভাবিক।,Correct,মিডিয়াস্টিনাম স্বাভাবিক।,,0,262
+841,findings,3,mt,1,Left upper extremity PIC catheter tip overlies the distal aspect of the left clavicle XXXX within the subclavian vein.,বাম উপরের শেষের পিআইসি ক্যাথেটারের প্রান্তটি সাবক্ল্যাভিয়ান ভেনের ভিতরে বাম ক্লেভিকলের ডিস্টাল দিকের উপর অবস্থিত।,Minor fix,বাম উপরের এক্সট্রিমিটির পি আই সি ক্যাথেটারটির টিপ বাম ক্ল্যাভিকলের ডিস্টালে অবস্থিত।,,0,263
+841,findings,4,tm,1,There is no pneumothorax.,নিউমোথোরাক্স নেই।,Correct,নিউমোথোরাক্স নেই।,,0,264
+841,findings,5,mt,1,The lungs are mildly hyperinflated but clear.,ফুসফুস হালকাভাবে হাইপারফ্ল্যাটেড কিন্তু পরিষ্কার।,Correct,ফুসফুস হালকাভাবে হাইপারফ্ল্যাটেড কিন্তু পরিষ্কার।,,0,265
+841,findings,6,mt,1,"Deformity of the lateral left 6th rib, XXXX old injury.","ল্যাটেরাল বাম ষষ্ঠ পাঁজর এর বিকৃতি, পুরাতন আঘাত।",Correct,"ল্যাটেরাল বাম ষষ্ঠ পাঁজর এর বিকৃতি, পুরাতন আঘাত।",,0,266
+841,impression,1,tm,1,No acute disease.,কোনো তীব্র রোগ নেই।,Correct,কোনো তীব্র রোগ নেই।,,0,267
+841,impression,2,mt,1,Left upper extremity PIC catheter tip XXXX within left subclavian vein.,বাম উপরের শেষের পিআইসি ক্যাথেটার টিপ বাম সাবক্ল্যাভিয়ান ভেনের ভিতরে।,Correct,বাম উপরের শেষের পিআইসি ক্যাথেটার টিপ বাম সাবক্ল্যাভিয়ান ভেনের ভিতরে।,,0,268
+841,impression,3,mt,1,Findings communicated XXXX primordial.,ফলাফলগুলি প্রাথমিকভাবে যোগাযোগ করা হয়।,Can't judge,ফলাফলগুলি প্রাথমিকভাবে যোগাযোগ করা হয়।,,0,269
+2792,findings,1,tm,1,The heart is normal in size and contour.,হৃদপিণ্ডের আকার ও কনট্যুর স্বাভাবিক।,Correct,হৃদপিণ্ডের আকার ও কনট্যুর স্বাভাবিক।,,0,270
+2792,findings,2,tm,1,There is no mediastinal widening.,মিডিয়াস্টিনামের কোনো প্রশস্ততা নেই।,Correct,মিডিয়াস্টিনামের কোনো প্রশস্ততা নেই।,,0,271
+2792,findings,3,tm,1,The lungs are clear bilaterally.,উভয় পাশের ফুসফুস পরিষ্কার।,Correct,উভয় পাশের ফুসফুস পরিষ্কার।,,0,272
+2792,findings,4,tm,1,No large pleural effusion or pneumothorax.,কোনো বড় প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,Correct,কোনো বড় প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,,0,273
+2792,findings,5,mt,1,The XXXX are intact.,এগুলো অক্ষয়।,Correct,এগুলো অক্ষয়।,,0,274
+2792,impression,1,tm,1,No acute cardiopulmonary abnormalities.,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,Correct,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,,0,275
+2774,findings,1,tm,1,The lungs and pleural spaces show no acute abnormality.,ফুসফুস ও প্লুরাল স্পেসে কোনো তীব্র অস্বাভাবিকতা নেই।,Correct,ফুসফুস ও প্লুরাল স্পেসে কোনো তীব্র অস্বাভাবিকতা নেই।,,0,276
+2774,findings,2,mt,1,"Heart size is mildly enlarged, pulmonary vascularity within normal limits.","হৃদপিণ্ড আকার সামান্য বড় হয়, পালমোনারি ভাস্কুলারিটি স্বাভাবিক সীমার মধ্যে .",Correct,"হৃদপিণ্ড আকার সামান্য বড় হয়, পালমোনারি ভাস্কুলারিটি স্বাভাবিক সীমার মধ্যে .",,0,277
+2774,impression,2,tm,1,No acute pulmonary abnormality.,কোনো তীব্র ফুসফুসের অস্বাভাবিকতা নেই।,Correct,কোনো তীব্র ফুসফুসের অস্বাভাবিকতা নেই।,,0,278
+2774,impression,4,tm,1,Mild cardiomegaly.,মৃদু কার্ডিওমেগালি।,Correct,মৃদু কার্ডিওমেগালি।,,0,279
+1188,findings,1,tm,1,Both lungs are clear and expanded.,উভয় ফুসফুস পরিষ্কার ও প্রসারিত।,Correct,উভয় ফুসফুস পরিষ্কার ও প্রসারিত।,,0,280
+1188,findings,2,tm,1,Heart and mediastinum normal.,হৃদপিণ্ড ও মিডিয়াস্টিনাম স্বাভাবিক।,Correct,হৃদপিণ্ড ও মিডিয়াস্টিনাম স্বাভাবিক।,,0,281
+1188,impression,1,tm,1,No active disease.,কোনো সক্রিয় রোগ নেই।,Correct,কোনো সক্রিয় রোগ নেই।,,0,282
+2453,findings,1,tm,1,Lungs are clear bilaterally.,উভয় পাশের ফুসফুস পরিষ্কার।,Correct,উভয় পাশের ফুসফুস পরিষ্কার।,,0,283
+2453,findings,2,tm,1,Cardiac and mediastinal silhouettes are normal.,হৃদপিণ্ড ও মিডিয়াস্টিনামের সিলুয়েট স্বাভাবিক।,Correct,হৃদপিণ্ড ও মিডিয়াস্টিনামের সিলুয়েট স্বাভাবিক।,,0,284
+2453,findings,3,tm,1,Pulmonary vasculature is normal.,পালমোনারি ভাস্কুলেচার স্বাভাবিক।,Correct,পালমোনারি ভাস্কুলেচার স্বাভাবিক।,,0,285
+2453,findings,4,tm,1,No pneumothorax or pleural effusion.,নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,Correct,নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,,0,286
+2453,findings,5,tm,1,No acute bony abnormality.,কোনো তীব্র হাড়ের অস্বাভাবিকতা নেই।,Correct,কোনো তীব্র হাড়ের অস্বাভাবিকতা নেই।,,0,287
+2453,impression,1,tm,1,No acute cardiopulmonary abnormality.,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,Correct,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,,0,288
+236,findings,1,tm,1,Heart size is within normal limits.,হৃদপিণ্ডের আকার স্বাভাবিক সীমার মধ্যে।,Correct,হৃদপিণ্ডের আকার স্বাভাবিক সীমার মধ্যে।,,0,289
+236,findings,2,mt,1,No focal airspace consolidations.,কোন ফোকাল এয়ারস্পেস কনসোলিডেশন নেই .,Correct,কোন ফোকাল এয়ারস্পেস কনসোলিডেশন নেই .,,0,290
+236,findings,3,tm,1,No pneumothorax or pleural effusion.,নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,Correct,নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,,0,291
+236,impression,1,tm,1,No acute cardiopulmonary findings.,কোনো তীব্র কার্ডিওপালমোনারি ফাইন্ডিং নেই।,Correct,কোনো তীব্র কার্ডিওপালমোনারি ফাইন্ডিং নেই।,,0,292
+3105,findings,1,mt,1,Heart and mediastinum within normal limits.,হৃদপিণ্ড এবং মিডিয়াস্টিনাম স্বাভাবিক সীমার মধ্যে ।,Correct,হৃদপিণ্ড এবং মিডিয়াস্টিনাম স্বাভাবিক সীমার মধ্যে ।,,0,293
+3105,findings,2,mt,1,"Negative for focal pulmonary consolidation, pleural effusion, or pneumothorax.","ফোকাল ফুসফুস কনসোলিডেশন , প্লুরাল ইফিউশন , অথবা নিউমোথোরাক্স নেই ।",Correct,"ফোকাল ফুসফুস কনসোলিডেশন , প্লুরাল ইফিউশন , অথবা নিউমোথোরাক্স নেই ।",,0,294
+3105,impression,1,tm,1,No acute abnormality.,কোনো তীব্র অস্বাভাবিকতা নেই।,Correct,কোনো তীব্র অস্বাভাবিকতা নেই।,,0,295
+1347,findings,1,tm,1,The cardiomediastinal silhouette is normal in size and contour.,কার্ডিওমিডিয়াস্টিনাল সিলুয়েটের আকার ও কনট্যুর স্বাভাবিক।,Correct,কার্ডিওমিডিয়াস্টিনাল সিলুয়েটের আকার ও কনট্যুর স্বাভাবিক।,,0,296
+1347,findings,2,tm,1,"No focal consolidation, pneumothorax or large pleural effusion.","কোনো ফোকাল কনসোলিডেশন, নিউমোথোরাক্স বা বড় প্লুরাল ইফিউশন নেই।",Correct,"কোনো ফোকাল কনসোলিডেশন, নিউমোথোরাক্স বা বড় প্লুরাল ইফিউশন নেই।",,0,297
+1347,findings,3,mt,1,Negative for acute displaced rib fracture.,কোন তীব্র স্থানান্তরিত পাঁজর ভাঙা নেই .,Correct,কোন তীব্র স্থানান্তরিত পাঁজর ভাঙা নেই .,,0,298
+1347,impression,1,tm,1,Negative for acute abnormality.,কোনো তীব্র অস্বাভাবিকতা নেই।,Correct,কোনো তীব্র অস্বাভাবিকতা নেই।,,0,299
+1734,findings,1,tm,1,Heart size and mediastinal contour are normal.,হৃদপিণ্ডের আকার ও মিডিয়াস্টিনাল কনট্যুর স্বাভাবিক।,Correct,হৃদপিণ্ডের আকার ও মিডিয়াস্টিনাল কনট্যুর স্বাভাবিক।,,0,300
+1734,findings,2,tm,1,Pulmonary vascularity is normal.,পালমোনারি ভাস্কুলারিটি স্বাভাবিক।,Correct,পালমোনারি ভাস্কুলারিটি স্বাভাবিক।,,0,301
+1734,findings,3,tm,1,Lungs are clear.,ফুসফুস পরিষ্কার।,Correct,ফুসফুস পরিষ্কার।,,0,302
+1734,findings,4,tm,1,No pleural effusions or pneumothoraces.,প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,Correct,প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,,0,303
+1734,impression,1,tm,1,No acute cardiopulmonary process.,কোনো তীব্র কার্ডিওপালমোনারি প্রক্রিয়া নেই।,Correct,কোনো তীব্র কার্ডিওপালমোনারি প্রক্রিয়া নেই।,,0,304
+1547,findings,1,tm,1,The cardiomediastinal silhouette and pulmonary vasculature are within normal limits.,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট ও পালমোনারি ভাস্কুলেচার স্বাভাবিক সীমার মধ্যে।,Correct,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট ও পালমোনারি ভাস্কুলেচার স্বাভাবিক সীমার মধ্যে।,,0,305
+1547,findings,2,tm,1,There is no pneumothorax or pleural effusion.,নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,Correct,নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,,0,306
+1547,findings,3,tm,1,There are no focal areas of consolidation.,কনসোলিডেশনের কোনো ফোকাল এলাকা নেই।,Correct,কনসোলিডেশনের কোনো ফোকাল এলাকা নেই।,,0,307
+1547,findings,4,mt,1,Prominent left epicardial fat XXXX .,বিশিষ্ট বাম ইপিকার্ডিয়াল ফ্যাট .,Minor fix,বামপাশে এপিকার্ডিয়াল ফ্যাট প্রতীয়মান।,,0,308
+1547,impression,1,tm,1,No acute cardiopulmonary abnormality.,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,Correct,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,,0,309
+993,findings,1,tm,1,Heart size normal.,হৃদপিণ্ডের আকার স্বাভাবিক।,Correct,হৃদপিণ্ডের আকার স্বাভাবিক।,,0,310
+993,findings,2,tm,1,Lungs are clear.,ফুসফুস পরিষ্কার।,Correct,ফুসফুস পরিষ্কার।,,0,311
+993,findings,3,mt,1,XXXX are normal.,স্বাভাবিক।,Correct,স্বাভাবিক।,,0,312
+993,findings,4,tm,1,"No pneumonia, effusions, edema, pneumothorax, adenopathy, nodules or masses.","নিউমোনিয়া, ইফিউশন, ইডিমা, নিউমোথোরাক্স, অ্যাডেনোপ্যাথি, নডিউল বা ম্যাস নেই।",Correct,"নিউমোনিয়া, ইফিউশন, ইডিমা, নিউমোথোরাক্স, অ্যাডেনোপ্যাথি, নডিউল বা ম্যাস নেই।",,0,313
+993,impression,1,mt,1,Normal chest No evidence of tuberculosis,স্বাভাবিক বুক যক্ষ্মা সংক্রমণের কোনো প্রমাণ নেই।,Correct,স্বাভাবিক বুক যক্ষ্মা সংক্রমণের কোনো প্রমাণ নেই।,,0,314
+1346,findings,1,mt,1,There is a right chest XXXX with catheter tip at the cavoatrial junction.,ক্যাভোট্রিয়াল জংশনে ক্যাথেটার টিপ সহ একটি ডান বুক আছে।,Can't judge,ক্যাভোট্রিয়াল জংশনে ক্যাথেটার টিপ সহ একটি ডান বুক আছে।,,0,315
+1346,findings,2,mt,1,Heart size is at the upper limits of normal.,হৃদপিণ্ড আকার স্বাভাবিকের উপরের সীমাতে রয়েছে।,Minor fix,হৃদপিণ্ডের আকার স্বাভাবিকের উপরের সীমায়।,,0,316
+1346,findings,3,mt,0,Lungs are grossly clear.,ফুসফুস are সামগ্রিকভাবে পরিষ্কার.,Minor fix,ফুসফুস সামগ্রিকভাবে পরিষ্কার.,,0,317
+1346,findings,4,tm,1,No pleural effusion or pneumothorax.,প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,Correct,প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,,0,318
+1346,findings,5,mt,1,There are diffuse degenerative changes of the spine.,মেরুদণ্ডে বিচ্ছিন্ন ক্ষয়জনিত পরিবর্তন রয়েছে।,Correct,মেরুদণ্ডে বিচ্ছিন্ন ক্ষয়জনিত পরিবর্তন রয়েছে।,,0,319
+1346,impression,2,mt,1,Right chest XXXX catheter tip at cavoatrial junction.,ক্যাভোট্রিয়াল জংশনে ডান বুক ক্যাথেটার টিপ।,Minor fix,ক্যাভোট্রিয়াল জংশনে ডান বুকের ক্যাথেটার টিপ।,,0,320
+1346,impression,4,mt,1,Grossly clear lungs.,সামগ্রিকভাবে পরিষ্কার ফুসফুস .,Correct,সামগ্রিকভাবে পরিষ্কার ফুসফুস .,,0,321
+338,findings,1,mt,1,"The heart, pulmonary XXXX and mediastinum are within normal limits.","হৃদপিণ্ড , ফুসফুস এবং মিডিয়াস্টিনাম হল স্বাভাবিক সীমার মধ্যে ।",Correct,"হৃদপিণ্ড , ফুসফুস এবং মিডিয়াস্টিনাম হল স্বাভাবিক সীমার মধ্যে ।",,0,322
+338,findings,2,tm,1,There is no pleural effusion or pneumothorax.,প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,Correct,প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,,0,323
+338,findings,3,tm,1,There is no focal air space opacity to suggest a pneumonia.,নিউমোনিয়া নির্দেশ করে এমন কোনো ফোকাল এয়ারস্পেস অপাসিটি নেই।,Correct,নিউমোনিয়া নির্দেশ করে এমন কোনো ফোকাল এয়ারস্পেস অপাসিটি নেই।,,0,324
+338,findings,4,mt,1,The patient was shielded.,রোগীর সুরক্ষা ছিল।,Minor fix,রোগী সুরক্ষিত ছিল।,,0,325
+338,impression,1,tm,1,No acute cardiopulmonary disease.,কোনো তীব্র কার্ডিওপালমোনারি রোগ নেই।,Correct,কোনো তীব্র কার্ডিওপালমোনারি রোগ নেই।,,0,326
+3191,findings,1,mt,1,Borderline cardiac enlargement.,বর্ডারলাইন হার্টের প্রসারিততা।,Correct,বর্ডারলাইন হার্টের প্রসারিততা।,,0,327
+3191,findings,2,mt,1,Enlarged calcified thoracic aorta.,বর্ধিত ক্যালসিফাইড থোরাসিক অ্যাওর্টা .,Correct,বর্ধিত ক্যালসিফাইড থোরাসিক অ্যাওর্টা .,,0,328
+3191,findings,3,mt,1,Emphysema.,এমফাইসিমা .,Correct,এমফাইসিমা .,,0,329
+3191,findings,4,tm,1,No acute pulmonary abnormality.,কোনো তীব্র ফুসফুসের অস্বাভাবিকতা নেই।,Correct,কোনো তীব্র ফুসফুসের অস্বাভাবিকতা নেই।,,0,330
+3191,findings,5,mt,1,Mild spondylosis.,হালকা স্পন্ডাইলোসিস .,Correct,হালকা স্পন্ডাইলোসিস .,,0,331
+3191,impression,1,mt,1,Emphysema.,এমফাইসিমা .,Correct,এমফাইসিমা .,,0,332
+3191,impression,2,mt,1,No acute pulmonary findings.,কোনো তীব্র ফুসফুস পাওয়া যায়নি।,Minor fix,কোনো তীব্র ফুসফুস এ সমস্যা পাওয়া যায়নি।,,0,333
+1222,findings,1,mt,1,The heart and lungs have XXXX XXXX in the interval.,হৃদপিণ্ড এবং ফুসফুস এর মধ্যে রয়েছে।,Correct,হৃদপিণ্ড এবং ফুসফুস এর মধ্যে রয়েছে।,,0,334
+1222,findings,2,tm,1,Both lungs are clear and expanded.,উভয় ফুসফুস পরিষ্কার ও প্রসারিত।,Correct,উভয় ফুসফুস পরিষ্কার ও প্রসারিত।,,0,335
+1222,findings,3,tm,1,Heart and mediastinum normal.,হৃদপিণ্ড ও মিডিয়াস্টিনাম স্বাভাবিক।,Correct,হৃদপিণ্ড ও মিডিয়াস্টিনাম স্বাভাবিক।,,0,336
+1222,impression,1,tm,1,No active disease.,কোনো সক্রিয় রোগ নেই।,Correct,কোনো সক্রিয় রোগ নেই।,,0,337
+1134,findings,1,mt,1,There is a left chest XXXX with tip in the mid SVC.,SVC এর মাঝখানে একটি বাম বুক টিপ আছে।,Serious error,SVC এর মাঝখানে একটি বাম বুক টিপ আছে।,,0,338
+1134,findings,2,mt,1,The heart size and mediastinal silhouette are within normal limits for contour.,হৃদপিণ্ড আকার এবং মিডিয়াস্টিনাল সিলুয়েট কনট্যুরের জন্য স্বাভাবিক সীমার মধ্যে।,Correct,হৃদপিণ্ড আকার এবং মিডিয়াস্টিনাল সিলুয়েট কনট্যুরের জন্য স্বাভাবিক সীমার মধ্যে।,,0,339
+1134,findings,3,tm,1,The lungs are clear.,ফুসফুস পরিষ্কার।,Correct,ফুসফুস পরিষ্কার।,,0,340
+1134,findings,4,tm,1,No pneumothorax or pleural effusions.,নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,Correct,নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,,0,341
+1134,findings,5,mt,1,The XXXX are intact.,এগুলো অক্ষয়।,Correct,এগুলো অক্ষয়।,,0,342
+1134,impression,1,tm,1,No acute cardiopulmonary abnormalities.,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,Correct,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,,0,343
+353,findings,1,mt,1,XXXX XXXX and lateral chest examination was obtained.,এবং ল্যাটেরাল বুক পরীক্ষা করা হয়।,Can't judge,এবং ল্যাটেরাল বুক পরীক্ষা করা হয়।,,0,344
+353,findings,2,mt,1,There is improvement in bilateral pulmonary edema with mild residual.,হালকা অবশিষ্টাংশের সাথে দ্বিপাক্ষিক পালমোনারি ইডিমা তে উন্নতি ঘটেছে।,Serious error,কিছুটা সমস্যা থাকা সত্ত্বেও উভয় পাশের পালমোনারি ইডিমা তে উন্নতি ঘটেছে।,,0,345
+353,findings,3,mt,1,There is minimal right-sided pleural effusion.,ন্যূনতম ডান দিকের প্লুরাল ইফিউশন আছে।,Correct,ন্যূনতম ডান দিকের প্লুরাল ইফিউশন আছে।,,0,346
+353,findings,4,mt,1,Heart silhouette is not enlarged.,হৃদপিণ্ড সিলুয়েট বড় হয় না।,Correct,হৃদপিণ্ড সিলুয়েট বড় হয় না।,,0,347
+353,findings,5,mt,1,There is calcified mediastinal lymph XXXX .,এখানে ক্যালসিফাইড মিডিয়াস্টিনাল লিম্ফ আছে .,Correct,এখানে ক্যালসিফাইড মিডিয়াস্টিনাল লিম্ফ আছে .,,0,348
+353,findings,6,tm,1,There is no pneumothorax,নিউমোথোরাক্স নেই।,Correct,নিউমোথোরাক্স নেই।,,0,349
+353,impression,2,mt,1,Improving bilateral interstitial edema pattern.,দ্বিপাক্ষিক ইন্টারস্টিশিয়াল ইডিমা প্যাটার্ন উন্নত করা।,Serious error,উভয় পাশের ইন্টারিস্টিশিয়াল ইডিমার উন্নতি হয়েছে।,,0,350
+353,impression,4,mt,1,Small right-sided pleural effusion.,ছোট ডান পাশের প্লুরাল ইফিউশন .,Minor fix,ডান পাশে ছোট প্লুরাল ইফিউশন।,,0,351
+1995,findings,1,mt,1,"The lungs are clear, and without focal air space opacity.","ফুসফুস পরিষ্কার, এবং ফোকাল এয়ারস্পেস অপাসিটি ছাড়া।",Correct,"ফুসফুস পরিষ্কার, এবং ফোকাল এয়ারস্পেস অপাসিটি ছাড়া।",,0,352
+1995,findings,2,mt,1,"The cardiomediastinal silhouette is normal in size and contour, and stable.",কার্ডিওমিডিয়াস্টিনাল সিলুয়েট আকার ও কনট্যুর মধ্যে স্বাভাবিক এবং স্থিতিশীল।,Correct,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট আকার ও কনট্যুর মধ্যে স্বাভাবিক এবং স্থিতিশীল।,,0,353
+1995,findings,3,tm,1,There is no pneumothorax or large pleural effusion.,নিউমোথোরাক্স বা বড় প্লুরাল ইফিউশন নেই।,Correct,নিউমোথোরাক্স বা বড় প্লুরাল ইফিউশন নেই।,,0,354
+1995,impression,1,tm,1,No acute cardiopulmonary abnormality.,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,Correct,কোনো তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নেই।,,0,355
+617,findings,1,tm,1,Lungs are clear.,ফুসফুস পরিষ্কার।,Correct,ফুসফুস পরিষ্কার।,,0,356
+617,findings,2,tm,1,No pleural effusions or pneumothoraces.,প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,Correct,প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,,0,357
+617,findings,3,mt,1,heart and mediastinum are stable with normal sized heart.,হৃদপিণ্ড এবং মিডিয়াস্টিনাম স্বাভাবিক আকারের হৃদপিণ্ড এর সাথে স্থিতিশীল।,Correct,হৃদপিণ্ড এবং মিডিয়াস্টিনাম স্বাভাবিক আকারের হৃদপিণ্ড এর সাথে স্থিতিশীল।,,0,358
+617,findings,4,mt,1,Degenerative changes in the spine.,ক্ষয়জনিত পরিবর্তন মেরুদণ্ডে.,Minor fix,মেরুদণ্ড এ ক্ষয়জনিত পরিবর্তন।,,0,359
+617,impression,1,tm,1,Clear lungs.,ফুসফুস পরিষ্কার।,Correct,ফুসফুস পরিষ্কার।,,0,360
+2231,findings,1,mt,1,"Heart XXXX , mediastinum, XXXX , bony structures are unremarkable.","হৃদপিণ্ড , মিডিয়াস্টিনাম , , হাড়ের কাঠামো স্বাভাবিক ।",Correct,"হৃদপিণ্ড , মিডিয়াস্টিনাম , , হাড়ের কাঠামো স্বাভাবিক ।",,0,361
+2231,findings,2,mt,1,Possible subtle increased opacity in right apex versus technique.,সম্ভাব্য সূক্ষ্ম বৃদ্ধি অপাসিটি ডান শীর্ষে বনাম কৌশল।,Can't judge,সম্ভাব্য সূক্ষ্ম বৃদ্ধি অপাসিটি ডান শীর্ষে বনাম কৌশল।,,0,362
+2231,findings,3,mt,1,Otherwise no significant interval change compared to prior study,অন্যথায় পূর্ববর্তী গবেষণার তুলনায় কোনও উল্লেখযোগ্য অন্তর্বর্তীকালীন পরিবর্তন ঘটেনি,Correct,অন্যথায় পূর্ববর্তী গবেষণার তুলনায় কোনও উল্লেখযোগ্য অন্তর্বর্তীকালীন পরিবর্তন ঘটেনি,,0,363
+2231,impression,1,mt,1,Possible subtle increased opacity in right apex otherwise unremarkable appearance of lung XXXX,সম্ভাব্য সূক্ষ্ম বৃদ্ধি অপাসিটি ডান শীর্ষে অন্যথায় স্বাভাবিক ফুসফুস চেহারা,Minor fix,ডানপাশে উপরে সূক্ষ্ম অপাসিটি বাড়তে দেখা যাচ্ছে তাছাড়া স্বাভাবিক।,,0,364
+1424,findings,1,tm,1,The heart size and pulmonary vascularity appear within normal limits.,হৃদপিণ্ডের আকার ও পালমোনারি ভাস্কুলারিটি স্বাভাবিক সীমার মধ্যে।,Correct,হৃদপিণ্ডের আকার ও পালমোনারি ভাস্কুলারিটি স্বাভাবিক সীমার মধ্যে।,,0,365
+1424,findings,2,tm,1,The lungs are free of focal airspace disease.,ফুসফুসে কোনো ফোকাল এয়ারস্পেস ডিজিজ নেই।,Correct,ফুসফুসে কোনো ফোকাল এয়ারস্পেস ডিজিজ নেই।,,0,366
+1424,findings,3,tm,1,No pleural effusion or pneumothorax is seen.,প্লুরাল ইফিউশন বা নিউমোথোরাক্স দেখা যায়নি।,Correct,প্লুরাল ইফিউশন বা নিউমোথোরাক্স দেখা যায়নি।,,0,367
+1424,impression,2,tm,1,No evidence of active disease.,সক্রিয় রোগের কোনো প্রমাণ নেই।,Correct,সক্রিয় রোগের কোনো প্রমাণ নেই।,,0,368
+70,findings,1,mt,1,Sequelae of old granulomatous disease.,পুরাতন গ্রানুলোম্যাটাস ডিজিজ এর ধারাবাহিকতা।,Correct,পুরাতন গ্রানুলোম্যাটাস ডিজিজ এর ধারাবাহিকতা।,,0,369
+70,findings,2,mt,1,Lungs are clear without focal airspace disease.,ফুসফুস ফোকাল এয়ারস্পেস ডিজিজ ছাড়া পরিষ্কার।,Correct,ফুসফুস ফোকাল এয়ারস্পেস ডিজিজ ছাড়া পরিষ্কার।,,0,370
+70,findings,3,tm,1,No pleural effusions or pneumothoraces.,প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,Correct,প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,,0,371
+70,findings,4,tm,1,Heart and mediastinum of normal size and contour.,হৃদপিণ্ড ও মিডিয়াস্টিনামের আকার ও কনট্যুর স্বাভাবিক।,Correct,হৃদপিণ্ড ও মিডিয়াস্টিনামের আকার ও কনট্যুর স্বাভাবিক।,,0,372
+70,impression,1,tm,1,Clear lungs.,ফুসফুস পরিষ্কার।,Correct,ফুসফুস পরিষ্কার।,,0,373
+694,findings,1,mt,1,The cardiac silhouette and pulmonary vascularity are normal.,হৃদপিণ্ডের আকৃতি এবং পালমোনারি ভাস্কুলারিটি স্বাভাবিক।,Correct,হৃদপিণ্ডের আকৃতি এবং পালমোনারি ভাস্কুলারিটি স্বাভাবিক।,,0,374
+694,findings,2,tm,1,The lungs are clear.,ফুসফুস পরিষ্কার।,Correct,ফুসফুস পরিষ্কার।,,0,375
+694,findings,3,mt,1,There is no evidence of pleural effusion.,প্লুরাল ইফিউশন এর কোন প্রমাণ নেই।,Correct,প্লুরাল ইফিউশন এর কোন প্রমাণ নেই।,,0,376
+694,findings,4,mt,1,Postoperative changes are noted in the mediastinum and lower cervical spine.,অস্ত্রোপচারের পরে মিডিয়াস্টিনাম এবং নিম্ন গর্ভের ঘাড়ের মেরুদণ্ডে পরিবর্তন দেখা যায়।,Minor fix,মিডিস্টেনিয়াম এবং লোয়ার সার্ভাইকাল স্পাইনে অস্ত্রপাচার পরবর্তী পরিবর্তন লক্ষ্য করা যায়।,,0,377
+694,impression,1,mt,1,No evidence of acute cardiopulmonary disease.,তীব্র কার্ডিওপালমোনারি রোগ এর কোন প্রমাণ নেই।,Correct,তীব্র কার্ডিওপালমোনারি রোগ এর কোন প্রমাণ নেই।,,0,378
+3662,findings,1,mt,1,Stable normal cardiomediastinal silhouette.,স্থিতিশীল স্বাভাবিক কার্ডিওমিডিয়াস্টিনাল সিলুয়েট .,Correct,স্থিতিশীল স্বাভাবিক কার্ডিওমিডিয়াস্টিনাল সিলুয়েট .,,0,379
+3662,findings,2,mt,1,Bilateral calcified hilar/perihilar lymph XXXX .,দ্বিপাক্ষিক ক্যালসিফাইড হাইলার / পেরিহিলার লিম্ফ .,Minor fix,উভয় পার্শ্বীয় ক্যালসিফাইড হাইলার/ পেরিহাইলার লিম্ফ।,,0,380
+3662,findings,3,mt,1,Left lateral lung calcified granuloma.,বাঁদিকে ল্যাটেরাল ফুসফুস ক্যালসিফাইড গ্রানুলোমা ।,Correct,বাঁদিকে ল্যাটেরাল ফুসফুস ক্যালসিফাইড গ্রানুলোমা ।,,0,381
+3662,findings,4,mt,1,"Lungs are grossly clear without focal consolidation, pleural effusion, or pneumothorax.","ফুসফুস হল সামগ্রিকভাবে ফোকাল কনসোলিডেশন , প্লুরাল ইফিউশন বা নিউমোথোরাক্স ছাড়া পরিষ্কার ।",Correct,"ফুসফুস হল সামগ্রিকভাবে ফোকাল কনসোলিডেশন , প্লুরাল ইফিউশন বা নিউমোথোরাক্স ছাড়া পরিষ্কার ।",,0,382
+3662,findings,5,mt,1,Stable degenerative changes of the thoracic spine.,স্থিতিশীল ক্ষয়জনিত পরিবর্তন এর বক্ষীয় মেরুদণ্ড .,Minor fix,বক্ষীয় মেরুদন্ড এর স্থিতিশীল ক্ষয়জনিত পরিবর্তন,,0,383
+3662,findings,6,tm,1,No acute osseous abnormality.,কোনো তীব্র অস্থির অস্বাভাবিকতা নেই।,Correct,কোনো তীব্র অস্থির অস্বাভাবিকতা নেই।,,0,384
+3662,impression,1,mt,1,Chest radiograph.,বুক রেডিয়োগ্রাফ.,Correct,বুক রেডিয়োগ্রাফ.,,0,385
+3662,impression,3,tm,1,No acute radiographic cardiopulmonary process.,রেডিওগ্রাফে কোনো তীব্র কার্ডিওপালমোনারি প্রক্রিয়া নেই।,Correct,রেডিওগ্রাফে কোনো তীব্র কার্ডিওপালমোনারি প্রক্রিয়া নেই।,,0,386
+126,findings,1,mt,1,Vague increased opacity which appears to be within the left lower lobe.,অস্পষ্ট বৃদ্ধি অপাসিটি যা বাম নীচের খণ্ড মধ্যে উপস্থিত বলে মনে হয়।,Minor fix,বাম নিচের খন্ডে অস্পষ্ট অপাসিটি বৃদ্ধি পরিলক্ষিত হয়।,,0,387
+126,findings,2,mt,1,Question of this could be developing or resolving pneumonia.,এর প্রশ্ন হতে পারে নিউমোনিয়া বিকাশ বা সমাধান।,Can't judge,এর প্রশ্ন হতে পারে নিউমোনিয়া বিকাশ বা সমাধান।,,0,388
+126,findings,3,mt,1,Lungs are otherwise clear.,ফুসফুস অন্যথায় পরিষ্কার।,Correct,ফুসফুস অন্যথায় পরিষ্কার।,,0,389
+126,findings,4,tm,1,No pleural effusions or pneumothoraces.,প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,Correct,প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,,0,390
+126,findings,5,mt,1,heart and mediastinum are stable normal size heart.,হৃদপিণ্ড এবং মিডিয়াস্টিনাম স্থিতিশীল স্বাভাবিক আকার হৃদপিণ্ড ।,Correct,হৃদপিণ্ড এবং মিডিয়াস্টিনাম স্থিতিশীল স্বাভাবিক আকার হৃদপিণ্ড ।,,0,391
+126,findings,6,mt,1,Atherosclerotic vascular disease.,এথেরোস্ক্লেরোটিক ভাস্কুলার রোগ।,Correct,এথেরোস্ক্লেরোটিক ভাস্কুলার রোগ।,,0,392
+126,findings,7,tm,1,Degenerative changes in the thoracic spine.,বক্ষীয় মেরুদণ্ডে ক্ষয়জনিত পরিবর্তন।,Correct,বক্ষীয় মেরুদণ্ডে ক্ষয়জনিত পরিবর্তন।,,0,393
+126,impression,1,mt,1,Vague opacity at the left lung base which appears to be within the left lower lobe.,অস্পষ্ট অপাসিটি বাম দিকে ফুসফুসের নিচের অংশ যা বাম নীচে খণ্ড এর মধ্যে উপস্থিত বলে মনে হয়।,Minor fix,বাম নিচের খন্ডে অস্পষ্ট অপাসিটি বৃদ্ধি পরিলক্ষিত হয়।,,0,394
+126,impression,2,mt,1,This may represent resolving or developing pneumonia given the patient's history.,এটি রোগীর ইতিহাসের ভিত্তিতে নিউমোনিয়া সমাধান বা বিকাশের প্রতিনিধিত্ব করতে পারে।,Correct,এটি রোগীর ইতিহাসের ভিত্তিতে নিউমোনিয়া সমাধান বা বিকাশের প্রতিনিধিত্ব করতে পারে।,,0,395
+2339,findings,1,tm,1,The heart size and pulmonary vascularity appear within normal limits.,হৃদপিণ্ডের আকার ও পালমোনারি ভাস্কুলারিটি স্বাভাবিক সীমার মধ্যে।,Correct,হৃদপিণ্ডের আকার ও পালমোনারি ভাস্কুলারিটি স্বাভাবিক সীমার মধ্যে।,,0,396
+2339,findings,2,tm,1,The lungs are free of focal airspace disease.,ফুসফুসে কোনো ফোকাল এয়ারস্পেস ডিজিজ নেই।,Correct,ফুসফুসে কোনো ফোকাল এয়ারস্পেস ডিজিজ নেই।,,0,397
+2339,findings,3,tm,1,No pleural effusion or pneumothorax is seen.,প্লুরাল ইফিউশন বা নিউমোথোরাক্স দেখা যায়নি।,Correct,প্লুরাল ইফিউশন বা নিউমোথোরাক্স দেখা যায়নি।,,0,398
+2339,findings,4,mt,1,Multiple XXXX -filled loops of bowel are present.,অন্ত্রের একাধিক ভর্তি লুপ উপস্থিত থাকে।,Can't judge,অন্ত্রের একাধিক ভর্তি লুপ উপস্থিত থাকে।,,0,399
+2339,findings,5,mt,1,Gastrostomy is noted.,গ্যাস্ট্রোস্টোমি দেখা যায়।,Correct,গ্যাস্ট্রোস্টোমি দেখা যায়।,,0,400
+2339,impression,2,tm,1,Clear lungs.,ফুসফুস পরিষ্কার।,Correct,ফুসফুস পরিষ্কার।,,0,401
+2348,findings,1,mt,1,There is a moderate sized right pleural effusion.,সেখানে একটি মাঝারি আকারের ডান প্লুরাল ইফিউশন আছে।,Minor fix,ডান পাশে মাঝারি ধরনের প্লুরাল ইফিউশন আছে।,,0,402
+2348,findings,2,mt,1,Severe slightly smaller than is compared to XXXX .,তার তুলনায় কিছুটা ছোট ।,Correct,তার তুলনায় কিছুটা ছোট ।,,0,403
+2348,findings,3,mt,1,There is a small left pleural effusion.,সেখানে একটি ছোট বাম প্লুরাল ইফিউশন .,Correct,সেখানে একটি ছোট বাম প্লুরাল ইফিউশন .,,0,404
+2348,findings,4,mt,1,This is unchanged as compared to the prior study.,পূর্ববর্তী গবেষণার তুলনায় এটি অপরিবর্তিত।,Correct,পূর্ববর্তী গবেষণার তুলনায় এটি অপরিবর্তিত।,,0,405
+2348,findings,5,mt,1,There is a right chest wall venous XXXX XXXX which appears accessed.,ডানদিকে একটি বুক প্রাচীরের ভেন রয়েছে যা প্রবেশযোগ্য বলে মনে হচ্ছে।,Can't judge,ডানদিকে একটি বুক প্রাচীরের ভেন রয়েছে যা প্রবেশযোগ্য বলে মনে হচ্ছে।,,0,406
+2348,findings,6,tm,1,No pneumothorax.,নিউমোথোরাক্স নেই।,Correct,নিউমোথোরাক্স নেই।,,0,407
+2348,findings,7,mt,1,Scaphoid abdomen.,স্কাফয়েড পেট।,Correct,স্কাফয়েড পেট।,,0,408
+2348,impression,2,mt,1,Moderate sized right pleural effusion appears smaller than the prior study.,মাঝারি আকারের ডান প্লুরাল ইফিউশন আগের গবেষণার চেয়ে ছোট।,Serious error,মাঝারি ধরনের প্লুরাল ইফিউশন যা আগের পরীক্ষার তুলনায় ছোট।,,0,409
+2348,impression,4,mt,1,Small left pleural effusion appears unchanged.,ছোট বাম প্লুরাল ইফিউশন অপরিবর্তিত বলে মনে হচ্ছে।,Minor fix,বাম পাশে ছোট প্লুরাল ইফিউশন যা আগের মতই আছে।,,0,410
+1191,findings,1,mt,1,Heart size and pulmonary vascular engorgement appear within limits of normal.,হৃদপিণ্ড আকার এবং ফুসফুসের ভাস্কুলার ভারসাম্য স্বাভাবিক সীমার মধ্যে উপস্থিত হয়।,Correct,হৃদপিণ্ড আকার এবং ফুসফুসের ভাস্কুলার ভারসাম্য স্বাভাবিক সীমার মধ্যে উপস্থিত হয়।,,0,411
+1191,findings,2,mt,1,Mediastinal contour is unremarkable.,মিডিয়াস্টিনাল কনট্যুর হল স্বাভাবিক ।,Correct,মিডিয়াস্টিনাল কনট্যুর হল স্বাভাবিক ।,,0,412
+1191,findings,3,tm,1,"No focal consolidation, pleural effusion, or pneumothorax identified.","কোনো ফোকাল কনসোলিডেশন, প্লুরাল ইফিউশন বা নিউমোথোরাক্স পাওয়া যায়নি।",Correct,"কোনো ফোকাল কনসোলিডেশন, প্লুরাল ইফিউশন বা নিউমোথোরাক্স পাওয়া যায়নি।",,0,413
+1191,findings,4,mt,1,No acute bony changes.,কোন তীব্র হাড়ের পরিবর্তন নেই।,Correct,কোন তীব্র হাড়ের পরিবর্তন নেই।,,0,414
+1191,impression,1,mt,1,No acute cardiopulmonary abnormality identified.,কোন তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা সনাক্ত করা হয়নি।,Correct,কোন তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা সনাক্ত করা হয়নি।,,0,415
+1556,findings,1,mt,1,Heart size appears upper limits of normal.,হৃদপিণ্ড আকার স্বাভাবিকের উপরের সীমা প্রদর্শিত হয়।,Correct,হৃদপিণ্ড আকার স্বাভাবিকের উপরের সীমা প্রদর্শিত হয়।,,0,416
+1556,findings,2,tm,1,Tortuous aorta.,টরটুয়াস অ্যাওর্টা।,Correct,টরটুয়াস অ্যাওর্টা।,,0,417
+1556,findings,3,mt,1,Otherwise normal mediastinum.,অন্যথায় স্বাভাবিক মিডিয়াস্টিনাম .,Correct,অন্যথায় স্বাভাবিক মিডিয়াস্টিনাম .,,0,418
+1556,findings,4,mt,1,Confluent and XXXX opacities seen within the left base.,কনফ্লুয়েন্ট এবং অপাসিটি বাম বেসের ভিতরে দেখা যায়।,Correct,কনফ্লুয়েন্ট এবং অপাসিটি বাম বেসের ভিতরে দেখা যায়।,,0,419
+1556,findings,5,mt,1,There are no visible nodules or masses.,কোন দৃশ্যমান নডিউল বা ম্যাস নেই।,Correct,কোন দৃশ্যমান নডিউল বা ম্যাস নেই।,,0,420
+1556,findings,6,tm,1,No visible pneumothorax.,কোনো দৃশ্যমান নিউমোথোরাক্স নেই।,Correct,কোনো দৃশ্যমান নিউমোথোরাক্স নেই।,,0,421
+1556,findings,7,mt,1,The XXXX are grossly normal.,তারা সামগ্রিকভাবে স্বাভাবিক।,Correct,তারা সামগ্রিকভাবে স্বাভাবিক।,,0,422
+1556,findings,8,tm,1,There is no visible free intraperitoneal air under the diaphragm.,ডায়াফ্রামের নিচে কোনো দৃশ্যমান মুক্ত ইন্ট্রাপেরিটোনিয়াল বায়ু নেই।,Correct,ডায়াফ্রামের নিচে কোনো দৃশ্যমান মুক্ত ইন্ট্রাপেরিটোনিয়াল বায়ু নেই।,,0,423
+1556,impression,2,mt,1,Left basilar mixed interstitial and alveolar infiltrate.,বাম বেসিলার মিশ্রিত ইন্টারস্টিশিয়াল এবং আলভেলার ইনফিলট্রেট ।,Can't judge,বাম বেসিলার মিশ্রিত ইন্টারস্টিশিয়াল এবং আলভেলার ইনফিলট্রেট ।,,0,424
+1556,impression,3,mt,1,Interval followup to resolution is recommended.,রেজোলিউশন পর্যন্ত পর্যায়ক্রমে পর্যবেক্ষণের পরামর্শ দেওয়া হয়।,Correct,রেজোলিউশন পর্যন্ত পর্যায়ক্রমে পর্যবেক্ষণের পরামর্শ দেওয়া হয়।,,0,425
+3281,findings,1,mt,1,The heart size is within normal limits.,হৃদপিণ্ড আকার স্বাভাবিক সীমার মধ্যে ।,Correct,হৃদপিণ্ড আকার স্বাভাবিক সীমার মধ্যে ।,,0,426
+3281,findings,2,mt,1,Cardiomediastinal contour is normal.,কার্ডিওমিডিয়েস্টিনাল কনট্যুর স্বাভাবিক।,Correct,কার্ডিওমিডিয়েস্টিনাল কনট্যুর স্বাভাবিক।,,0,427
+3281,findings,3,mt,1,There is a right upper lobe nodule measuring 8 mm in diameter.,ডানদিকে একটি উপরের খণ্ড নডিউল রয়েছে যার ব্যাস 8 মিমি।,Minor fix,ডান দিকের উপরে একটা ৪মি.মি ব্যাসের নোডিউল রয়েছে।,,0,428
+3281,findings,4,mt,1,Trachea is midline.,শ্বাসনালী মধ্য লাইন।,Correct,শ্বাসনালী মধ্য লাইন।,,0,429
+3281,findings,5,mt,1,The lungs otherwise clear.,ফুসফুস অন্যথায় পরিষ্কার।,Correct,ফুসফুস অন্যথায় পরিষ্কার।,,0,430
+3281,findings,6,mt,1,XXXX and soft tissues are unremarkable.,এবং নরম টিস্যু হল স্বাভাবিক ।,Correct,এবং নরম টিস্যু হল স্বাভাবিক ।,,0,431
+3281,impression,2,mt,1,"Right upper lobe pulmonary nodule, XXXX granuloma.","ডান উপরের খণ্ড ফুসফুস নডিউল , গ্রানুলোমা ।",Minor fix,ফুসফুসের ডান পাশে উপরে নোডিউল এবং গ্রানুলোমা দেখা যায়।,,0,432
+3032,findings,1,mt,1,The heart and lungs have XXXX XXXX in the interval.,হৃদপিণ্ড এবং ফুসফুস এর মধ্যে রয়েছে।,Correct,হৃদপিণ্ড এবং ফুসফুস এর মধ্যে রয়েছে।,,0,433
+3032,findings,2,tm,1,Both lungs are clear and expanded.,উভয় ফুসফুস পরিষ্কার ও প্রসারিত।,Correct,উভয় ফুসফুস পরিষ্কার ও প্রসারিত।,,0,434
+3032,findings,3,tm,1,Heart and mediastinum normal.,হৃদপিণ্ড ও মিডিয়াস্টিনাম স্বাভাবিক।,Correct,হৃদপিণ্ড ও মিডিয়াস্টিনাম স্বাভাবিক।,,0,435
+3032,findings,4,mt,1,Sternotomy sutures and coronary bypass clips remain intact.,স্টার্নোটমি সেলাই এবং করোনার বাইপাস ক্লিপগুলি অক্ষত থাকে।,Minor fix,স্টার্নোটমি সেলাই এবং করোনার বাইপাস ক্লিপগুলি অক্ষত আছে।,,0,436
+3032,impression,1,tm,1,No active disease.,কোনো সক্রিয় রোগ নেই।,Correct,কোনো সক্রিয় রোগ নেই।,,0,437
+3598,findings,1,mt,1,"Heart size within normal limits, stable mediastinal and hilar contours.","হৃদপিণ্ড আকার স্বাভাবিক সীমার মধ্যে , স্থিতিশীল মিডিয়াস্টিনাল এবং হাইলার কনট্যুর ।",Correct,"হৃদপিণ্ড আকার স্বাভাবিক সীমার মধ্যে , স্থিতিশীল মিডিয়াস্টিনাল এবং হাইলার কনট্যুর ।",,0,438
+3598,findings,2,tm,1,"No focal alveolar consolidation, no definite pleural effusion seen.",কোনো ফোকাল অ্যালভিওলার কনসোলিডেশন বা নিশ্চিত প্লুরাল ইফিউশন দেখা যায়নি।,Correct,কোনো ফোকাল অ্যালভিওলার কনসোলিডেশন বা নিশ্চিত প্লুরাল ইফিউশন দেখা যায়নি।,,0,439
+3598,findings,3,tm,1,No typical findings of pulmonary edema.,পালমোনারি ইডিমার কোনো সাধারণ ফাইন্ডিং নেই।,Correct,পালমোনারি ইডিমার কোনো সাধারণ ফাইন্ডিং নেই।,,0,440
+3598,findings,4,mt,1,XXXX convexity also present on the previous exam.,পূর্ববর্তী পরীক্ষায়ও কনভেক্সিটি উপস্থিত ছিল।,Correct,পূর্ববর্তী পরীক্ষায়ও কনভেক্সিটি উপস্থিত ছিল।,,0,441
+3598,impression,1,tm,1,No acute findings,কোনো তীব্র ফাইন্ডিং নেই।,Correct,কোনো তীব্র ফাইন্ডিং নেই।,,0,442
+956,findings,1,mt,1,Status post posterior spinal fusion with stable appearance of the orthopedic XXXX .,ব্যাকগ্রাউন্ড স্পিনাল ফিউশন পরে স্থিতিশীল অস্থিরতার সাথে স্থিতিশীল অবস্থা ।,Serious error,??পোস্টেরিয়র স্পাইনাল ফিউশনের পরবর্তী অবস্থা যেখানে অস্থি স্থিতিশীল অবস্থায় আছে।,,0,443
+956,findings,2,mt,1,Pectus carinatum.,পেক্টস ক্যারিনেটম।,Correct,পেক্টস ক্যারিনেটম।,,0,444
+956,findings,3,mt,1,Stable mild cardiomegaly and increased lung vascularity.,স্থিতিশীল হালকা কার্ডিওমেগালি এবং বৃদ্ধি ফুসফুস ভাস্কুলারিটি ।,Correct,স্থিতিশীল হালকা কার্ডিওমেগালি এবং বৃদ্ধি ফুসফুস ভাস্কুলারিটি ।,,0,445
+956,findings,4,tm,1,Clear lungs.,ফুসফুস পরিষ্কার।,Correct,ফুসফুস পরিষ্কার।,,0,446
+956,impression,1,mt,1,Stable mild cardiomegaly and increased lung vascularity.,স্থিতিশীল হালকা কার্ডিওমেগালি এবং বৃদ্ধি ফুসফুস ভাস্কুলারিটি ।,Correct,স্থিতিশীল হালকা কার্ডিওমেগালি এবং বৃদ্ধি ফুসফুস ভাস্কুলারিটি ।,,0,447
+956,impression,2,tm,1,Clear lungs.,ফুসফুস পরিষ্কার।,Correct,ফুসফুস পরিষ্কার।,,0,448
+2585,findings,1,tm,1,Heart size and mediastinal contour are normal.,হৃদপিণ্ডের আকার ও মিডিয়াস্টিনাল কনট্যুর স্বাভাবিক।,Correct,হৃদপিণ্ডের আকার ও মিডিয়াস্টিনাল কনট্যুর স্বাভাবিক।,,0,449
+2585,findings,2,tm,1,Pulmonary vascularity is normal.,পালমোনারি ভাস্কুলারিটি স্বাভাবিক।,Correct,পালমোনারি ভাস্কুলারিটি স্বাভাবিক।,,0,450
+2585,findings,3,mt,1,There is mild blunting of the right costophrenic XXXX on the frontal view.,ফ্রন্টাল ভিউতে ডান কোস্টোফ্রেনিকের হালকা ব্লান্টিং রয়েছে।,Correct,ফ্রন্টাল ভিউতে ডান কোস্টোফ্রেনিকের হালকা ব্লান্টিং রয়েছে।,,0,451
+2585,findings,4,mt,1,There is also mild obscuration of the right cardiac XXXX .,ডান দিকের হার্টেরও সামান্য অন্ধকার দেখা গেছে ।,Minor fix,ডান দিকের হৃদপিণ্ডে হালকা অবস্ট্রাকশন দেখা দিচ্ছে,,0,452
+2585,findings,5,mt,0,Airspace disease in expected location of right middle lobe also noted on the lateral view to No pleural effusion.,এয়ারস্পেস ডিজিজ ডান মাঝের প্রত্যাশিত অবস্থানে খণ্ড এছাড়াও ল্যাটেরাল ভিউ থেকে No প্লুরাল ইফিউশন নোট করা হয়েছে।,Minor fix,"ডানপাশের মাঝের অংশে এবং লেটেরাল ভিউতে এয়ারস্পেস ডিজিজ দেখা যাচ্ছে কোন প্লুরাল ইফিউশন ছাড়া, যা প্রত্যাশিত ছিল।",,0,453
+2585,findings,6,mt,1,Left lung clear.,বাম ফুসফুস পরিষ্কার.,Correct,বাম ফুসফুস পরিষ্কার.,,0,454
+2585,findings,7,mt,1,Degenerative changes spine.,ক্ষয়জনিত পরিবর্তন মেরুদণ্ড.,Minor fix,মেরুদণ্ড এ ক্ষয়জনিত পরিবর্তন।,,0,455
+2585,findings,8,tm,1,No pneumothorax.,নিউমোথোরাক্স নেই।,Correct,নিউমোথোরাক্স নেই।,,0,456
+2585,impression,1,mt,1,"Right middle lobe airspace disease, which could represent pneumonia in the appropriate clinical setting.","ডান মাঝখানে খণ্ড এয়ারস্পেস ডিজিজ , যা উপযুক্ত ক্লিনিকাল সেটিংসে নিউমোনিয়া প্রতিনিধিত্ব করতে পারে।",Minor fix,ডানপাশের মধ্যঅংশে এয়ারস্পেস ডিজিজ যা উপযুক্ত ক্লিনিক্যাল সেটিংয়ে নিউমোনিয়া প্রতিনিধিত্ব করতে পারে।,,0,457
+3819,findings,1,mt,1,Frontal (on two cassettes) and lateral views of the chest with overlying external cardiac monitor leads show an unchanged cardiomediastinal silhouette.,বাহ্যিক কার্ডিয়াল মনিটর লিডগুলির সাথে বুক এর ফ্রন্টাল (দুটি ক্যাসেটে) এবং ল্যাটেরাল ভিউ একটি অপরিবর্তিত কার্ডিওমিডিয়াস্টিনাল সিলুয়েট প্রদর্শন করে।,Correct,বাহ্যিক কার্ডিয়াল মনিটর লিডগুলির সাথে বুক এর ফ্রন্টাল (দুটি ক্যাসেটে) এবং ল্যাটেরাল ভিউ একটি অপরিবর্তিত কার্ডিওমিডিয়াস্টিনাল সিলুয়েট প্রদর্শন করে।,,0,458
+3819,findings,2,mt,1,The cardiac silhouette remains markedly enlarged.,হৃদপিণ্ডের আকৃতি উল্লেখযোগ্যভাবে প্রসারিত হয়ে থাকে।,Correct,হৃদপিণ্ডের আকৃতি উল্লেখযোগ্যভাবে প্রসারিত হয়ে থাকে।,,0,459
+3819,findings,3,mt,1,There is aortic XXXX vascular calcification.,আয়োর্টিক ভাস্কুলার ক্যালসিফিকেশন আছে।,Correct,আয়োর্টিক ভাস্কুলার ক্যালসিফিকেশন আছে।,,0,460
+3819,findings,4,mt,1,No XXXX focal airspace consolidation or pleural effusion.,কোন ফোকাল এয়ারস্পেস কনসোলিডেশন বা প্লুরাল ইফিউশন নেই।,Correct,কোন ফোকাল এয়ারস্পেস কনসোলিডেশন বা প্লুরাল ইফিউশন নেই।,,0,461
+3819,impression,1,mt,1,Continued severe cardiomegaly and/or pericardial effusion.,ধারাবাহিক গুরুতর কার্ডিওমেগালি এবং/অথবা পেরিকার্ডাল ইফিউশন।,Minor fix,গুরতর কার্ডিওমেগালি বা পেরিকার্ডিয়াল ইফিউশন বাড়ছে।,,0,462
+3819,impression,2,mt,1,No acute pulmonary disease process identified.,কোন তীব্র ফুসফুসের রোগ প্রক্রিয়া সনাক্ত করা হয়নি।,Correct,কোন তীব্র ফুসফুসের রোগ প্রক্রিয়া সনাক্ত করা হয়নি।,,0,463
+2410,findings,1,mt,1,The heart size is normal and cardiomediastinal silhouette has normal contour.,হৃদপিণ্ড এর আকার স্বাভাবিক এবং কার্ডিওমিডিয়াস্টিনাল সিলুয়েট এর আকার স্বাভাবিক।,Correct,হৃদপিণ্ড এর আকার স্বাভাবিক এবং কার্ডিওমিডিয়াস্টিনাল সিলুয়েট এর আকার স্বাভাবিক।,,0,464
+2410,findings,2,mt,1,The left hilar calcified lymph XXXX appear stable.,বাম হাইলার ক্যালসিফাইড লিম্ফ স্থিতিশীল বলে মনে হচ্ছে।,Correct,বাম হাইলার ক্যালসিফাইড লিম্ফ স্থিতিশীল বলে মনে হচ্ছে।,,0,465
+2410,findings,3,mt,1,There is persistence of a left lower lobe calcified nodule XXXX representing a granuloma.,একটি গ্রানুলোমা প্রতিনিধিত্ব করে একটি নডিউল বাঁ তল খণ্ড ক্যালসিফাইড এর ধারাবাহিকতা রয়েছে।,Serious error,??বামাপাশে নিচে ক্যালসিফাইড নোডিউল যা গ্রানুলোমারমত র‍য়ে যায়,,0,466
+2410,findings,4,mt,1,The lungs are hyperinflated but otherwise clear bilaterally.,ফুসফুস হাইপার ইনফ্ল্যাটেড কিন্তু অন্যথায় দ্বিপাক্ষিকভাবে পরিষ্কার।,Minor fix,ফুসফুস হাইপার ইনফ্ল্যাটেড কিন্তু অন্যথায় উভয়পাশই পরিষ্কার।,,0,467
+2410,impression,2,mt,1,Severe hyperinflation.,গুরুতর হাইপারইনফ্লেশন .,Correct,গুরুতর হাইপারইনফ্লেশন .,,0,468
+2410,impression,4,mt,1,Stable left calcified hilar lymph XXXX .,স্থিতিশীল বাম ক্যালসিফাইড হাইলার লিম্ফ .,Correct,স্থিতিশীল বাম ক্যালসিফাইড হাইলার লিম্ফ .,,0,469
+2612,findings,1,tm,1,The cardiomediastinal silhouette and pulmonary vasculature are within normal limits in size.,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট ও পালমোনারি ভাস্কুলেচারের আকার স্বাভাবিক সীমার মধ্যে।,Correct,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট ও পালমোনারি ভাস্কুলেচারের আকার স্বাভাবিক সীমার মধ্যে।,,0,470
+2612,findings,2,tm,1,"The lungs are clear of focal airspace disease, pneumothorax, or pleural effusion.","ফুসফুসে কোনো ফোকাল এয়ারস্পেস ডিজিজ, নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।",Correct,"ফুসফুসে কোনো ফোকাল এয়ারস্পেস ডিজিজ, নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।",,0,471
+2612,findings,3,tm,1,There are no acute bony findings.,কোনো তীব্র হাড়ের ফাইন্ডিং নেই।,Correct,কোনো তীব্র হাড়ের ফাইন্ডিং নেই।,,0,472
+2612,impression,1,tm,1,No acute cardiopulmonary findings.,কোনো তীব্র কার্ডিওপালমোনারি ফাইন্ডিং নেই।,Correct,কোনো তীব্র কার্ডিওপালমোনারি ফাইন্ডিং নেই।,,0,473
+506,findings,1,tm,1,Cardiac and mediastinal contours are within normal limits.,হৃদপিণ্ড ও মিডিয়াস্টিনামের কনট্যুর স্বাভাবিক সীমার মধ্যে।,Correct,হৃদপিণ্ড ও মিডিয়াস্টিনামের কনট্যুর স্বাভাবিক সীমার মধ্যে।,,0,474
+506,findings,2,tm,1,The lungs are clear.,ফুসফুস পরিষ্কার।,Correct,ফুসফুস পরিষ্কার।,,0,475
+506,findings,3,tm,1,Bony structures are intact.,হাড়ের কাঠামো অক্ষত।,Correct,হাড়ের কাঠামো অক্ষত।,,0,476
+506,impression,1,mt,1,No x- XXXX evidence of metastatic disease.,মেটাস্ট্যাটিক রোগের কোন প্রমাণ নেই।,Correct,মেটাস্ট্যাটিক রোগের কোন প্রমাণ নেই।,,0,477
+3590,findings,1,mt,1,"Heart size within normal limits, stable mediastinal and hilar contours.","হৃদপিণ্ড আকার স্বাভাবিক সীমার মধ্যে , স্থিতিশীল মিডিয়াস্টিনাল এবং হাইলার কনট্যুর ।",Correct,"হৃদপিণ্ড আকার স্বাভাবিক সীমার মধ্যে , স্থিতিশীল মিডিয়াস্টিনাল এবং হাইলার কনট্যুর ।",,0,478
+3590,findings,2,tm,1,"No focal alveolar consolidation, no definite pleural effusion seen.",কোনো ফোকাল অ্যালভিওলার কনসোলিডেশন বা নিশ্চিত প্লুরাল ইফিউশন দেখা যায়নি।,Correct,কোনো ফোকাল অ্যালভিওলার কনসোলিডেশন বা নিশ্চিত প্লুরাল ইফিউশন দেখা যায়নি।,,0,479
+3590,findings,3,tm,1,No typical findings of pulmonary edema.,পালমোনারি ইডিমার কোনো সাধারণ ফাইন্ডিং নেই।,Correct,পালমোনারি ইডিমার কোনো সাধারণ ফাইন্ডিং নেই।,,0,480
+3590,findings,4,tm,1,No pneumothorax.,নিউমোথোরাক্স নেই।,Correct,নিউমোথোরাক্স নেই।,,0,481
+3590,impression,1,tm,1,No acute findings,কোনো তীব্র ফাইন্ডিং নেই।,Correct,কোনো তীব্র ফাইন্ডিং নেই।,,0,482
+2476,findings,1,tm,1,Heart size and pulmonary vascularity appear within normal limits.,হৃদপিণ্ডের আকার ও পালমোনারি ভাস্কুলারিটি স্বাভাবিক সীমার মধ্যে।,Correct,হৃদপিণ্ডের আকার ও পালমোনারি ভাস্কুলারিটি স্বাভাবিক সীমার মধ্যে।,,0,483
+2476,findings,2,tm,1,The lungs are free of focal airspace disease.,ফুসফুসে কোনো ফোকাল এয়ারস্পেস ডিজিজ নেই।,Correct,ফুসফুসে কোনো ফোকাল এয়ারস্পেস ডিজিজ নেই।,,0,484
+2476,findings,3,tm,1,No pleural effusion or pneumothorax is seen.,প্লুরাল ইফিউশন বা নিউমোথোরাক্স দেখা যায়নি।,Correct,প্লুরাল ইফিউশন বা নিউমোথোরাক্স দেখা যায়নি।,,0,485
+2476,findings,4,mt,1,Degenerative changes are present in the spine.,ক্ষয়জনিত পরিবর্তন মেরুদণ্ডে উপস্থিত থাকে।,Minor fix,মেরুদণ্ড এ ক্ষয়জনিত পরিবর্তন লক্ষনীয়।,,0,486
+2476,impression,2,tm,1,No evidence of active disease.,সক্রিয় রোগের কোনো প্রমাণ নেই।,Correct,সক্রিয় রোগের কোনো প্রমাণ নেই।,,0,487
+272,findings,1,tm,1,The lungs are clear.,ফুসফুস পরিষ্কার।,Correct,ফুসফুস পরিষ্কার।,,0,488
+272,findings,2,tm,1,No focal airspace consolidation.,কোনো ফোকাল এয়ারস্পেস কনসোলিডেশন নেই।,Correct,কোনো ফোকাল এয়ারস্পেস কনসোলিডেশন নেই।,,0,489
+272,findings,3,tm,1,No pleural effusion or pneumothorax.,প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,Correct,প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,,0,490
+272,findings,4,mt,1,Heart size and mediastinal contour are within normal limits.,হৃদপিণ্ড আকার এবং মিডিয়াস্টিনাল কনট্যুর হল স্বাভাবিক সীমার মধ্যে ।,Correct,হৃদপিণ্ড আকার এবং মিডিয়াস্টিনাল কনট্যুর হল স্বাভাবিক সীমার মধ্যে ।,,0,491
+272,impression,1,tm,1,No evidence of active disease.,সক্রিয় রোগের কোনো প্রমাণ নেই।,Correct,সক্রিয় রোগের কোনো প্রমাণ নেই।,,0,492
+3826,findings,1,mt,1,Heart size and cardiomediastinal contours are normal.,হৃদপিণ্ড আকার এবং কার্ডিওমিডিয়েস্টিনাল কনট্যুর স্বাভাবিক।,Correct,হৃদপিণ্ড আকার এবং কার্ডিওমিডিয়েস্টিনাল কনট্যুর স্বাভাবিক।,,0,493
+3826,findings,2,mt,1,"Lungs are clear without focal air space opacity, pleural effusion, or pneumothorax.","ফুসফুস ফোকাল এয়ারস্পেস অপাসিটি , প্লুরাল ইফিউশন বা নিউমোথোরাক্স ছাড়া পরিষ্কার।",Correct,"ফুসফুস ফোকাল এয়ারস্পেস অপাসিটি , প্লুরাল ইফিউশন বা নিউমোথোরাক্স ছাড়া পরিষ্কার।",,0,494
+3826,findings,3,mt,1,Osseous structures are intact.,অস্থি কাঠামো অক্ষত আছে.,Correct,অস্থি কাঠামো অক্ষত আছে.,,0,495
+3826,impression,1,mt,1,Negative for acute cardiopulmonary findings.,কোন তীব্র কার্ডিওপালমোনারি ফাইন্ডিং নেই .,Correct,কোন তীব্র কার্ডিওপালমোনারি ফাইন্ডিং নেই .,,0,496
+3119,findings,1,tm,1,Heart size is normal.,হৃদপিণ্ডের আকার স্বাভাবিক।,Correct,হৃদপিণ্ডের আকার স্বাভাবিক।,,0,497
+3119,findings,2,mt,1,No focal airspace consolidations.,কোন ফোকাল এয়ারস্পেস কনসোলিডেশন নেই .,Correct,কোন ফোকাল এয়ারস্পেস কনসোলিডেশন নেই .,,0,498
+3119,findings,3,tm,1,No pneumothorax or pleural effusion.,নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,Correct,নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,,0,499
+3119,findings,4,tm,1,No acute osseous findings.,কোনো তীব্র অস্থির ফাইন্ডিং নেই।,Correct,কোনো তীব্র অস্থির ফাইন্ডিং নেই।,,0,500
+3119,impression,1,tm,1,No acute cardiopulmonary findings.,কোনো তীব্র কার্ডিওপালমোনারি ফাইন্ডিং নেই।,Correct,কোনো তীব্র কার্ডিওপালমোনারি ফাইন্ডিং নেই।,,0,501
+3075,findings,1,mt,1,The heart is mildly enlarged.,হৃদপিণ্ড সামান্য প্রসারিত হয়।,Correct,হৃদপিণ্ড সামান্য প্রসারিত হয়।,,0,502
+3075,findings,2,mt,1,Lung volumes are low.,ফুসফুস ভলিউম কম।,Correct,ফুসফুস ভলিউম কম।,,0,503
+3075,findings,3,mt,1,"There is no focal consolidation, pneumothorax, or large pleural effusion.","কোন ফোকাল কনসোলিডেশন , নিউমোথোরাক্স বা বড় প্লুরাল ইফিউশন নেই ।",Correct,"কোন ফোকাল কনসোলিডেশন , নিউমোথোরাক্স বা বড় প্লুরাল ইফিউশন নেই ।",,0,504
+3075,findings,4,mt,1,Bony structures are within normal limits.,হাড়ের কাঠামো স্বাভাবিক সীমার মধ্যে ।,Correct,হাড়ের কাঠামো স্বাভাবিক সীমার মধ্যে ।,,0,505
+3075,findings,5,mt,1,There is no free air under the diaphragm.,ডায়াফ্রাম এর নিচে কোন মুক্ত বাতাস নেই।,Correct,ডায়াফ্রাম এর নিচে কোন মুক্ত বাতাস নেই।,,0,506
+3075,findings,6,mt,1,There is a mild amount of XXXX seen in the transverse colon.,ক্রসভার্সাল কোলনে সামান্য পরিমাণে দেখা যায়।,Can't judge,ক্রসভার্সাল কোলনে সামান্য পরিমাণে দেখা যায়।,,0,507
+3075,impression,1,tm,1,No acute cardiopulmonary findings.,কোনো তীব্র কার্ডিওপালমোনারি ফাইন্ডিং নেই।,Correct,কোনো তীব্র কার্ডিওপালমোনারি ফাইন্ডিং নেই।,,0,508
+3614,findings,1,mt,1,AP and lateral views were obtained.,এপি এবং ল্যাটেরাল ভিউ পাওয়া গেছে।,Correct,এপি এবং ল্যাটেরাল ভিউ পাওয়া গেছে।,,0,509
+3614,findings,2,mt,1,Bibasilar atelectasis and small left-sided pleural effusion.,বাইবাসিলার অ্যাটেলেকটেসিস এবং ছোট বাম দিকের প্লুরাল ইফিউশন ।,Correct,বাইবাসিলার অ্যাটেলেকটেসিস এবং ছোট বাম দিকের প্লুরাল ইফিউশন ।,,0,510
+3614,findings,3,mt,1,Stable cardiomegaly.,স্থিতিশীল কার্ডিওমেগালি .,Correct,স্থিতিশীল কার্ডিওমেগালি .,,0,511
+3614,findings,4,tm,1,No pneumothorax.,নিউমোথোরাক্স নেই।,Correct,নিউমোথোরাক্স নেই।,,0,512
+3614,findings,5,mt,0,Mild pulmonary vascular congestion.,হালকা ফুসফুস ভাস্কুলার congestion।,Correct,হালকা ফুসফুস ভাস্কুলার congestion।,,0,513
+2756,findings,1,mt,1,Right lower lobe infiltrate.,ডান নীচে খণ্ড ইনফিলট্রেট .,Correct,ডান নীচে খণ্ড ইনফিলট্রেট .,,0,514
+2756,findings,2,tm,1,The trachea is midline.,শ্বাসনালী মধ্যরেখায় আছে।,Correct,শ্বাসনালী মধ্যরেখায় আছে।,,0,515
+2756,findings,3,mt,1,"Negative for pneumothorax, pleural effusion.","নিউমোথোরাক্স , প্লুরাল ইফিউশন এর কোন অস্তিত্ব নেই ।",Correct,"নিউমোথোরাক্স , প্লুরাল ইফিউশন এর কোন অস্তিত্ব নেই ।",,0,516
+2756,findings,4,tm,1,The heart size is normal.,হৃদপিণ্ডের আকার স্বাভাবিক।,Correct,হৃদপিণ্ডের আকার স্বাভাবিক।,,0,517
+2756,findings,5,mt,1,"There has been interval placement of a left chest XXXX , with its distal tip in the Left sided SVC","একটি বাম বুক এর অন্তর্বর্তীকালীন স্থানান্তর হয়েছে , যার ডাইস্টাল প্রান্তটি বাম পাশের SVC তে রয়েছে",Can't judge,"একটি বাম বুক এর অন্তর্বর্তীকালীন স্থানান্তর হয়েছে , যার ডাইস্টাল প্রান্তটি বাম পাশের SVC তে রয়েছে",,0,518
+2756,impression,2,mt,1,"Right lower lobe infiltrate, suggestive of pneumonia","ডান নীচে খণ্ড ইনফিলট্রেট , যা নিউমোনিয়া",Minor fix,"ডান নীচে খণ্ড ইনফিলট্রেট , যা নিউমোনিয়ার মত",,0,519
+484,findings,1,tm,1,The heart is normal in size.,হৃদপিণ্ডের আকার স্বাভাবিক।,Correct,হৃদপিণ্ডের আকার স্বাভাবিক।,,0,520
+484,findings,2,tm,1,The mediastinum is stable.,মিডিয়াস্টিনাম স্থিতিশীল।,Correct,মিডিয়াস্টিনাম স্থিতিশীল।,,0,521
+484,findings,3,mt,1,There is again significant thoracolumbar rotatory scoliosis.,আবারও উল্লেখযোগ্য থোরাকোলুমবার রোটারি স্কোলিওসিস আছে।,Correct,আবারও উল্লেখযোগ্য থোরাকোলুমবার রোটারি স্কোলিওসিস আছে।,,0,522
+484,findings,4,mt,1,The aorta is atherosclerotic.,অ্যাওর্টা এথেরোস্ক্লেরোটিক।,Correct,অ্যাওর্টা এথেরোস্ক্লেরোটিক।,,0,523
+484,findings,5,mt,1,The lungs are hypoinflated but clear.,ফুসফুস হাইপোইনফ্লেটেড কিন্তু পরিষ্কার।,Correct,ফুসফুস হাইপোইনফ্লেটেড কিন্তু পরিষ্কার।,,0,524
+484,impression,1,mt,1,Hypoinflation without acute disease.,হাইপোইনফ্লেশন তীব্র রোগ ছাড়াই।,Correct,হাইপোইনফ্লেশন তীব্র রোগ ছাড়াই।,,0,525
+2,findings,1,mt,1,Borderline cardiomegaly.,বর্ডারলাইন কার্ডিওমেগালি .,Correct,বর্ডারলাইন কার্ডিওমেগালি .,,0,526
+2,findings,2,mt,1,Midline sternotomy XXXX .,মিডলাইন স্টার্নোটমি .,Correct,মিডলাইন স্টার্নোটমি .,,0,527
+2,findings,3,mt,1,Enlarged pulmonary arteries.,প্রসারিত পালমোনারি আর্টারি .,Correct,প্রসারিত পালমোনারি আর্টারি .,,0,528
+2,findings,4,tm,1,Clear lungs.,ফুসফুস পরিষ্কার।,Correct,ফুসফুস পরিষ্কার।,,0,529
+2,findings,5,mt,1,Inferior XXXX XXXX XXXX .,নীচে ।,Correct,নীচে ।,,0,530
+2,impression,1,mt,1,No acute pulmonary findings.,কোনো তীব্র ফুসফুস পাওয়া যায়নি।,Correct,কোনো তীব্র ফুসফুস পাওয়া যায়নি।,,0,531
+3427,findings,1,mt,1,The cardiac silhouette and mediastinum size are within normal limits.,হৃদপিণ্ডের আকৃতি এবং মিডিয়াস্টিনাম আকার স্বাভাবিক সীমার মধ্যে ।,Correct,হৃদপিণ্ডের আকৃতি এবং মিডিয়াস্টিনাম আকার স্বাভাবিক সীমার মধ্যে ।,,0,532
+3427,findings,2,mt,1,There is no pulmonary edema.,কোন পালমোনারি ইডিমা নেই .,Correct,কোন পালমোনারি ইডিমা নেই .,,0,533
+3427,findings,3,tm,1,There is no focal consolidation.,কোনো ফোকাল কনসোলিডেশন নেই।,Correct,কোনো ফোকাল কনসোলিডেশন নেই।,,0,534
+3427,findings,4,mt,1,There are no XXXX of a large pleural effusion.,কোন বড় প্লুরাল ইফিউশন নেই .,Correct,কোন বড় প্লুরাল ইফিউশন নেই .,,0,535
+3427,findings,5,mt,1,There is no evidence of pneumothorax.,নিউমোথোরাক্স এর কোন প্রমাণ নেই।,Correct,নিউমোথোরাক্স এর কোন প্রমাণ নেই।,,0,536
+3427,impression,1,mt,1,There is no evidence of acute cardiopulmonary disease.,তীব্র কার্ডিওপালমোনারি রোগ এর কোন প্রমাণ নেই।,,তীব্র কার্ডিওপালমোনারি রোগ এর কোন প্রমাণ নেই।,,0,537
+3427,impression,2,mt,1,No radiographic evidence for active tuberculosis a .,সক্রিয় যক্ষ্মা সংক্রমণের কোন রেডিয়োগ্রাফিক প্রমাণ নেই .,Correct,সক্রিয় যক্ষ্মা সংক্রমণের কোন রেডিয়োগ্রাফিক প্রমাণ নেই .,,0,538
+3636,findings,1,mt,1,Normal cardiomediastinal silhouettes.,স্বাভাবিক কার্ডিওমিডিয়াস্টিনাল সিলুয়েট .,Correct,স্বাভাবিক কার্ডিওমিডিয়াস্টিনাল সিলুয়েট .,,0,539
+3636,findings,2,mt,1,Mild hyperexpansion of the lungs.,ফুসফুস এর হালকা হাইপার এক্সপেনশন।,Correct,ফুসফুস এর হালকা হাইপার এক্সপেনশন।,,0,540
+3636,findings,3,mt,1,Stable appearance of scarring at lung bases.,ফুসফুসের নিচের অংশ এ ক্ষতচিহ্ন এর স্থিতিশীল চেহারা।,Minor fix,ফুসফুসের বেসে স্থিতিশীল ক্ষতচিহ্ন দেখা যাচ্ছে।,,0,541
+3636,findings,4,mt,1,Prominent bilateral interstitial opacities are chronic in XXXX .,বিশিষ্ট দ্বিপাক্ষিক ইন্টারস্টিশিয়াল অপাসিটি দীর্ঘস্থায়ী হয় .,Minor fix,দীর্ঘস্থায়ী উভয়পার্শ্বীয় ইন্টারস্টিসিয়াল অপাসিটি।,,0,542
+3636,findings,5,mt,1,"No focal consolidation, pleural effusion, or pneumothorax.","কোন ফোকাল কনসোলিডেশন , প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই ।",Correct,"কোন ফোকাল কনসোলিডেশন , প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই ।",,0,543
+3636,findings,6,tm,1,No acute osseous abnormality.,কোনো তীব্র অস্থির অস্বাভাবিকতা নেই।,Correct,কোনো তীব্র অস্থির অস্বাভাবিকতা নেই।,,0,544
+3636,impression,1,mt,1,Chest radiograph.,বুক রেডিয়োগ্রাফ.,Correct,বুক রেডিয়োগ্রাফ.,,0,545
+3636,impression,2,mt,0,Stable emphysematous changes without acute cardiopulmonary abnormality.,স্থিতিশীল এমফাইসিমেটাস পরিবর্তন ছাড়া তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা .,Serious error,কোন তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা ছাড়া স্থিতিশীল এম্ফাইসেমটাস পরিবর্তন।,,0,546
+3966,findings,1,mt,1,Chest: The heart is normal size with normal appearance of the cardia mediastinal silhouette.,বুক: হৃদপিণ্ড এর আকার স্বাভাবিক এবং কার্ডিয়া মিডিয়াস্টিনাল সিলুয়েট এর স্বাভাবিক চেহারা রয়েছে।,Correct,বুক: হৃদপিণ্ড এর আকার স্বাভাবিক এবং কার্ডিয়া মিডিয়াস্টিনাল সিলুয়েট এর স্বাভাবিক চেহারা রয়েছে।,,0,547
+3966,findings,2,mt,1,"There is no focal airspace opacity, pleural effusion, or pneumothorax.","কোন ফোকাল এয়ারস্পেস অপাসিটি , প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই ।",Correct,"কোন ফোকাল এয়ারস্পেস অপাসিটি , প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই ।",,0,548
+3966,findings,3,mt,1,There are mild degenerative changes and thoracic spine.,হালকা ক্ষয়জনিত পরিবর্তন এবং বক্ষীয় মেরুদণ্ড আছে।,Can't judge,হালকা ক্ষয়জনিত পরিবর্তন এবং বক্ষীয় মেরুদণ্ড আছে।,,0,549
+3966,findings,4,mt,1,Right knee: There are severe tricompartmental degenerative changes with obliteration of the joint spaces.,ডান হাঁটুঃ যৌথ স্পেসের ক্ষয়ক্ষতি সহ গুরুতর ত্রিভুজীয় ক্ষয়জনিত পরিবর্তন রয়েছে।,Serious error,ডান হাটুতে গুরতর ট্রাইকম্পার্টমেন্টাল ক্ষয়জনিত পরিবর্তন এবং জয়েন্ট এর ও পরিবর্তন ঘটেছে।,,0,550
+3966,findings,5,mt,1,There is no fracture or dislocation.,ফ্র্যাকচার বা ডিসলোকেশন নেই।,Correct,ফ্র্যাকচার বা ডিসলোকেশন নেই।,,0,551
+3966,findings,6,mt,1,Left knee: There is joint space loss most prominent in the medial compartment.,বাম হাঁটুঃ মধ্যভাগের অংশে যৌথ স্পেস হ্রাস সবচেয়ে বেশি দেখা যায়।,Minor fix,বাম হাঁটুতে জয়েন্টস্পেস এর সংকোচন ঘটেছে বিশেষ করে মিডিয়াল কম্পার্টমেন্ট এ।,,0,552
+3966,findings,7,mt,1,The XXXX of lateral view and limits evaluation for an effusion or the patellofemoral joint space.,ল্যাটেরাল ভিউ এর এবং ইফিউশন বা প্যাটেলোফেমোরাল জয়েন্ট স্পেস জন্য সীমাবদ্ধতা মূল্যায়ন।,Can't judge,ল্যাটেরাল ভিউ এর এবং ইফিউশন বা প্যাটেলোফেমোরাল জয়েন্ট স্পেস জন্য সীমাবদ্ধতা মূল্যায়ন।,,0,553
+3966,findings,8,mt,1,There is no fracture or dislocation.,ফ্র্যাকচার বা ডিসলোকেশন নেই।,Correct,ফ্র্যাকচার বা ডিসলোকেশন নেই।,,0,554
+3966,impression,1,mt,1,Chest: No acute cardiopulmonary finding.,বুক: না তীব্র কার্ডিওপালমোনারি ফাইন্ডিং .,Minor fix,বুকে কোন তীব্র কার্ডিওপালমোনারি অস্বাভাবিকতা নাই।,,0,555
+3966,impression,2,mt,1,Right knee: Severe tricompartmental degenerative changes without fracture or dislocation.,ডান হাঁটুঃ ফ্র্যাকচার বা ডিসলোকেশন ছাড়া গুরুতর ত্রিভাগ ক্ষয়জনিত পরিবর্তন ।,Serious error,ডান হাঁটুতে গুরতর ট্রাইকম্পার্টমেন্টাল ক্ষয়জনিত পরিবর্তন কোন ভাংা বা ডিসলোকেশন ছাড়াই।,,0,556
+3966,impression,3,mt,1,Left knee: Severe medial compartment degenerative changes.,বাম হাঁটুঃ গুরুতর মিডিয়াল কম্পার্টমেন্ট ক্ষয়জনিত পরিবর্তন .,Correct,বাম হাঁটুঃ গুরুতর মিডিয়াল কম্পার্টমেন্ট ক্ষয়জনিত পরিবর্তন .,,0,557
+3311,findings,1,tm,1,The lungs are clear.,ফুসফুস পরিষ্কার।,Correct,ফুসফুস পরিষ্কার।,,0,558
+3311,findings,2,tm,1,There is no pleural effusion.,প্লুরাল ইফিউশন নেই।,Correct,প্লুরাল ইফিউশন নেই।,,0,559
+3311,findings,3,mt,1,The heart and mediastinum are normal as are the skeletal structures and soft tissues.,হৃদপিণ্ড এবং মিডিয়াস্টিনাম অস্থির কাঠামো এবং নরম টিস্যুগুলির মতোই স্বাভাবিক।,Correct,হৃদপিণ্ড এবং মিডিয়াস্টিনাম অস্থির কাঠামো এবং নরম টিস্যুগুলির মতোই স্বাভাবিক।,,0,560
+3311,impression,1,tm,1,No active disease.,কোনো সক্রিয় রোগ নেই।,Correct,কোনো সক্রিয় রোগ নেই।,,0,561
+1234,findings,1,mt,1,2 images.,২টি ছবি।,Correct,২টি ছবি।,,0,562
+1234,findings,2,mt,1,The cardiac silhouette is enlarged.,হৃদপিণ্ডের আকৃতি বড় হয়ে গেছে।,Correct,হৃদপিণ্ডের আকৃতি বড় হয়ে গেছে।,,0,563
+1234,findings,3,mt,1,Thoracic aortic atherosclerotic calcifications are present.,থোরাকিক আওর্টিক এথেরোস্ক্লেরোটিক ক্যালসিফিকেশন উপস্থিত থাকে।,Correct,থোরাকিক আওর্টিক এথেরোস্ক্লেরোটিক ক্যালসিফিকেশন উপস্থিত থাকে।,,0,564
+1234,findings,4,mt,1,There are finding status post sternotomy and CABG.,স্ট্যাটাস পোস্ট স্টার্নোটমি এবং CABG পাওয়া যায়।,Minor fix,স্টেরনোটমি এবং CABG  পরবর্তী অবস্থা।,,0,565
+1234,findings,5,mt,1,XXXX atelectasis or scar is noted within the left midlung.,অ্যাটেলেকটেসিস বা দাগ বাম ফুসফুসের মধ্যভাগ মধ্যে নোট করা হয়।,Minor fix,বাম ফুসফুসের মধ্যভাগে আ্যটেলেকটেসিস বা ক্ষত দেখা যায়।,,0,566
+1234,findings,6,mt,1,There is blunting of the left costophrenic XXXX .,বাম কোস্টোফ্রেনিকের ব্লান্টিং আছে .,Correct,বাম কোস্টোফ্রেনিকের ব্লান্টিং আছে .,,0,567
+1234,findings,7,tm,1,No pneumothorax.,নিউমোথোরাক্স নেই।,Correct,নিউমোথোরাক্স নেই।,,0,568
+1234,impression,2,mt,1,Cardiomegaly.,কার্ডিওমেগালি .,Correct,কার্ডিওমেগালি .,,0,569
+1234,impression,4,mt,1,Minimal left midlung atelectasis.,ন্যূনতম বাম ফুসফুসের মধ্যভাগ অ্যাটেলেকটেসিস ।,Minor fix,বাম ফুসফুসের মধ্যভাগে সামান্য আ্যটেলেকটেসিস।,,0,570
+1234,impression,6,mt,1,Blunting of left costophrenic XXXX .,বাম কোস্টোফ্রেনিকের ব্লান্টিং ।,Correct,বাম কোস্টোফ্রেনিকের ব্লান্টিং ।,,0,571
+1234,impression,7,mt,1,This could indicate a small amount of pleural fluid versus pleural-parenchymal scarring.,এটি একটি ছোট পরিমাণে প্লুরাল তরল বনাম প্লুরাল-প্যারেনকাইমাল ক্ষতচিহ্ন নির্দেশ করতে পারে।,Correct,এটি একটি ছোট পরিমাণে প্লুরাল তরল বনাম প্লুরাল-প্যারেনকাইমাল ক্ষতচিহ্ন নির্দেশ করতে পারে।,,0,572
+2147,findings,1,tm,1,Cardiac and mediastinal contours are within normal limits.,হৃদপিণ্ড ও মিডিয়াস্টিনামের কনট্যুর স্বাভাবিক সীমার মধ্যে।,Correct,হৃদপিণ্ড ও মিডিয়াস্টিনামের কনট্যুর স্বাভাবিক সীমার মধ্যে।,,0,573
+2147,findings,2,tm,1,The lungs are clear.,ফুসফুস পরিষ্কার।,Correct,ফুসফুস পরিষ্কার।,,0,574
+2147,findings,3,mt,1,Mild spondylosis.,হালকা স্পন্ডাইলোসিস .,Correct,হালকা স্পন্ডাইলোসিস .,,0,575
+2147,impression,1,tm,1,No acute findings.,কোনো তীব্র ফাইন্ডিং নেই।,Correct,কোনো তীব্র ফাইন্ডিং নেই।,,0,576
