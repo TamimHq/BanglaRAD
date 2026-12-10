@@ -34,6 +34,13 @@ CASES = [
     ("en", "Pneumothorax is not seen. Previously noted effusion has resolved.", set()),
     ("en", "The right-sided pneumothorax is no longer visualized.", set()),
     ("en", "Small pneumothorax is present. Cardiomegaly.", {"pneumothorax", "cardiomegaly"}),
+    # from the full-corpus disagreements (Kaggle, 10 Dec)
+    ("en", "No focal consolidation, suspicious pulmonary opacity, large pleural effusion, or "
+           "pneumothorax is identified.", set()),
+    ("en", "The lungs are grossly clear without focal pneumonic consolidation, large effusion or "
+           "pneumothorax.", set()),
+    ("en", "Considerations would include pericardial effusion or dilated cardiomyopathy.", set()),
+    ("en", "Interval resolution of left effusion.", set()),
     ("bn", "কোন প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই। হালকা কার্ডিওমেগালি।", {"cardiomegaly"}),
     ("bn", "হৃদপিণ্ড বড়, কোনো ইফিউশন নেই।", {"cardiomegaly"}),
     ("bn", "কার্ডিওমেগালি আছে এবং কোনো ইফিউশন নেই।", {"cardiomegaly"}),
@@ -50,6 +57,14 @@ CASES = [
     ("bn", "হৃদপিণ্ড সামান্য প্রসারিত হয়।", {"cardiomegaly"}),
     ("bn", "স্থিতিশীল emphysematous ফুসফুস পরিবর্তন।", {"emphysema"}),     # English left in Bengali
     ("bn", "অ্যাডেনোপ্যাথি বা ম্যাস বাদ দেওয়া হয় না।", {"nodule_mass"}),  # "not excluded" = possible
+    ("bn", "নিউমোথোরাক্স বা বড় প্লুরাল ইফিউশন এর কোন প্রমাণ নেই।", set()),      # বড় is not a verb
+    ("bn", "ফুসফুস ফোকাল এয়ারস্পেস ডিজিজ এর কোনো প্রমাণ ছাড়াই পরিষ্কার।", set()),  # "no evidence of X"
+    ("bn", "ফুসফুস স্বাভাবিকভাবে স্ফীত এবং ফোকাল এয়ারস্পেস ডিজিজ, প্লুরাল ইফিউশন বা "
+           "নিউমোথোরাক্সের কোনো প্রমাণ নেই।", set()),
+    ("bn", "ফুসফুস সামগ্রিকভাবে পরিষ্কার, ফোকাল নিউমোনিক কনসোলিডেশন, বড় ইফিউশন বা "
+           "নিউমোথোরাক্স ছাড়া।", set()),
+    ("bn", "কোন ফোকাল কনসোলিডেশন, বড় প্লুরাল ইফিউশন বা নিউমোথোরাক্স সনাক্ত করা হয়নি।", set()),
+    ("bn", "বাম ইফিউশন এর অন্তর্বর্তী রেজোলিউশন।", set()),
 ]
 
 

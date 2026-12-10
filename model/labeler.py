@@ -41,8 +41,8 @@ FINDINGS = {
         [r"কার্ডিওমেগালি", r"(হৃদপিণ্ড|হার্ট|কার্ডিয়াক)\S*(\s+\S+){0,3}?\s+(বড়|বর্ধিত|প্রসারিত)",
          r"(বড়|বর্ধিত|প্রসারিত)\s+(হৃদপিণ্ড|হার্ট)"]),
     "pleural_effusion": (
-        [r"effusion"],
-        [r"ইফিউশন", r"তরল জমা"]),
+        [r"(?<!pericardial )effusion"],
+        [r"(?<!পেরিকার্ডিয়াল )ইফিউশন", r"তরল জমা"]),
     "pneumothorax": (
         [r"pneumothora"],
         [r"নিউমোথোরা", r"ফুসফুসে বাতাস জমা"]),
@@ -91,11 +91,13 @@ EN_POSTNEG = re.compile(r"\b(is|are|was|were|has been|have been)?\s*(not|no long
                         r"demonstrated|noted|detected|apparent|definitely seen)\b|"
                         r"\b(has|have)\s+(resolved|cleared)\b|\bresolved\b|\bremoved\b")
 EN_BREAK = re.compile(r"\b(but|however|although|though|except|with the exception of)\b|;|"
-                      r",(?=\s*(there|which|with|and there|the|this|stable|mild|small|"
-                      r"moderate|large|left|right|bilateral)\b)")
+                      r",(?=\s*(there|which|and there)\b)")
 BN_BREAK = re.compile(r"কিন্তু|তবে|;|তবুও|এবং(?=\s*(?:কোন|কোনো|কোনও)\b)")
-BN_PREDICATE = re.compile(r"(আছে|রয়েছে|দেখা যাচ্ছে|দেখা যায়|স্বাভাবিক|বড়|প্রসারিত|পরিষ্কার|"
-                          r"স্থিতিশীল|উপস্থিত|লক্ষ্য করা)")
+BN_VERB = re.compile(r"(আছে|রয়েছে|দেখা যাচ্ছে|দেখা যায়|উপস্থিত|লক্ষ্য করা|পরিলক্ষিত|নোট করা)")
+# a comma ends a statement if the words just before it complete one
+BN_STATEMENT_END = re.compile(r"(আছে|রয়েছে|দেখা যাচ্ছে|দেখা যায়|স্বাভাবিক|বড়|প্রসারিত|পরিষ্কার|"
+                              r"স্থিতিশীল|উপস্থিত|অক্ষত|সীমার মধ্যে)\s*$")
+BN_GENITIVE = re.compile(r"(এর|\S+(র|ের))\s*$")
 SENT = re.compile(r"[.!?।]+(?:\s|$)")
 
 
@@ -129,7 +131,7 @@ def _clauses_bn(sentence):
         pieces = part.split(",")
         cur = pieces[0]
         for nxt in pieces[1:]:
-            if BN_PREDICATE.search(cur) or re.match(r"\s*(কোন|কোনো|কোনও)\b", nxt):
+            if BN_STATEMENT_END.search(cur) or re.match(r"\s*(কোন|কোনো|কোনও)\b", nxt):
                 out.append(cur)
                 cur = nxt
             else:
@@ -150,19 +152,23 @@ def _neg_scopes_bn(clause):
     for n in _neg_positions_bn(clause):
         # start at "কোন" only if a statement ends before it ("X দেখা যাচ্ছে কোন Y ছাড়া");
         # in "X এর কোন প্রমাণ নেই" X is negated too
-        without = clause[n:].startswith("ছাড়া")       # "X কোন Y ছাড়া" = X without Y
-        before = [a for a in anys if a < n and (without or BN_PREDICATE.search(clause[:a]))]
+        # start the scope at "কোন" when a statement ends before it ("X দেখা যাচ্ছে কোন Y ছাড়া")
+        # or it means "X without any Y" ("X কোন Y ছাড়া"); but "X এর কোন প্রমাণ নেই/ছাড়াই"
+        # ("no evidence OF X") negates X too
+        without = clause[n:].startswith("ছাড়া")
+        before = [a for a in anys if a < n and not BN_GENITIVE.search(clause[:a])
+                  and (without or BN_VERB.search(clause[:a]))]
         scopes.append((before[-1] if before else 0, n))
     return scopes
 
 
+BN_GONE = re.compile(r"রেজোলিউশন|সমাধান হয়েছে|নিরাময়|মিলিয়ে গেছে|দূর হয়েছে|অপসারিত")
+
+
 def _neg_positions_bn(clause):
-    """Character offsets where a negation word ends."""
-    pos = []
-    for m in re.finditer(r"[^\s,।.;:!?()\-]+", clause):
-        if is_bn_negation(m.group()):
-            pos.append(m.start())
-    return pos
+    """Character offsets of negation words (and 'resolved' words)."""
+    pos = [m.start() for m in re.finditer(r"[^\s,।.;:!?()\-]+", clause) if is_bn_negation(m.group())]
+    return sorted(pos + [m.start() for m in BN_GONE.finditer(clause)])
 
 
 def label(text, lang="en"):

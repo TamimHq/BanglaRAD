@@ -264,3 +264,17 @@ Both models mostly write normal reports and rarely state findings (recall
 0.09 / 0.02). With 98 studies the per-finding support is 1–14, so these are
 rough. The Bengali checkpoint is the noisy-selection one; retrain with
 `--smooth 3` before comparing.
+
+Disagreement review (`--show`, 10 Dec): most pneumothorax/effusion/airspace
+disagreements were labeler bugs, not translation errors: (1) an English rule
+breaking clauses at ", large/small ..." split negated lists ("No consolidation,
+large pleural effusion, or pneumothorax is identified" → present); (2) Bengali
+বড় ("large") treated as a verb, ending negation scope; (3) Bengali "X এর কোনো
+প্রমাণ ছাড়াই" not negating X; (4) Bengali comma splitting inside
+স্বাভাবিকভাবে; plus pericardial effusion counted as pleural, Bengali
+রেজোলিউশন not read as resolved. All fixed with regression tests; the scores
+above (MeSH, parallel, model clinical scores) must be re-run. Some remaining
+disagreements are true translation errors (e.g. "ক্রাউডিং ছাড়া কনসোলিডেশন,
+প্লুরাল ইফিউশন বা নিউমোথোরাক্স": no verb, reads as present). By design,
+uncertain mentions ("may represent edema", "cannot exclude") count as present,
+which MeSH indexing does not tag.
