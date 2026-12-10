@@ -1,0 +1,66 @@
+[setup] bn | device cuda | out /kaggle/working/runs/bn_base
+[data] train: 2029/2239 accepted Bengali reports
+[data] val: 278/320 accepted Bengali reports
+[data] test: 98 reports with clinician-verified references
+[data] train/val/test = 2029/278/98 | vocab 842 (min freq 3) | words per report: median 29, 2.9% longer than 60
+[images] using cache /kaggle/working/iu_xray_processed/images_256.npz
+[images] 2405 studies ready in 0s
+[model] densenet121 + 3-layer Transformer decoder, 20.6M parameters
+[epoch  1] loss 5.890 | val BLEU-4 0.027 CIDEr 0.149 ROUGE-L 0.269 | 2 different reports, top one 66% | clinical F1 0.000 | CIDEr avg 0.149 | 29s
+[epoch  2] loss 3.308 | val BLEU-4 0.028 CIDEr 0.359 ROUGE-L 0.279 | 1 different reports, top one 100% | clinical F1 0.000 | CIDEr avg 0.254 | 28s
+[epoch  3] loss 2.848 | val BLEU-4 0.032 CIDEr 0.363 ROUGE-L 0.283 | 4 different reports, top one 97% | clinical F1 0.000 | CIDEr avg 0.290 | 28s
+[epoch  4] loss 2.628 | val BLEU-4 0.122 CIDEr 0.397 ROUGE-L 0.345 | 39 different reports, top one 19% | clinical F1 0.008 | CIDEr avg 0.373 | 29s
+[epoch  5] loss 2.455 | val BLEU-4 0.053 CIDEr 0.429 ROUGE-L 0.294 | 22 different reports, top one 70% | clinical F1 0.008 | CIDEr avg 0.396 | 29s  * best
+[epoch  6] loss 2.313 | val BLEU-4 0.095 CIDEr 0.480 ROUGE-L 0.326 | 38 different reports, top one 38% | clinical F1 0.016 | CIDEr avg 0.436 | 30s  * best
+[epoch  7] loss 2.184 | val BLEU-4 0.088 CIDEr 0.371 ROUGE-L 0.317 | 49 different reports, top one 34% | clinical F1 0.039 | CIDEr avg 0.427 | 30s
+[epoch  8] loss 2.062 | val BLEU-4 0.092 CIDEr 0.429 ROUGE-L 0.321 | 95 different reports, top one 30% | clinical F1 0.074 | CIDEr avg 0.427 | 30s
+[epoch  9] loss 1.953 | val BLEU-4 0.088 CIDEr 0.389 ROUGE-L 0.320 | 72 different reports, top one 23% | clinical F1 0.102 | CIDEr avg 0.396 | 30s
+[epoch 10] loss 1.847 | val BLEU-4 0.097 CIDEr 0.524 ROUGE-L 0.320 | 79 different reports, top one 35% | clinical F1 0.094 | CIDEr avg 0.447 | 31s  * best
+[epoch 11] loss 1.756 | val BLEU-4 0.115 CIDEr 0.533 ROUGE-L 0.337 | 95 different reports, top one 17% | clinical F1 0.116 | CIDEr avg 0.482 | 31s  * best
+[epoch 12] loss 1.670 | val BLEU-4 0.120 CIDEr 0.425 ROUGE-L 0.332 | 121 different reports, top one 9% | clinical F1 0.135 | CIDEr avg 0.494 | 33s  * best
+[epoch 13] loss 1.597 | val BLEU-4 0.122 CIDEr 0.535 ROUGE-L 0.332 | 97 different reports, top one 17% | clinical F1 0.109 | CIDEr avg 0.498 | 31s  * best
+[epoch 14] loss 1.532 | val BLEU-4 0.099 CIDEr 0.266 ROUGE-L 0.306 | 116 different reports, top one 8% | clinical F1 0.088 | CIDEr avg 0.409 | 31s
+[epoch 15] loss 1.469 | val BLEU-4 0.115 CIDEr 0.435 ROUGE-L 0.330 | 117 different reports, top one 11% | clinical F1 0.062 | CIDEr avg 0.412 | 31s
+[epoch 16] loss 1.414 | val BLEU-4 0.109 CIDEr 0.343 ROUGE-L 0.324 | 124 different reports, top one 8% | clinical F1 0.144 | CIDEr avg 0.348 | 30s
+[epoch 17] loss 1.371 | val BLEU-4 0.116 CIDEr 0.545 ROUGE-L 0.337 | 119 different reports, top one 14% | clinical F1 0.096 | CIDEr avg 0.441 | 31s
+[epoch 18] loss 1.334 | val BLEU-4 0.131 CIDEr 0.568 ROUGE-L 0.338 | 146 different reports, top one 11% | clinical F1 0.131 | CIDEr avg 0.485 | 31s
+[epoch 19] loss 1.300 | val BLEU-4 0.119 CIDEr 0.412 ROUGE-L 0.327 | 145 different reports, top one 14% | clinical F1 0.121 | CIDEr avg 0.508 | 31s  * best
+[epoch 20] loss 1.270 | val BLEU-4 0.116 CIDEr 0.412 ROUGE-L 0.325 | 149 different reports, top one 8% | clinical F1 0.149 | CIDEr avg 0.464 | 31s
+[epoch 21] loss 1.246 | val BLEU-4 0.106 CIDEr 0.311 ROUGE-L 0.323 | 149 different reports, top one 12% | clinical F1 0.125 | CIDEr avg 0.378 | 32s
+[epoch 22] loss 1.226 | val BLEU-4 0.117 CIDEr 0.448 ROUGE-L 0.332 | 164 different reports, top one 11% | clinical F1 0.121 | CIDEr avg 0.390 | 31s
+[epoch 23] loss 1.208 | val BLEU-4 0.118 CIDEr 0.441 ROUGE-L 0.337 | 165 different reports, top one 11% | clinical F1 0.139 | CIDEr avg 0.400 | 32s
+[epoch 24] loss 1.193 | val BLEU-4 0.109 CIDEr 0.272 ROUGE-L 0.314 | 164 different reports, top one 7% | clinical F1 0.107 | CIDEr avg 0.387 | 31s
+[epoch 25] loss 1.180 | val BLEU-4 0.107 CIDEr 0.343 ROUGE-L 0.325 | 167 different reports, top one 9% | clinical F1 0.128 | CIDEr avg 0.352 | 31s
+[epoch 26] loss 1.169 | val BLEU-4 0.116 CIDEr 0.362 ROUGE-L 0.327 | 170 different reports, top one 6% | clinical F1 0.091 | CIDEr avg 0.326 | 31s
+[epoch 27] loss 1.160 | val BLEU-4 0.114 CIDEr 0.361 ROUGE-L 0.325 | 152 different reports, top one 11% | clinical F1 0.090 | CIDEr avg 0.355 | 31s
+[epoch 28] loss 1.152 | val BLEU-4 0.111 CIDEr 0.387 ROUGE-L 0.328 | 159 different reports, top one 10% | clinical F1 0.110 | CIDEr avg 0.370 | 32s
+[epoch 29] loss 1.146 | val BLEU-4 0.112 CIDEr 0.364 ROUGE-L 0.323 | 147 different reports, top one 10% | clinical F1 0.092 | CIDEr avg 0.370 | 32s
+[stop] no better val CIDEr for 10 epochs
+[val] beam 3: BLEU-1 0.370  BLEU-2 0.246  BLEU-3 0.171  BLEU-4 0.129  ROUGE-L 0.329
+[test] beam 3: BLEU-1 0.430  BLEU-2 0.301  BLEU-3 0.223  BLEU-4 0.180  ROUGE-L 0.369
+[test] 55 different reports for 98 studies; most common (17%): উভয় পাশের ফুসফুস পরিষ্কার । বিশেষত ফোকাল কনসোলিডেশন নিউমোথোরাক্স বা প্লুরাল ইফিউশনের কোনো প্রমাণ নেই । কার্ডিওমিডিয়াস্টিনাল সিলুয়েট স্বাভাবিক । বক্
+[test] clinical: micro P/R/F1 0.000/0.000/0.000 | macro F1 0.000 | abnormal-vs-normal F1 0.407
+         degenerative_spine   support  13  P 0.00  R 0.00  F1 0.00
+         cardiomegaly         support  11  P 0.00  R 0.00  F1 0.00
+         emphysema            support   7  P 0.00  R 0.00  F1 0.00
+         airspace_disease     support   6  P 0.00  R 0.00  F1 0.00
+         calcification        support   6  P 0.00  R 0.00  F1 0.00
+         pleural_effusion     support   4  P 0.00  R 0.00  F1 0.00
+
+  uid 2
+  REF: বর্ডারলাইন কার্ডিওমেগালি । মিডলাইন স্টার্নোটমি । প্রসারিত পালমোনারি আর্টারি । ফুসফুস পরিষ্কার । নীচে ।
+  GEN: কার্ডিওমিডিয়াস্টিনাল সিলুয়েট ও পালমোনারি ভাস্কুলেচার স্বাভাবিক সীমার মধ্যে । নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই । কনসোলিডেশনের কোনো ফোকাল এলাকা নেই । কোলেসিস্টেকটমি ক্লিপ উপস্থিত ।
+
+  uid 70
+  REF: পুরাতন গ্রানুলোম্যাটাস ডিজিজ এর ধারাবাহিকতা । ফুসফুস ফোকাল এয়ারস্পেস ডিজিজ ছাড়া পরিষ্কার । প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই । হৃদপিণ্ড ও মিডিয়াস্টিনামের আকার ও কনট্যুর স্বাভাবিক ।
+  GEN: হৃদপিণ্ড এবং ফুসফুস এর মধ্যে রয়েছে । উভয় ফুসফুস পরিষ্কার ও প্রসারিত । হৃদপিণ্ড ও মিডিয়াস্টিনাম স্বাভাবিক ।
+
+  uid 126
+  REF: বাম নিচের খন্ডে অস্পষ্ট অপাসিটি বৃদ্ধি পরিলক্ষিত হয় । এর প্রশ্ন হতে পারে নিউমোনিয়া বিকাশ বা সমাধান । ফুসফুস অন্যথায় পরিষ্কার । প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই । হৃদপিণ্ড এবং মিডিয়াস্টিনাম স্থিতিশীল স্বাভাবিক আকার হৃদপিণ্ড । এথেরোস্ক্লেরোটিক ভাস্কুলার রোগ । বক্ষীয় মেরুদণ্ডে ক্ষয়জনিত পরিবর্তন ।
+  GEN: হৃদপিণ্ডের আকার ও পালমোনারি ভাস্কুলারিটি স্বাভাবিক সীমার মধ্যে । ফুসফুসে কোনো ফোকাল এয়ারস্পেস ডিজিজ নেই । প্লুরাল ইফিউশন বা নিউমোথোরাক্স দেখা যায়নি । ভাস্কুলার ক্যালসিফিকেশন লক্ষ্য করা হয় ।
+
+  uid 223
+  REF: হৃদপিণ্ড আকার স্বাভাবিক সীমার মধ্যে স্থিতিশীল মিডিয়াস্টিনাল এবং হাইলার কনট্যুর । কোনো ফোকাল অ্যালভিওলার কনসোলিডেশন বা নিশ্চিত প্লুরাল ইফিউশন দেখা যায়নি । ব্রংকভাস্কুলার ক্রাউডিং কোন পালমোনারি ইডিমা নাই ।
+  GEN: হৃদপিণ্ডের আকার স্বাভাবিক সীমার মধ্যে । কোনো ফোকাল অ্যালভিওলার কনসোলিডেশন বা নিশ্চিত প্লুরাল ইফিউশন দেখা যায়নি । পালমোনারি ইডিমার কোনো সাধারণ ফাইন্ডিং নেই । নিউমোথোরাক্স নেই ।
+
+[saved] /kaggle/working/runs/bn_base/metrics.json, test_predictions.csv, best.pt (epoch 19)

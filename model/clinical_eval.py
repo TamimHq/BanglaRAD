@@ -19,6 +19,7 @@ recall, F1 of "present"; plus micro/macro averages and normal-vs-abnormal.
 import argparse
 import json
 import os
+import random
 import sys
 
 import pandas as pd
@@ -103,6 +104,54 @@ def compare(ref_sets, hyp_sets):
     return per, summary
 
 
+def micro_f1(ref_sets, hyp_sets):
+    tp = sum(len(r & h) for r, h in zip(ref_sets, hyp_sets))
+    fp = sum(len(h - r) for r, h in zip(ref_sets, hyp_sets))
+    fn = sum(len(r - h) for r, h in zip(ref_sets, hyp_sets))
+    return prf(tp, fp, fn)[2]
+
+
+def abnormal_f1(ref_sets, hyp_sets):
+    r = [bool(x) for x in ref_sets]
+    h = [bool(x) for x in hyp_sets]
+    return prf(sum(a and b for a, b in zip(r, h)), sum(not a and b for a, b in zip(r, h)),
+               sum(a and not b for a, b in zip(r, h)))[2]
+
+
+def bootstrap_ci(ref_sets, hyp_sets, n=2000, seed=0):
+    """95% intervals for micro F1 and abnormal F1, resampling studies."""
+    rng = random.Random(seed)
+    k = len(ref_sets)
+    mi, ab = [], []
+    for _ in range(n):
+        idx = [rng.randrange(k) for _ in range(k)]
+        r = [ref_sets[i] for i in idx]
+        h = [hyp_sets[i] for i in idx]
+        mi.append(micro_f1(r, h))
+        ab.append(abnormal_f1(r, h))
+    q = lambda v: (sorted(v)[int(0.025 * n)], sorted(v)[int(0.975 * n) - 1])  # noqa: E731
+    return {"micro_f1_ci": q(mi), "abnormal_f1_ci": q(ab)}
+
+
+def paired_bootstrap(ref_sets, hyp_a, hyp_b, n=2000, seed=0):
+    """B minus A on the same studies: mean difference, 95% interval, and the
+    share of resamples where B is not better (a one-sided p-value)."""
+    rng = random.Random(seed)
+    k = len(ref_sets)
+    out = {}
+    for name, fn in (("micro_f1", micro_f1), ("abnormal_f1", abnormal_f1)):
+        d = []
+        for _ in range(n):
+            idx = [rng.randrange(k) for _ in range(k)]
+            r = [ref_sets[i] for i in idx]
+            d.append(fn(r, [hyp_b[i] for i in idx]) - fn(r, [hyp_a[i] for i in idx]))
+        d.sort()
+        out[name] = {"diff": fn(ref_sets, hyp_b) - fn(ref_sets, hyp_a),
+                     "ci": (d[int(0.025 * n)], d[int(0.975 * n) - 1]),
+                     "p_not_better": sum(x <= 0 for x in d) / n}
+    return out
+
+
 def show(per, summary, title):
     print(f"\n{title}")
     print(f"  {'finding':20s} {'support':>7s} {'pred':>5s} {'prec':>6s} {'recall':>6s} {'F1':>6s}")
@@ -121,6 +170,8 @@ def main():
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--pred", help="predictions CSV with 'reference' and 'generated' columns")
     ap.add_argument("--lang", choices=["en", "bn"], default="en")
+    ap.add_argument("--pred-b", help="second predictions CSV (same studies): paired comparison, "
+                                     "B minus A (e.g. A = baseline, B = finding head)")
     ap.add_argument("--only-uids", help="CSV with a uid column (e.g. gold_test.csv): score only "
                                         "these studies (gold_usable == 1 if that column exists), "
                                         "so English and Bengali models are compared on the same 98")
@@ -144,8 +195,21 @@ def main():
         ref = [label(t, a.lang) for t in d["reference"]]
         hyp = [label(t, a.lang) for t in d["generated"]]
         per, s = compare(ref, hyp)
+        s.update(bootstrap_ci(ref, hyp))
         show(per, s, f"Clinical efficacy: {os.path.basename(a.pred)} ({a.lang})")
+        print(f"  95% CI: micro F1 {s['micro_f1_ci'][0]:.3f}-{s['micro_f1_ci'][1]:.3f} | "
+              f"abnormal F1 {s['abnormal_f1_ci'][0]:.3f}-{s['abnormal_f1_ci'][1]:.3f}")
         results["pred"] = {"summary": s, "per_finding": per.to_dict("records")}
+        if a.pred_b:
+            b = pd.read_csv(a.pred_b, keep_default_na=False)
+            b = b.set_index("uid").loc[d["uid"]]          # same studies, same order
+            hyp_b = [label(t, a.lang) for t in b["generated"]]
+            pb = paired_bootstrap(ref, hyp, hyp_b)
+            print(f"\nPaired comparison, B = {a.pred_b} minus A = {a.pred} (same {len(ref)} studies):")
+            for k, v in pb.items():
+                print(f"  {k:12s} diff {v['diff']:+.3f}  95% CI {v['ci'][0]:+.3f} to {v['ci'][1]:+.3f}  "
+                      f"P(B not better) {v['p_not_better']:.3f}")
+            results["paired"] = pb
 
     if a.check_mesh:
         d = pd.read_csv(a.check_mesh, keep_default_na=False)

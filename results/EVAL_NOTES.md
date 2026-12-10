@@ -295,3 +295,30 @@ on comma-free cleaned text (model output format): 362/362 gold pairs.
 Model clinical scores on the 98 gold studies (re-run, little change):
 English micro F1 0.138, abnormal F1 0.509; Bengali (epoch-6 checkpoint) micro
 F1 0.030, abnormal F1 0.047.
+
+
+## Stage A/B experiment, run 1: baseline vs finding head (11 Dec 2026)
+
+One seed (42), all four settings; logs in `results/stage_ab_run1/`. Clinical
+scores on the 98 gold studies.
+
+| Run | Best epoch | BLEU-4 | CIDEr | Clinical P / R / F1 | Abnormal F1 | Different reports |
+|---|---|---|---|---|---|---|
+| en_base | 14 | 0.120 (640) | 0.408 | 0.294 / 0.078 / 0.123 | 0.415 | 152 / 640 |
+| en_head | 5 | 0.150 (640) | 0.427 | 0.500 / 0.062 / 0.111 | 0.333 | 8 / 640 |
+| bn_base | 19 | 0.180 (98) | 0.853 | 0.000 / 0.000 / 0.000 | 0.407 | 55 / 98 |
+| **bn_head** | 18 | 0.140 (98) | 0.619 | **0.550 / 0.175 / 0.265** | **0.517** | 27 / 98 |
+
+- Bengali: the finding head took clinical F1 from 0 to 0.265; the model now
+  states findings (cardiomegaly P 1.00 R 0.27; degenerative spine P 0.67 R 0.31)
+  at some cost in BLEU-4. One seed, 98 studies: needs seeds and intervals.
+- English + head failed through selection, not training: CIDEr-based selection
+  kept epoch 5 (8 different reports); its validation clinical F1 later reached
+  0.226 (epoch 13), above the baseline's best (0.211), but patience stopped the
+  run at epoch 15. The finding loss slows early training and CIDEr does not
+  reward correct findings.
+- Fixes for run 2: select on CIDEr + clinical F1 (`--select combined`), no
+  epoch before 10 (`--min-epochs 10`); 3 seeds; bootstrap 95% intervals and a
+  paired head-vs-baseline bootstrap on the same studies.
+- en_base BLEU-4 (0.120) is below the earlier single run (0.150): run-to-run and
+  selection variance, another reason for several seeds.

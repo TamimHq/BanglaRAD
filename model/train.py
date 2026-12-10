@@ -66,14 +66,15 @@ def parse():
     ap.add_argument("--epochs", type=int, default=40)
     ap.add_argument("--patience", type=int, default=10,
                     help="stop after this many epochs without a better validation score")
-    ap.add_argument("--select", default="CIDEr", choices=["CIDEr", "BLEU-4"],
-                    help="validation score that picks the best epoch. CIDEr: BLEU-4 rewards the "
-                         "generic all-normal report on IU X-ray (run 1 kept epoch 1 that way)")
+    ap.add_argument("--select", default="combined", choices=["combined", "CIDEr", "clinical", "BLEU-4"],
+                    help="validation score that picks the best epoch. combined = CIDEr + clinical F1. "
+                         "BLEU-4 rewards the all-normal report (Stage A run 1 kept epoch 1); CIDEr "
+                         "alone ignores whether findings are right (finding-head run kept epoch 5)")
     ap.add_argument("--smooth", type=int, default=3,
                     help="judge an epoch by the mean of its validation score and the previous "
                          "smooth-1 epochs, so one noisy spike can't win (Bengali run 1 kept "
                          "epoch 6 that way)")
-    ap.add_argument("--min-epochs", type=int, default=5,
+    ap.add_argument("--min-epochs", type=int, default=10,
                     help="earlier epochs can't be chosen as best (they write near-identical reports)")
     ap.add_argument("--image-cache", default=None,
                     help="resized-image cache (.npz); default: next to the manifest. Reused if the "
@@ -267,6 +268,8 @@ def main():
         div = diversity(hyps)
         secs = time.time() - t0
         mark = ""
+        s["clinical"] = vce["micro_f1"]
+        s["combined"] = s["CIDEr"] + vce["micro_f1"]
         history.append(s[a.select])
         score = float(np.mean(history[-a.smooth:]))
         if ep >= a.min_epochs and score > best:

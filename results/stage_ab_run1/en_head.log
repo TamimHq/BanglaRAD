@@ -1,0 +1,51 @@
+[setup] en | device cuda | out /kaggle/working/runs/en_head
+[data] train/val/test = 2239/320/640 | vocab 766 (min freq 3) | words per report: median 33, 6.3% longer than 60
+[images] using cache /kaggle/working/iu_xray_processed/images_256.npz
+[images] 3199 studies ready in 0s
+[findings] training positives: cardiomegaly 139, pleural_effusion 55, pneumothorax 10, airspace_disease 80, lung_opacity 286, atelectasis 151, nodule_mass 71, granuloma 245, edema 11, emphysema 158, degenerative_spine 363, scoliosis 37, fracture 69, calcification 318
+[model] densenet121 + 3-layer Transformer decoder, 20.6M parameters
+[epoch  1] loss 6.874 | val BLEU-4 0.027 CIDEr 0.080 ROUGE-L 0.303 | 5 different reports, top one 67% | clinical F1 0.000 | CIDEr avg 0.080 | 34s
+[epoch  2] loss 4.062 | val BLEU-4 0.062 CIDEr 0.339 ROUGE-L 0.302 | 1 different reports, top one 100% | clinical F1 0.000 | CIDEr avg 0.209 | 32s
+[epoch  3] loss 3.475 | val BLEU-4 0.064 CIDEr 0.374 ROUGE-L 0.294 | 4 different reports, top one 48% | clinical F1 0.000 | CIDEr avg 0.264 | 33s
+[epoch  4] loss 3.188 | val BLEU-4 0.064 CIDEr 0.369 ROUGE-L 0.301 | 3 different reports, top one 83% | clinical F1 0.000 | CIDEr avg 0.361 | 32s
+[epoch  5] loss 2.985 | val BLEU-4 0.142 CIDEr 0.314 ROUGE-L 0.361 | 12 different reports, top one 57% | clinical F1 0.000 | CIDEr avg 0.353 | 37s  * best
+[epoch  6] loss 2.806 | val BLEU-4 0.085 CIDEr 0.323 ROUGE-L 0.314 | 11 different reports, top one 52% | clinical F1 0.007 | CIDEr avg 0.335 | 34s
+[epoch  7] loss 2.635 | val BLEU-4 0.126 CIDEr 0.302 ROUGE-L 0.350 | 33 different reports, top one 45% | clinical F1 0.050 | CIDEr avg 0.313 | 36s
+[epoch  8] loss 2.492 | val BLEU-4 0.126 CIDEr 0.313 ROUGE-L 0.330 | 32 different reports, top one 20% | clinical F1 0.044 | CIDEr avg 0.313 | 36s
+[epoch  9] loss 2.397 | val BLEU-4 0.065 CIDEr 0.312 ROUGE-L 0.302 | 9 different reports, top one 92% | clinical F1 0.045 | CIDEr avg 0.309 | 35s
+[epoch 10] loss 2.274 | val BLEU-4 0.082 CIDEr 0.336 ROUGE-L 0.316 | 36 different reports, top one 78% | clinical F1 0.107 | CIDEr avg 0.320 | 35s
+[epoch 11] loss 2.180 | val BLEU-4 0.118 CIDEr 0.179 ROUGE-L 0.328 | 89 different reports, top one 13% | clinical F1 0.166 | CIDEr avg 0.276 | 40s
+[epoch 12] loss 2.087 | val BLEU-4 0.118 CIDEr 0.290 ROUGE-L 0.334 | 72 different reports, top one 34% | clinical F1 0.163 | CIDEr avg 0.269 | 38s
+[epoch 13] loss 1.979 | val BLEU-4 0.143 CIDEr 0.295 ROUGE-L 0.349 | 66 different reports, top one 53% | clinical F1 0.226 | CIDEr avg 0.255 | 38s
+[epoch 14] loss 1.904 | val BLEU-4 0.098 CIDEr 0.316 ROUGE-L 0.320 | 53 different reports, top one 42% | clinical F1 0.104 | CIDEr avg 0.300 | 37s
+[epoch 15] loss 1.818 | val BLEU-4 0.111 CIDEr 0.239 ROUGE-L 0.332 | 80 different reports, top one 18% | clinical F1 0.180 | CIDEr avg 0.283 | 37s
+[stop] no better val CIDEr for 10 epochs
+[val] beam 3: BLEU-1 0.464  BLEU-2 0.287  BLEU-3 0.196  BLEU-4 0.140  METEOR 0.195  ROUGE-L 0.359
+[test] beam 3: BLEU-1 0.452  BLEU-2 0.286  BLEU-3 0.203  BLEU-4 0.150  METEOR 0.192  ROUGE-L 0.355
+[test] findings mentioned (generated/reference): cardiomegaly 0/36 granuloma 0/69 atelectasis 0/33 nodule 0/40 degenerative 55/81 emphysema 0/18 scoliosis 0/13 calcified 0/67
+[test] 8 different reports for 640 studies; most common (63%): the cardiomediastinal silhouette and pulmonary vasculature are within normal limits in size . the lungs are clear of focal airspace disease pneumothor
+[test] clinical: micro P/R/F1 0.382/0.035/0.064 | macro F1 0.019 | abnormal-vs-normal F1 0.232
+         degenerative_spine   support 106  P 0.38  R 0.20  F1 0.26
+         lung_opacity         support  98  P 0.00  R 0.00  F1 0.00
+         calcification        support  89  P 0.00  R 0.00  F1 0.00
+         granuloma            support  69  P 0.00  R 0.00  F1 0.00
+         cardiomegaly         support  57  P 0.00  R 0.00  F1 0.00
+         emphysema            support  45  P 0.00  R 0.00  F1 0.00
+
+  uid 2
+  REF: borderline cardiomegaly . midline sternotomy . enlarged pulmonary arteries . clear lungs . inferior .
+  GEN: the cardiomediastinal silhouette and pulmonary vasculature are within normal limits in size . the lungs are clear of focal airspace disease pneumothorax or pleural effusion . there are no acute bony findings .
+
+  uid 4
+  REF: there are diffuse bilateral interstitial and alveolar opacities consistent with chronic obstructive lung disease and bullous emphysema . there are irregular opacities in the left lung apex that could represent a cavitary lesion in the left lung apex . there are streaky opacities in the right upper lobe scarring . the cardiomediastinal silhouette is normal in size and contour . there is no pneumothorax or large pleural effusion .
+  GEN: the heart size and pulmonary vascularity appear within normal limits . the lungs are free of focal airspace disease . no pleural effusion or pneumothorax is seen .
+
+  uid 8
+  REF: the heart pulmonary and mediastinum are within normal limits . there is no pleural effusion or pneumothorax . there is no focal air space opacity to suggest a pneumonia . there is an interim cervical spinal fusion partly evaluated .
+  GEN: the cardiomediastinal silhouette and pulmonary vasculature are within normal limits in size . the lungs are clear of focal airspace disease pneumothorax or pleural effusion . there are no acute bony findings .
+
+  uid 10
+  REF: the cardiomediastinal silhouette is within normal limits for size and contour . the lungs are normally inflated without evidence of focal airspace disease pleural effusion or pneumothorax . stable calcified granuloma within the right upper lung . no acute bone abnormality .
+  GEN: the cardiomediastinal silhouette and pulmonary vasculature are within normal limits in size . the lungs are clear of focal airspace disease pneumothorax or pleural effusion . there are no acute bony findings .
+
+[saved] /kaggle/working/runs/en_head/metrics.json, test_predictions.csv, best.pt (epoch 5)
