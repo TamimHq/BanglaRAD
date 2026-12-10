@@ -24,7 +24,7 @@ import sys
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from labeler import FINDINGS, label  # noqa: E402
+from labeler import FINDINGS, SENT, label  # noqa: E402
 
 MESH = {
     "cardiomegaly": ["cardiomegaly"],
@@ -42,6 +42,32 @@ MESH = {
     "fracture": ["fracture"],
     "calcification": ["calcinosis", "calcified"],
 }
+
+
+def sentences_with(text, finding, lang):
+    """Sentences of a report that mention the finding (present or negated)."""
+    return [x.strip() for x in SENT.split(str(text)) if finding in mentioned_any(x, lang)]
+
+
+def mentioned_any(text, lang):
+    from labeler import mentioned
+    return mentioned(text, lang)
+
+
+def show_disagreements(uids, a_texts, a_sets, a_lang, b_texts, b_sets, b_lang, findings, n,
+                       a_name, b_name):
+    """Print up to n studies per finding where the two label sets disagree."""
+    for f in findings:
+        rows = [i for i in range(len(uids)) if (f in a_sets[i]) != (f in b_sets[i])]
+        print(f"\n--- {f}: {len(rows)} disagreements (showing {min(n, len(rows))}) ---")
+        for i in rows[:n]:
+            say = lambda s: "present" if f in s else "absent"  # noqa: E731
+            print(f"  uid {uids[i]}: {a_name} {say(a_sets[i])}, {b_name} {say(b_sets[i])}")
+            for t in sentences_with(a_texts[i], f, a_lang)[:3]:
+                print(f"     {a_name}: {t}")
+            if b_texts is not None:
+                for t in sentences_with(b_texts[i], f, b_lang)[:3]:
+                    print(f"     {b_name}: {t}")
 
 
 def prf(tp, fp, fn):
@@ -101,6 +127,9 @@ def main():
     ap.add_argument("--check-mesh", help="manifest.csv: English labeler vs MeSH tags")
     ap.add_argument("--check-parallel", help="manifest_bn.csv: Bengali vs English labeler")
     ap.add_argument("--out", default=None, help="write the scores as JSON here")
+    ap.add_argument("--show", default="", help="comma-separated findings: print studies where the "
+                                               "two label sets disagree, with the sentences")
+    ap.add_argument("--n", type=int, default=8, help="how many to print per finding (--show)")
     a, _ = ap.parse_known_args()
     results = {}
 
@@ -125,6 +154,9 @@ def main():
         truth = [{f for f, keys in MESH.items() if any(k in m for k in keys)} for m in mesh]
         got = [label(t, "en") for t in text]
         per, s = compare(truth, got)
+        if a.show:
+            show_disagreements(d["uid"].tolist(), text.tolist(), got, "en", None, truth, "en",
+                               a.show.split(","), a.n, "labeler", "MeSH")
         show(per, s, "English labeler vs MeSH tags (findings + impression)")
         results["mesh"] = {"summary": s, "per_finding": per.to_dict("records")}
 
@@ -136,6 +168,10 @@ def main():
             en = [label(t, "en") for t in part["findings"]]
             bn = [label(t, "bn") for t in part["findings_bn"]]
             per, s = compare(en, bn)
+            if a.show and name == "all":
+                show_disagreements(part["uid"].tolist(), part["findings"].tolist(), en, "en",
+                                   part["findings_bn"].tolist(), bn, "bn", a.show.split(","), a.n,
+                                   "EN", "BN")
             show(per, s, f"Bengali labeler (Bengali text) vs English labeler (English text): "
                          f"{name} reports")
             results[f"parallel_{name}"] = {"summary": s, "per_finding": per.to_dict("records")}
