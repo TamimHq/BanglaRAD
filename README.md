@@ -152,7 +152,11 @@ for the test set. Plan: clinician-corrected **gold** test set.
    python model/clinical_eval.py --check-mesh iu_xray_processed/manifest.csv
    python model/clinical_eval.py --check-parallel <corpus>/manifest_bn.csv
    ```
-8. Then: Stage B Bengali model (`model/train.py --lang bn --gold ...`)
+8. **Finding head** (`--finding-head`): a classifier predicts the 14 labeler
+   findings from the image (trained on labels of the reference reports) and
+   feeds them to the decoder as 14 extra tokens. Experiment: baseline vs
+   baseline + finding head, in English and Bengali, scored on the 98 gold
+   studies.
 
 Tests (no GPU needed):
 `python tests/test_translate_pipeline.py` and `python tests/test_gold_set.py`.

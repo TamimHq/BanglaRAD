@@ -59,8 +59,15 @@ def test_generate():
         per = [[tuple(o[i:i + 3]) for i in range(len(o) - 2)] for o in out]
         check(f"beam {beam}: no repeated trigram", all(len(p) == len(set(p)) for p in per))
         del trigrams
-    logits = m(imgs, torch.randint(3, 20, (3, 9)))
-    check("teacher forcing shape", logits.shape == (3, 8, 20))
+    logits, fl = m(imgs, torch.randint(3, 20, (3, 9)))
+    check("teacher forcing shape", logits.shape == (3, 8, 20) and fl is None)
+    h = ReportGenerator(20, 0, d_model=32, layers=1, heads=2, ff=64, max_len=30,
+                        backbone="tiny", pretrained=False, n_findings=14).eval()
+    logits, fl = h(imgs, torch.randint(3, 20, (3, 9)))
+    check("finding head: logits per finding", fl.shape == (3, 14) and logits.shape == (3, 8, 20))
+    mem, _ = h.encode(imgs)
+    check("finding head: 14 extra memory tokens", mem.shape[1] == 2 * 49 + 14)
+    check("finding head: generation works", len(h.generate(imgs, 1, 2, max_len=8, beam=2)) == 3)
 
 
 def make_fake_corpus(d, n=36):
@@ -135,13 +142,13 @@ def test_training():
           p.returncode == 0 and "test: 2 reports with clinician-verified" in p.stdout)
 
 
-def test_learns_fake_task():
+def test_learns_fake_task(extra=()):
     """The pipeline must learn: bright images -> cardiomegaly, dark -> normal."""
     d = tempfile.mkdtemp()
     make_fake_corpus(d, n=48)
     p, out = run_train(d, "en", ["--epochs", "25", "--patience", "25", "--min-epochs", "1", "--lr-enc", "3e-3",
                                  "--lr-dec", "3e-3", "--dropout", "0", "--label-smoothing", "0",
-                                 "--out", os.path.join(d, "learn")])
+                                 "--out", os.path.join(d, "learn"), *extra])
     check("learning run finishes", p.returncode == 0)
     log = pd.read_csv(os.path.join(d, "learn", "log.csv"))
     check(f"initial loss is sane ({log.train_loss.iloc[0]:.2f} < 2*log(vocab))",
@@ -150,7 +157,8 @@ def test_learns_fake_task():
     pred = pd.read_csv(os.path.join(d, "learn", "test_predictions.csv"))
     right = ((pred.reference.str.contains("cardiomegaly")) ==
              (pred.generated.str.contains("cardiomegaly"))).mean()
-    check(f"reports follow the image ({100 * right:.0f}% right)", right >= 0.8)
+    check(f"reports follow the image ({100 * right:.0f}% right) {' '.join(extra)}", right >= 0.8)
+    return p
 
 
 if __name__ == "__main__":
@@ -158,4 +166,6 @@ if __name__ == "__main__":
     test_generate()
     test_training()
     test_learns_fake_task()
+    p = test_learns_fake_task(["--finding-head"])
+    check("finding head: training positives reported", "[findings] training positives" in p.stdout)
     print("\nall stage-A tests passed")

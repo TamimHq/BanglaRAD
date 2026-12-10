@@ -34,7 +34,9 @@ from torch.utils.data import DataLoader
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from dataset import ReportDataset, collate, load_images, read_manifest  # noqa: E402
+from clinical_eval import compare  # noqa: E402
+from dataset import FINDING_NAMES, ReportDataset, collate, load_images, read_manifest  # noqa: E402
+from labeler import label  # noqa: E402
 from metrics import format_scores, nlg_scores  # noqa: E402
 from network import ReportGenerator  # noqa: E402
 from text import Vocab, clean_report  # noqa: E402
@@ -87,6 +89,11 @@ def parse():
     ap.add_argument("--dropout", type=float, default=0.1)
     ap.add_argument("--max-len", type=int, default=60, help="words per report (longer ones are cut)")
     ap.add_argument("--min-freq", type=int, default=3, help="vocabulary: words seen this often in training")
+    ap.add_argument("--finding-head", action="store_true",
+                    help="add the finding classifier: predicts the 14 labeler findings from the "
+                         "image and feeds them to the decoder as extra tokens")
+    ap.add_argument("--finding-weight", type=float, default=1.0,
+                    help="weight of the finding loss next to the report loss")
     ap.add_argument("--beam", type=int, default=3)
     ap.add_argument("--no-repeat-ngram", type=int, default=3)
     ap.add_argument("--backbone", default="densenet121", choices=["densenet121", "tiny"])
@@ -112,7 +119,7 @@ def seed_all(s):
 def run_generation(model, loader, vocab, device, beam, no_repeat, max_len):
     model.eval()
     uids, refs, hyps = [], [], []
-    for imgs, _, u, texts in loader:
+    for imgs, _, _, u, texts in loader:
         out = model.generate(imgs.to(device), vocab.bos, vocab.eos, max_len=max_len,
                              beam=beam, no_repeat_ngram=no_repeat)
         uids += u
@@ -196,14 +203,22 @@ def main():
 
     col = partial(collate, pad=vocab.pad)
     mk = lambda s, train, bs: DataLoader(  # noqa: E731
-        ReportDataset(parts[s], imgs[s], vocab, a.max_len, train), batch_size=bs, shuffle=train,
+        ReportDataset(parts[s], imgs[s], vocab, a.max_len, train, a.lang), batch_size=bs, shuffle=train,
         num_workers=a.workers, collate_fn=col, pin_memory=amp, drop_last=train and len(parts[s]) > bs,
         persistent_workers=a.workers > 0)
     train_dl = mk("train", True, a.batch_size)
     val_dl, test_dl = mk("val", False, 32), mk("test", False, 32)
 
     model = ReportGenerator(len(vocab), vocab.pad, a.d_model, a.layers, a.heads, 4 * a.d_model,
-                            a.dropout, a.max_len, a.backbone, not a.no_pretrained).to(device)
+                            a.dropout, a.max_len, a.backbone, not a.no_pretrained,
+                            n_findings=len(FINDING_NAMES) if a.finding_head else 0).to(device)
+    if a.finding_head:
+        y = train_dl.dataset.labels
+        pos = y.sum(0)
+        print("[findings] training positives: " + ", ".join(
+            f"{n} {int(c)}" for n, c in zip(FINDING_NAMES, pos.tolist())))
+        # rare findings weigh more (capped), so the head doesn't just predict "absent"
+        pos_weight = ((len(y) - pos) / pos.clamp(min=1)).clamp(max=10).to(device)
     enc = list(model.encoder.cnn.parameters())
     enc_ids = {id(p) for p in enc}
     rest = [p for p in model.parameters() if id(p) not in enc_ids]
@@ -220,19 +235,22 @@ def main():
     log_path = os.path.join(a.out, "log.csv")
     with open(log_path, "w", newline="") as f:
         csv.writer(f).writerow(["epoch", "train_loss", "val_BLEU-4", "val_CIDEr", "val_ROUGE-L",
-                                "unique_val_reports", "seconds"])
+                                "val_clinical_f1", "unique_val_reports", "seconds"])
     best, best_ep, bad, history = -1.0, 0, 0, []
     a.min_epochs = min(a.min_epochs, a.epochs)
     for ep in range(1, a.epochs + 1):
         model.train()
         t0, tot, n = time.time(), 0.0, 0
-        for imgs_b, ids, _, _ in train_dl:
+        for imgs_b, ids, y, _, _ in train_dl:
             imgs_b, ids = imgs_b.to(device, non_blocking=True), ids.to(device, non_blocking=True)
             with torch.autocast(device.type, dtype=torch.float16, enabled=amp):
-                logits = model(imgs_b, ids)
+                logits, find_logits = model(imgs_b, ids)
                 loss = F.cross_entropy(logits.reshape(-1, logits.size(-1)).float(),
                                        ids[:, 1:].reshape(-1), ignore_index=vocab.pad,
                                        label_smoothing=a.label_smoothing)
+                if find_logits is not None:
+                    loss = loss + a.finding_weight * F.binary_cross_entropy_with_logits(
+                        find_logits.float(), y.to(device), pos_weight=pos_weight)
             opt.zero_grad(set_to_none=True)
             scaler.scale(loss).backward()
             scaler.unscale_(opt)
@@ -245,6 +263,7 @@ def main():
         # quick validation: greedy decoding
         _, refs, hyps = run_generation(model, val_dl, vocab, device, 1, a.no_repeat_ngram, a.max_len)
         s = nlg_scores(refs, hyps, lang="xx")             # no METEOR during training
+        _, vce = compare([label(r, a.lang) for r in refs], [label(h, a.lang) for h in hyps])
         div = diversity(hyps)
         secs = time.time() - t0
         mark = ""
@@ -259,11 +278,12 @@ def main():
         print(f"[epoch {ep:2d}] loss {tot / max(1, n):.3f} | val BLEU-4 {s['BLEU-4']:.3f} "
               f"CIDEr {s['CIDEr']:.3f} ROUGE-L {s['ROUGE-L']:.3f} | {div['unique_reports']} "
               f"different reports, top one {100 * div['share_most_common']:.0f}% | "
-              f"{a.select} avg {score:.3f} | {secs:.0f}s{mark}",
+              f"clinical F1 {vce['micro_f1']:.3f} | {a.select} avg {score:.3f} | {secs:.0f}s{mark}",
               flush=True)
         with open(log_path, "a", newline="") as f:
             csv.writer(f).writerow([ep, round(tot / max(1, n), 4), round(s["BLEU-4"], 4),
                                     round(s["CIDEr"], 4), round(s["ROUGE-L"], 4),
+                                    round(vce["micro_f1"], 4),
                                     div["unique_reports"], round(secs)])
         if bad >= a.patience:
             print(f"[stop] no better val {a.select} for {a.patience} epochs")
@@ -290,8 +310,6 @@ def main():
                 print(f"[test] findings mentioned (generated/reference): {cov}")
             print(f"[test] {div['unique_reports']} different reports for {len(hyps)} studies; "
                   f"most common ({100 * div['share_most_common']:.0f}%): {div['most_common'][:150]}")
-            from clinical_eval import compare
-            from labeler import label
             per, ce = compare([label(r, a.lang) for r in refs], [label(h, a.lang) for h in hyps])
             results["test_clinical"] = ce
             results["test_clinical_per_finding"] = per.to_dict("records")

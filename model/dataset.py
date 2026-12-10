@@ -20,7 +20,10 @@ from PIL import Image
 from torch.utils.data import Dataset
 from torchvision.transforms import v2
 
+from labeler import FINDINGS, label
 from text import clean_report
+
+FINDING_NAMES = list(FINDINGS)
 
 CACHE_SIZE = 256
 CROP = 224
@@ -78,8 +81,11 @@ def read_manifest(path, lang="en", text_col=None, only_accepted=True, keep_xxxx=
 
 
 class ReportDataset(Dataset):
-    def __init__(self, df, images, vocab, max_len, train):
+    def __init__(self, df, images, vocab, max_len, train, lang="en"):
         self.df, self.images, self.vocab, self.max_len = df.reset_index(drop=True), images, vocab, max_len
+        # finding labels of the reference report (labeler), for the finding head
+        self.labels = torch.tensor([[float(f in label(t, lang)) for f in FINDING_NAMES]
+                                    for t in self.df["text"]])
         aug = [v2.RandomCrop(CROP), v2.RandomRotation(5)] if train else [v2.CenterCrop(CROP)]
         self.tf = v2.Compose(aug + [v2.Normalize(MEAN, STD)])
 
@@ -92,13 +98,13 @@ class ReportDataset(Dataset):
         img = torch.stack([self.tf(v) for v in img])                       # each view its own crop
         r = self.df.iloc[i]
         ids = torch.tensor(self.vocab.encode(r["text"], self.max_len))
-        return img, ids, r["uid"], r["text"]
+        return img, ids, self.labels[i], r["uid"], r["text"]
 
 
 def collate(batch, pad):
-    imgs, ids, uids, texts = zip(*batch)
+    imgs, ids, labels, uids, texts = zip(*batch)
     n = max(len(x) for x in ids)
     out = torch.full((len(ids), n), pad, dtype=torch.long)
     for i, x in enumerate(ids):
         out[i, :len(x)] = x
-    return torch.stack(imgs), out, list(uids), list(texts)
+    return torch.stack(imgs), out, torch.stack(labels), list(uids), list(texts)

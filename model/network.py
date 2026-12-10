@@ -57,8 +57,15 @@ class Encoder(nn.Module):
 
 class ReportGenerator(nn.Module):
     def __init__(self, vocab_size, pad_id, d_model=512, layers=3, heads=8, ff=2048,
-                 dropout=0.1, max_len=100, backbone="densenet121", pretrained=True):
+                 dropout=0.1, max_len=100, backbone="densenet121", pretrained=True, n_findings=0):
         super().__init__()
+        self.n_findings = n_findings
+        if n_findings:
+            # finding classifier on the pooled image regions; its probabilities become
+            # n_findings extra "finding tokens" the decoder attends to while writing
+            self.cls = nn.Sequential(nn.LayerNorm(d_model), nn.Linear(d_model, n_findings))
+            self.find_pos = nn.Parameter(torch.randn(n_findings, d_model) * 0.02)
+            self.find_neg = nn.Parameter(torch.randn(n_findings, d_model) * 0.02)
         self.pad_id, self.d_model = pad_id, d_model
         self.encoder = Encoder(d_model, backbone, pretrained, dropout)
         self.embed = nn.Embedding(vocab_size, d_model, padding_idx=pad_id)
@@ -84,14 +91,26 @@ class ReportGenerator(nn.Module):
                          tgt_is_causal=True)
         return self.out(self.norm(h))
 
+    def encode(self, images):
+        """Image regions (+ finding tokens). Returns (memory, finding logits or None)."""
+        memory = self.encoder(images)
+        if not self.n_findings:
+            return memory, None
+        logits = self.cls(memory.mean(1))                                   # (B, F)
+        p = torch.sigmoid(logits).unsqueeze(-1)                             # (B, F, 1)
+        tokens = p * self.find_pos + (1 - p) * self.find_neg                # (B, F, d)
+        return torch.cat([memory, tokens], 1), logits
+
     def forward(self, images, tokens):
-        """Teacher forcing: logits for tokens[:, 1:] given tokens[:, :-1]."""
-        return self.decode(tokens[:, :-1], self.encoder(images))
+        """Teacher forcing: logits for tokens[:, 1:] given tokens[:, :-1], and the
+        finding logits (None without a finding head)."""
+        memory, find_logits = self.encode(images)
+        return self.decode(tokens[:, :-1], memory), find_logits
 
     @torch.no_grad()
     def generate(self, images, bos, eos, max_len=60, beam=3, no_repeat_ngram=3, length_alpha=1.0):
         """Beam search. Returns a list of token-id lists (without <bos>/<eos>)."""
-        memory = self.encoder(images)
+        memory, _ = self.encode(images)
         b, dev = memory.size(0), memory.device
         k = max(1, beam)
         memory = memory.repeat_interleave(k, 0)
