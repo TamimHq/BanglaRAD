@@ -25,7 +25,7 @@ A selected example: across the whole test set the Bengali model's gain is not si
 
 ## Try it
 
-- **Online demo:** [BanglaRAD Space](https://huggingface.co/spaces/TamimHq/BanglaRAD). Upload a chest X-ray and get a Bengali or English report. No setup.
+- **Online demo:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/TamimHq/BanglaRAD/blob/main/notebooks/try_banglarad_colab.ipynb) Click **Runtime → Run all**, then upload a chest X-ray and get a Bengali or English report (about 2 minutes to start, free CPU is enough).
 - **Trained models:** [huggingface.co/TamimHq/banglarad](https://huggingface.co/TamimHq/banglarad) (seed 42, with the finding head). No training needed:
 
 ```bash
