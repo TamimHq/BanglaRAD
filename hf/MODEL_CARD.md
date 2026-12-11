@@ -90,6 +90,12 @@ bundle = predict.load("weights/bn_head_s42")
 print(predict.predict(bundle, "frontal.png", "lateral.png")["report"])
 ```
 
+### In the browser
+
+`onnx/bn_head_s42/` and `onnx/en_head_s42/` hold ONNX versions (weights stored as fp16,
+computed in fp32; about 43 MB per language) used by the in-browser demo. They write the
+same reports as the PyTorch checkpoints (checked by `model/export_onnx.py`).
+
 ## License
 
 The code is MIT-licensed. These weights were trained on IU X-ray and are shared

@@ -1,15 +1,15 @@
 # Publishing the models and the demo
 
 Steps to put the two trained models on Hugging Face and start the demo Space.
-This takes about 30 minutes, most of it uploading.
+This takes about 30 minutes, most of it uploading. Steps 0–3 are done (11 Dec 2026).
 
 **What goes where**
 
 | Where | What |
 |---|---|
 | Model repository `TamimHq/banglarad` | the weights of `bn_head_s42` and `en_head_s42`, and the model card |
-| Space `TamimHq/BanglaRAD` | the demo: `app.py`, `requirements.txt`, `README.md` |
-| GitHub (this repository) | the code; the Space downloads it at a fixed commit (`BANGLARAD_REF` in `app.py`) |
+| Space `TamimHq/BanglaRAD` (static) | the demo page: `index.html`, `banglarad.js`, `README.md`; the model runs in the browser |
+| GitHub (this repository) | the code; `demo/app.py` is the Gradio version (used by the Colab demo) |
 
 ## 0. Check the dataset terms (do this first)
 
@@ -63,31 +63,45 @@ that the two run folders keep their names.
 Check: the repository page shows the model card, and the **Files** tab has
 `bn_head_s42/best.pt` and `en_head_s42/best.pt`.
 
-## 4. Create the Space
+## 4. Convert the models for the browser (about 5 minutes)
 
-1. **New → Space**. Name `BanglaRAD`, SDK **Gradio**, hardware **CPU basic
-   (free)**, Public.
-2. **Files → Add file → Upload files**, upload these three from this repository:
-   - `demo/app.py` → as `app.py`
-   - `demo/requirements.txt` → as `requirements.txt`
+Hugging Face's free Spaces are **static** only (Gradio Spaces need a paid plan), so the
+demo runs the model in the visitor's browser with ONNX Runtime Web.
+
+1. Open `notebooks/export_onnx_colab.ipynb` in Colab:
+   https://colab.research.google.com/github/TamimHq/BanglaRAD/blob/main/notebooks/export_onnx_colab.ipynb
+2. **Runtime → Run all**. Cell 3 must end with `ALL CHECKS PASSED` (every line `5/5`).
+3. Cell 4 asks for your Hugging Face token (Write). Paste it in the box.
+
+Check: the model repository now has an `onnx/` folder with `bn_head_s42/` and
+`en_head_s42/`, each holding `encoder_web.onnx`, `decoder_web.onnx` and `config.json`.
+
+## 5. Create the Space
+
+1. **New → Space**. Name `BanglaRAD`, SDK **Static**, template **Blank**, Public.
+2. **Files → Add file → Upload files**, upload:
+   - `web/index.html` → `index.html` (replace the existing one)
+   - `web/banglarad.js` → `banglarad.js`
    - `hf/SPACE_README.md` → renamed to `README.md` (replace the existing one)
-3. If your Hugging Face user name is not `TamimHq`: **Settings → Variables**,
-   add `BANGLARAD_HF_REPO` = `<your name>/banglarad`.
-4. Wait for the build (5–10 minutes the first time; the **Logs** tab shows progress).
+3. Open the **App** tab. A static Space starts at once.
 
-Check: upload a chest X-ray, press **Write report**, and a report appears in
-10–30 seconds. The first report takes longer because the weights download.
+Check: upload a chest X-ray, press **Write report**. The first time, the page downloads
+the model (about 43 MB, progress bar under the button); then a report appears in a few
+seconds. Later visits skip the download.
 
-## 5. Finish
+If your Hugging Face user name is not `TamimHq`, change `TamimHq/banglarad` in
+`index.html` (the `BASE` line) before uploading.
+
+## 6. Finish
 
 - Add the Space and model links to the GitHub repository's **About** box.
-- Tell me the two URLs and I will update the README links if the names differ.
+- Tell me the Space URL and I will add it to the README.
 
 ## If something goes wrong
 
 | What you see | Cause and fix |
 |---|---|
-| `Repository Not Found` / `404` in the Space logs | The model repository name differs, or it is private. Set `BANGLARAD_HF_REPO`, or make the model repository public (or add an `HF_TOKEN` secret to the Space). |
-| `error: pathspec ... did not match` in the logs | The pinned commit is missing. Set the Space variable `BANGLARAD_REF` = `main`. |
+| Page says `404 for https://huggingface.co/...` | Step 4 has not uploaded the `onnx/` folder, or the model repository is private or has another name. |
+| Page stays at "Downloading" | A slow connection: 43 MB per language. It is saved after the first time. |
+| Colab cell 3 says `A CHECK FAILED` | Do not upload; send me the output. |
 | `best.pt not found` | A file was uploaded outside its run folder. It must be `bn_head_s42/best.pt`, not `best.pt` at the top. |
-| Space shows "Runtime error" after a while idle | Free Spaces sleep. Open the page and it restarts. |

@@ -75,12 +75,13 @@ Training runs on a free Kaggle GPU.
 - **Experiment notebook:** [`notebooks/banglarad_kaggle_train.ipynb`](notebooks/banglarad_kaggle_train.ipynb), pinned to the code version behind the results. It runs [`scripts/run_stage_ab.sh`](scripts/run_stage_ab.sh): 4 settings × 3 seeds, clinical scoring and paired tests (about 4–6 hours).
 - **Runs on Kaggle:** [final 3-seed experiment](https://www.kaggle.com/code/tamimhaque1921549042/banglarad) · [development notebook](https://www.kaggle.com/code/tamimhaque1921549042/notebookc8ae294b61) (corpus building, first models). Executed copies with outputs are in [`notebooks/`](notebooks/).
 - **Pooled test:** `python model/pooled_eval.py --dir results/stage_ab_run2/predictions --gold results/gold_final/gold_test.csv`
-- **Offline tests** (no GPU): `python tests/test_translate_pipeline.py`, `tests/test_gold_set.py`, `tests/test_labeler.py`, `tests/test_stage_a.py`, `tests/test_predict.py`
+- **Offline tests** (no GPU): `python tests/test_translate_pipeline.py`, `tests/test_gold_set.py`, `tests/test_labeler.py`, `tests/test_stage_a.py`, `tests/test_predict.py`, `tests/test_web.py` (needs `cd web && npm install`)
 
 ```
 data/        IU X-ray preparation, translation pipeline, gold-set tools, lexicon + translation memory
-model/       dataset, model, training, inference (predict.py), labeler, evaluation
-demo/        Gradio demo app (Hugging Face Space)
+model/       dataset, model, training, inference (predict.py), ONNX export, labeler, evaluation
+demo/        Gradio demo app (used by the Colab notebook)
+web/         in-browser demo: ONNX Runtime Web, same reports as PyTorch
 hf/          model card and Space README for Hugging Face
 scripts/     the full experiment in one script
 notebooks/   Kaggle notebooks (recipe + executed runs)

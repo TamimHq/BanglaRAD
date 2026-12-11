@@ -1,0 +1,7 @@
+{
+  "name": "banglarad-web",
+  "private": true,
+  "type": "module",
+  "description": "In-browser BanglaRAD demo; onnxruntime-web here is only for the parity test",
+  "devDependencies": { "onnxruntime-web": "1.23.2" }
+}

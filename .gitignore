@@ -41,3 +41,6 @@ checkpoints/
 
 # figures for the README and report
 !docs/figures/*.png
+
+# web demo test dependencies
+web/node_modules/
