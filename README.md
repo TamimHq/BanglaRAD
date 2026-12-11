@@ -41,7 +41,7 @@ Runs on a CPU in a few seconds per study. Research prototype, not a medical devi
 
 ![Model architecture](docs/figures/architecture.svg)
 
-1. **Data:** IU X-ray, 3,199 studies with a frontal image and a Findings section, split by patient 2,239 / 320 / 640.
+1. **Data:** IU X-ray, 3,199 studies with a frontal image and a Findings section, split by patient 2,239 / 320 / 640. The model reads two views; for the few studies without a lateral image the frontal is used twice.
 2. **Silver corpus:** NLLB-200 (600M) translates sentence by sentence; lexicon terms are masked and restored, frequent sentences come from a translation memory, and each sentence is checked for lost terms, flipped negation, lost laterality, English left in, wrong numbers and repetition, with up to four retries. Only reports that pass train the Bengali model.
 3. **Gold test set:** 100 test reports (50 normal, 50 abnormal) corrected sentence by sentence by a physician.
 4. **Labeler:** reads English or Bengali and lists the findings stated as present, handling negation in both languages (Bengali negation comes after what it negates).
