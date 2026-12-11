@@ -1,174 +1,92 @@
-# BanglaRAD
+# BanglaRAD — Bengali chest X-ray report generation
 
-**Bengali chest X-ray radiology report generation — and a first step toward a Bangladeshi CXR benchmark.**
+**Chest X-ray in, radiology report out, written directly in Bengali.** No public Bengali radiology reports exist, so BanglaRAD builds its own training data by self-checking machine translation, and evaluates on a test set corrected by a physician.
 
-Automated radiology report generation has advanced rapidly in English, but no
-system has been built for Bengali or validated on a Bangladeshi patient
-population. BanglaRAD (1) builds a chest X-ray report generation system,
-(2) adds a clinically-verified Bengali radiology layer, and (3) proposes an
-evaluation protocol for clinical correctness in a low-resource language.
+> Research prototype, not a medical device. See [DISCLAIMER.md](DISCLAIMER.md).
 
-> ⚠️ Research prototype only — **not** a medical device and **not** for clinical
-> use. See [DISCLAIMER.md](DISCLAIMER.md).
+## Highlights
 
----
+- **Bengali training corpus:** all 3,199 usable IU X-ray reports translated with a self-verifying pipeline (terminology masking, translation memory, meaning checks with retries); **90.1%** pass every check.
+- **Physician-verified test set:** a physician corrected the Bengali of 100 test reports (98 usable), which also measures the translation: **4.2%** of unique sentences had a serious meaning error.
+- **Bilingual finding labeler:** 14 findings with English and Bengali negation rules; agrees with human MeSH indexing at **F1 0.911**, and English vs Bengali at **0.945**.
+- **Finding head:** a classifier that tells the decoder which findings it sees **doubles English clinical F1** (0.132 → 0.250, pooled paired bootstrap **P = 0.002**, 3 seeds); in Bengali the gain is small and not significant (P = 0.28).
 
-## Project status
+## Example
 
-| Stage | Description | Status |
-|---|---|---|
-| Data prep | IU X-ray download, parse, patient-level split, manifest | ✅ working |
-| Tag normalization | MeSH tags → canonical multi-label set (laterality as attribute) | ✅ working |
-| Bengali corpus | MT + clinical lexicon + human verification | ✅ silver corpus final (run 4: 90.1% accepted); held-out error 11.2% (7.9% serious) |
-| Gold test set | Clinician-corrected Bengali for ~100 test reports | ✅ 98 usable gold reports; MT serious-error rate 4.2% (clinician-measured) |
-| Stage A | English baseline (DenseNet-121/CheXNet + LSTM) | ⬜ not started |
-| Stage B | English transformer decoder | ⬜ not started |
-| Stage C | Bengali generation (C1 pipeline / C2 direct) | ⬜ not started |
-| Evaluation | NLG metrics + Bengali clinical-efficacy labeler | ⬜ not started |
-| Deployment | FastAPI + demo (Hugging Face Space) | ⬜ not started |
-| Local data | Bangladeshi hospital collection (ethics + collaboration) | 🔶 in discussion |
+Test study 686 (seed 42). The reference is the physician-corrected Bengali; English glosses are ours.
 
-## Dataset
+| | Bengali report | English gloss |
+| --- | --- | --- |
+| **Reference** | কার্ডিওমেগালি সঙ্গে unfolded অ্যাওর্টা । কোন পালমোনারি ইডিমা নেই । কোনো ফোকাল কনসোলিডেশন নেই । কোন বড় প্লুরাল ইফিউশন নেই । নিউমোথোরাক্স এর কোন প্রমাণ নেই । | Cardiomegaly with unfolded aorta. No pulmonary edema. No focal consolidation. No large pleural effusion. No evidence of pneumothorax. |
+| **Baseline** | হৃদপিণ্ডের আকার ও পালমোনারি ভাস্কুলারিটি স্বাভাবিক সীমার মধ্যে । ফুসফুসে কোনো ফোকাল এয়ারস্পেস ডিজিজ নেই । প্লুরাল ইফিউশন বা নিউমোথোরাক্স দেখা যায়নি । | Heart size and pulmonary vascularity within normal limits. No focal airspace disease. No pleural effusion or pneumothorax. *(misses the cardiomegaly)* |
+| **+ finding head** | হৃদপিণ্ড আকার সামান্য প্রসারিত স্থিতিশীল মিডিয়াস্টিনাল এবং হাইলার কনট্যুর । কোনো ফোকাল অ্যালভিওলার কনসোলিডেশন বা নিশ্চিত প্লুরাল ইফিউশন দেখা যায়নি । পালমোনারি ইডিমার কোনো সাধারণ ফাইন্ডিং নেই । নিউমোথোরাক্স নেই । | Heart size mildly enlarged; stable mediastinal and hilar contours. No focal consolidation or definite effusion. No signs of pulmonary edema. No pneumothorax. |
 
-**Primary:** IU X-ray (Open-i), via the Kaggle packaging
-[`raddar/chest-xrays-indiana-university`](https://www.kaggle.com/datasets/raddar/chest-xrays-indiana-university).
-Full reports live in `indiana_reports.csv`; image↔view mapping in
-`indiana_projections.csv`; PNGs in `images/images_normalized/`.
+A selected example: across the whole test set the Bengali model's gain is not significant (see Results).
 
-Key facts established so far (from `data/prepare_iu_xray.py` + `data/normalize_tags.py`):
-- **3,199 studies** kept (frontal view present + non-empty findings).
-- Split **2,239 / 320 / 640** (train/val/test), patient-level on `uid`, seed 42, no leakage.
-- Avg findings length ~30 words (95th pct 57, 99th 76) → decoder `max_length` ≈ 100 (EN), ≈ 160 (BN).
-- **36.4% normal** (by MeSH `normal` tag) — central class-imbalance / template-collapse problem.
-- IU X-ray is an outpatient population: evaluable findings are **chronic/incidental**
-  (cardiomegaly, degenerative spine, tortuous aorta…). Acute pathology
-  (pneumonia, pneumothorax, edema) is rare — a core limitation and the main
-  motivation for collecting local Bangladeshi data.
+## How it works
 
-**Not used (for now):** MIMIC-CXR (needs PhysioNet credentialing — future work).
+![Model architecture](docs/figures/architecture.svg)
 
-## Repo layout
+1. **Data:** IU X-ray, 3,199 studies with a frontal image and a Findings section, split by patient 2,239 / 320 / 640.
+2. **Silver corpus:** NLLB-200 (600M) translates sentence by sentence; lexicon terms are masked and restored, frequent sentences come from a translation memory, and each sentence is checked for lost terms, flipped negation, lost laterality, English left in, wrong numbers and repetition, with up to four retries. Only reports that pass train the Bengali model.
+3. **Gold test set:** 100 test reports (50 normal, 50 abnormal) corrected sentence by sentence by a physician.
+4. **Labeler:** reads English or Bengali and lists the findings stated as present, handling negation in both languages (Bengali negation comes after what it negates).
+5. **Model:** a two-view DenseNet-121 encoder and a 3-layer Transformer decoder; the same model trains on English or Bengali. The finding head predicts 14 findings from the image and feeds them to the decoder as extra tokens.
+
+## Results
+
+Mean ± SD over seeds 42, 43, 44. Clinical scores on the 98 physician-verified studies; BLEU-4 on all 640 test studies (English) or the 98 gold studies (Bengali).
+
+| Model | BLEU-4 | Clinical precision | Clinical recall | Clinical F1 | Normal vs abnormal F1 |
+| --- | --- | --- | --- | --- | --- |
+| English + finding head | 0.135 ± 0.007 | 0.375 ± 0.064 | 0.188 ± 0.016 | **0.250 ± 0.027** | **0.541 ± 0.066** |
+| English baseline | 0.124 ± 0.009 | 0.308 ± 0.075 | 0.089 ± 0.048 | 0.132 ± 0.058 | 0.366 ± 0.133 |
+| Bengali + finding head | 0.168 ± 0.012 | 0.272 ± 0.126 | 0.074 ± 0.009 | 0.115 ± 0.019 | 0.434 ± 0.111 |
+| Bengali baseline | 0.150 ± 0.007 | 0.200 ± 0.100 | 0.069 ± 0.066 | 0.099 ± 0.085 | 0.364 ± 0.158 |
+
+![Finding head minus baseline, per seed and pooled](docs/figures/finding_head_effect.png)
+
+What we learned along the way:
+
+- **BLEU can hide a useless model.** Picking checkpoints by BLEU-4 kept a model that wrote the same "normal" report for 60% of studies and never stated a finding. Selection now uses CIDEr + clinical F1.
+- **One run is not enough.** A single Bengali run showed clinical F1 rising from 0.000 to 0.265; three seeds and a pooled test showed no significant gain.
+- **Why Bengali gains less** is open: candidates are noisier finding labels from translated text, fewer training reports (2,029 vs 2,239) and translation errors in the targets.
+
+Full numbers and analysis: [`results/EVAL_NOTES.md`](results/EVAL_NOTES.md).
+
+## Reproduce
+
+Training runs on a free Kaggle GPU.
+
+- **Experiment notebook:** [`notebooks/banglarad_kaggle_train.ipynb`](notebooks/banglarad_kaggle_train.ipynb), pinned to the code version behind the results. It runs [`scripts/run_stage_ab.sh`](scripts/run_stage_ab.sh): 4 settings × 3 seeds, clinical scoring and paired tests (about 4–6 hours).
+- **Runs on Kaggle:** [final 3-seed experiment](https://www.kaggle.com/code/tamimhaque1921549042/banglarad) · [development notebook](https://www.kaggle.com/code/tamimhaque1921549042/notebookc8ae294b61) (corpus building, first models). Executed copies with outputs are in [`notebooks/`](notebooks/).
+- **Pooled test:** `python model/pooled_eval.py --dir results/stage_ab_run2/predictions --gold results/gold_final/gold_test.csv`
+- **Offline tests** (no GPU): `python tests/test_translate_pipeline.py`, `tests/test_gold_set.py`, `tests/test_labeler.py`, `tests/test_stage_a.py`
 
 ```
-banglarad/
-├── data/
-│   ├── prepare_iu_xray.py   # download→parse→patient-level split→manifest.csv
-│   ├── normalize_tags.py    # MeSH tags→multi-label matrix; laterality as attribute
-│   ├── translate_reports.py # EN→BN per sentence: memory, rewrite, cache, self-verifying retry loop
-│   ├── mine_sentences.py    # most frequent sentences, to fill the translation memory
-│   ├── gold_set.py          # clinician review workbook for the gold test set, and reading it back
-│   └── lexicon/
-│       ├── bn_radiology_terms.csv  # controlled EN→BN radiology lexicon (needs clinician sign-off)
-│       └── translation_memory.csv  # verified EN→BN sentences, reused without the model
-├── docs/
-│   ├── project_pitch.md           # one-page pitch for a clinical collaborator
-│   └── study_protocol_outline.md  # BMRC/NREC-format retrospective study outline
-├── tests/
-│   ├── test_translate_pipeline.py  # offline tests for the verifier and retry loop
-│   ├── test_gold_set.py            # offline test: corpus → workbook → simulated review → gold
-│   ├── test_stage_a.py             # model: cleaning, beam search, a CPU run that must learn a fake task
-│   └── test_labeler.py             # finding labeler (English + Bengali negation) and clinical scores
-├── results/
-│   └── tag_normalization_v1_output.txt  # recorded run output
-├── DISCLAIMER.md
-├── requirements.txt
-└── README.md
+data/        IU X-ray preparation, translation pipeline, gold-set tools, lexicon + translation memory
+model/       dataset, model, training, labeler, clinical and pooled evaluation
+scripts/     the full experiment in one script
+notebooks/   Kaggle notebooks (recipe + executed runs)
+results/     evaluation notes, gold set, run summaries and predictions
+docs/        figures, development log, hospital collaboration documents
+tests/       offline tests
 ```
 
-## How to run (Kaggle)
+## Limitations
 
-Add the dataset as Input, then:
+- Silver training data: about 6% of model-translated sentences carry a serious error.
+- One physician reviewer and 98 test studies: per-finding scores are rough, and inter-rater agreement is not yet measured.
+- Generated and reference reports are scored by the same rule-based labeler.
+- IU X-ray is small, from one US health network, and damaged by de-identification in 42% of reports; Bangladeshi patients and equipment may differ.
+- All models still miss most findings (mean clinical recall at most 0.19).
 
-```python
-# Cell 1 — prepare manifest
-%%writefile prepare_iu_xray.py
-# (paste data/prepare_iu_xray.py)
-```
-```python
-!python prepare_iu_xray.py --data-root /kaggle/input
-```
-```python
-# Cell 2 — normalize tags
-%%writefile normalize_tags.py
-# (paste data/normalize_tags.py)
-```
-```python
-!python normalize_tags.py
-```
+## Data and ethics
 
-Outputs land in `/kaggle/working/iu_xray_processed/`
-(`manifest.csv`, `labels.csv`, `label_vocab.csv`, `alias_map.csv`, `merge_report.csv`).
-**Hit "Save Version"** so they persist across sessions.
+Only public, de-identified data were used (the Indiana University chest X-ray collection via its [Kaggle release](https://www.kaggle.com/datasets/raddar/chest-xrays-indiana-university)); no Bangladeshi patient data. The physician corrected translations of these public reports. A planned extension with a Bangladeshi hospital requires ethics approval (BMRC/NREC) and on-site de-identification; see [`docs/project_pitch.md`](docs/project_pitch.md) and [`docs/study_protocol_outline.md`](docs/study_protocol_outline.md).
 
-## Next step
+## Author
 
-**Where we stopped (7 Dec 2026):** held-out evaluation done: 11.2% of accepted
-sentences have a meaning error (95% CI 7.4–16.7%), 7.9% serious (AI-judged,
-see `results/EVAL_NOTES.md`). Good enough for **silver** training data, not
-for the test set. Plan: clinician-corrected **gold** test set.
+Md Tamim Haque · [GitHub](https://github.com/TamimHq) · [LinkedIn](https://linkedin.com/in/tamimhaque) · [tamimportfolio.com](https://tamimportfolio.com)
 
-**Resume here:**
-1. Full corpus on Kaggle, then Save Version:
-   ```
-   python data/prepare_iu_xray.py --data-root /kaggle/input
-   python data/translate_reports.py
-   ```
-2. Build the clinician workbook (100 test reports, half normal, half abnormal):
-   ```
-   python data/gold_set.py make
-   ```
-   → `gold_review_sheet.xlsx` (Instructions / Review / Reports sheets).
-   One row per sentence; repeated sentences are judged once.
-3. When it comes back, upload it as a Kaggle dataset and run
-   ```
-   python data/gold_set.py collect --sheet <path>/gold_review_sheet.xlsx
-   ```
-   → `gold_test.csv` (gold references), `gold_sentence_review.csv`, the
-   clinician-measured error rate with CIs, and `gold_tm_candidates.csv` to
-   merge into the translation memory.
-4. ✅ Corpus runs 2–4 done (`--reuse`, lexicon additions, junk filter);
-   run 4 is the silver training corpus. See `results/EVAL_NOTES.md`.
-   Re-run recipe: `python data/translate_reports.py --reuse <previous>/manifest_bn_sentences.csv`
-   (don't re-run `gold_set.py make`: the sheet with the clinician is the reference).
-5. Clinician review of the lexicon and translation memory.
-6. **Stage A — English baseline (image → report).** `model/`: two-view
-   DenseNet-121 encoder (ImageNet weights) + 3-layer Transformer decoder, beam
-   search (3) with trigram blocking. On Kaggle (GPU, after prep):
-   ```
-   pip install -q pycocoevalcap
-   python model/train.py --lang en
-   ```
-   Writes `runs/stage_a_en/` (best.pt, log.csv, metrics.json,
-   test_predictions.csv). Same script trains Bengali: `--lang bn`
-   (accepted silver reports) and `--gold gold_test.csv` for clinician-verified
-   test references.
-7. **Clinical efficacy** (`model/labeler.py`, `model/clinical_eval.py`): the same
-   14 findings labelled in English and Bengali, with negation; per-finding
-   precision/recall/F1 of the generated report against the reference.
-   Training prints these at the end; to score saved predictions or check the
-   labeler itself:
-   ```
-   python model/clinical_eval.py --pred runs/stage_a_en/test_predictions.csv --lang en
-   python model/clinical_eval.py --check-mesh iu_xray_processed/manifest.csv
-   python model/clinical_eval.py --check-parallel <corpus>/manifest_bn.csv
-   ```
-8. **Finding head** (`--finding-head`): a classifier predicts the 14 labeler
-   findings from the image (trained on labels of the reference reports) and
-   feeds them to the decoder as 14 extra tokens. Experiment: baseline vs
-   baseline + finding head, in English and Bengali, scored on the 98 gold
-   studies.
-   Kaggle notebook (pinned to the experiment commit): [`notebooks/banglarad_kaggle_train.ipynb`](notebooks/banglarad_kaggle_train.ipynb).
-   Development notebook on Kaggle (corpus building, first models): [BanglaRad1](https://www.kaggle.com/code/tamimhaque1921549042/notebookc8ae294b61).
-   Final 3-seed experiment on Kaggle: [banglarad](https://www.kaggle.com/code/tamimhaque1921549042/banglarad); executed copy in `notebooks/runs/`.
-   All four runs + summary table in one go (Kaggle, "Save & Run All"):
-   `bash scripts/run_stage_ab.sh` → `/kaggle/working/runs/summary.txt`.
-
-Tests (no GPU needed):
-`python tests/test_translate_pipeline.py` and `python tests/test_gold_set.py`.
-
-## Clinical collaboration
-
-Local data collection (Islami Bank Hospital Mirpur as pilot, Continental as
-scale-up) requires BMRC/NREC ethical clearance and a physician Principal
-Investigator. See `docs/` for the pitch and protocol outline. All data must be
-de-identified at source; identifiable data never leaves the hospital.
+Thanks to the physician who reviewed the Bengali test set. The project's working history is in [`docs/DEVELOPMENT_LOG.md`](docs/DEVELOPMENT_LOG.md).
