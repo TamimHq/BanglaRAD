@@ -7,7 +7,7 @@
 ## Highlights
 
 - **Bengali training corpus:** all 3,199 usable IU X-ray reports translated with a self-verifying pipeline (terminology masking, translation memory, meaning checks with retries); **90.1%** pass every check.
-- **Physician-verified test set:** a physician corrected the Bengali of 100 test reports (98 usable), which also measures the translation: **4.2%** of unique sentences had a serious meaning error.
+- **Physician-verified test set:** a physician (Dr. Tamanna Haque, MBBS) corrected the Bengali of 100 test reports (98 usable), which also measures the translation: **4.2%** of unique sentences had a serious meaning error.
 - **Bilingual finding labeler:** 14 findings with English and Bengali negation rules; agrees with human MeSH indexing at **F1 0.911**, and English vs Bengali at **0.945**.
 - **Finding head:** a classifier that tells the decoder which findings it sees **doubles English clinical F1** (0.132 → 0.250, pooled paired bootstrap **P = 0.002**, 3 seeds); in Bengali the gain is small and not significant (P = 0.28).
 
@@ -44,7 +44,7 @@ Runs on a CPU in a few seconds per study. Research prototype, not a medical devi
 
 1. **Data:** IU X-ray, 3,199 studies with a frontal image and a Findings section, split by patient 2,239 / 320 / 640. The model reads two views: 2,943 studies (92%) have a lateral image; for the other 256 the frontal is used twice.
 2. **Silver corpus:** NLLB-200 (600M) translates sentence by sentence; lexicon terms are masked and restored, frequent sentences come from a translation memory, and each sentence is checked for lost terms, flipped negation, lost laterality, English left in, wrong numbers and repetition, with up to four retries. Only reports that pass train the Bengali model.
-3. **Gold test set:** 100 test reports (50 normal, 50 abnormal) corrected sentence by sentence by a physician.
+3. **Gold test set:** 100 test reports (50 normal, 50 abnormal) corrected sentence by sentence by Dr. Tamanna Haque, MBBS.
 4. **Labeler:** reads English or Bengali and lists the findings stated as present, handling negation in both languages (Bengali negation comes after what it negates).
 5. **Model:** a two-view DenseNet-121 encoder and a 3-layer Transformer decoder; the same model trains on English or Bengali. The finding head predicts 14 findings from the image and feeds them to the decoder as extra tokens.
 
@@ -111,4 +111,4 @@ Code: [MIT](LICENSE). The data files derived from IU X-ray (the Bengali corpus f
 
 Md Tamim Haque · [GitHub](https://github.com/TamimHq) · [LinkedIn](https://linkedin.com/in/tamimhaque) · [tamimportfolio.com](https://tamimportfolio.com)
 
-Thanks to the physician who reviewed the Bengali test set. The project's working history is in [`docs/DEVELOPMENT_LOG.md`](docs/DEVELOPMENT_LOG.md).
+Thanks to Dr. Tamanna Haque, MBBS, who reviewed and corrected the Bengali test set and verified the translation memory. The project's working history is in [`docs/DEVELOPMENT_LOG.md`](docs/DEVELOPMENT_LOG.md).

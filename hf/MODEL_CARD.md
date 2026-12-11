@@ -48,7 +48,7 @@ test score.
   with a 255-term radiology lexicon, a 138-entry translation memory (96 entries
   checked by a physician) and automatic quality checks; 90.1% of reports passed
   the checks and were used for training.
-- **Bengali test set:** 100 test reports corrected by a physician (98 usable).
+- **Bengali test set:** 100 test reports corrected by Dr. Tamanna Haque, MBBS (98 usable).
   Of 360 judged machine-translated sentences, 4.2% had a serious error.
 
 ## Results (test set, this seed)
@@ -103,4 +103,4 @@ for research and education only, under the terms of that dataset.
 
 ## Author
 
-Md Tamim Haque. Bengali gold-set review by a physician.
+Md Tamim Haque. Bengali gold-set review and translation-memory checks: Dr. Tamanna Haque, MBBS.
