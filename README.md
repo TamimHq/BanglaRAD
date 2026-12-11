@@ -159,6 +159,7 @@ for the test set. Plan: clinician-corrected **gold** test set.
    studies.
    Kaggle notebook (pinned to the experiment commit): [`notebooks/banglarad_kaggle_train.ipynb`](notebooks/banglarad_kaggle_train.ipynb).
    Development notebook on Kaggle (corpus building, first models): [BanglaRad1](https://www.kaggle.com/code/tamimhaque1921549042/notebookc8ae294b61).
+   Final 3-seed experiment on Kaggle: [banglarad](https://www.kaggle.com/code/tamimhaque1921549042/banglarad); executed copy in `notebooks/runs/`.
    All four runs + summary table in one go (Kaggle, "Save & Run All"):
    `bash scripts/run_stage_ab.sh` → `/kaggle/working/runs/summary.txt`.
 

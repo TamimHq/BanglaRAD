@@ -10,8 +10,8 @@
 - Development notebook on Kaggle (Bengali corpus translation runs 1–4, gold-set sheet, first models and debugging):
   [BanglaRad1](https://www.kaggle.com/code/tamimhaque1921549042/notebookc8ae294b61). Outputs exist only for its saved versions;
   interactive sessions were not kept, so `results/` is the record for that phase.
-- Experiment notebook on Kaggle (final 3-seed results): *link added after the run*
-- Executed copy with outputs: `runs/` (added after each run)
+- Experiment notebook on Kaggle (final 3-seed results, 11 Dec 2026): [banglarad](https://www.kaggle.com/code/tamimhaque1921549042/banglarad)
+- Executed copy with outputs: [`runs/banglarad_experiment_3seeds_executed.ipynb`](runs/banglarad_experiment_3seeds_executed.ipynb) (summary also in [`../results/stage_ab_run2/`](../results/stage_ab_run2/))
 - Logs and summaries: [`../results/`](../results/)
 
 Model checkpoints (`best.pt`, about 85 MB each) are not stored in git; they stay in the

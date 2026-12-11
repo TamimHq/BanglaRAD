@@ -322,3 +322,31 @@ scores on the 98 gold studies.
   paired head-vs-baseline bootstrap on the same studies.
 - en_base BLEU-4 (0.120) is below the earlier single run (0.150): run-to-run and
   selection variance, another reason for several seeds.
+
+
+## Stage A/B experiment, run 2: 3 seeds (11 Dec 2026)
+
+Seeds 42, 43, 44; selection on CIDEr + clinical F1 (3-epoch mean, epoch >= 10).
+Kaggle: https://www.kaggle.com/code/tamimhaque1921549042/banglarad ; summary in
+`results/stage_ab_run2/summary.txt`. Clinical scores on the 98 gold studies;
+BLEU/CIDEr on 640 test studies (English) and the 98 gold studies (Bengali).
+
+| Setting | BLEU-4 | CIDEr | Clinical P | Clinical R | Clinical F1 | Abnormal F1 | Different reports |
+|---|---|---|---|---|---|---|---|
+| English baseline | 0.124 ± 0.009 | 0.440 ± 0.021 | 0.308 ± 0.075 | 0.089 ± 0.048 | 0.132 ± 0.058 | 0.366 ± 0.133 | 158 ± 29 / 640 |
+| English + head | 0.135 ± 0.007 | 0.464 ± 0.023 | 0.375 ± 0.064 | 0.188 ± 0.016 | 0.250 ± 0.027 | 0.541 ± 0.066 | 193 ± 25 / 640 |
+| Bengali baseline | 0.150 ± 0.007 | 0.685 ± 0.070 | 0.200 ± 0.100 | 0.069 ± 0.066 | 0.099 ± 0.085 | 0.364 ± 0.158 | 54 ± 8 / 98 |
+| Bengali + head | 0.168 ± 0.012 | 0.714 ± 0.130 | 0.272 ± 0.126 | 0.074 ± 0.009 | 0.115 ± 0.019 | 0.434 ± 0.111 | 42 ± 15 / 98 |
+
+Paired bootstrap, head minus baseline (clinical micro F1), per seed:
+English +0.084 / +0.113 / +0.157 (P(not better) 0.103 / 0.036 / 0.016);
+Bengali +0.068 / -0.060 / +0.038 (0.047 / 0.844 / 0.210).
+
+- English: the head improved clinical F1 in all 3 seeds and doubled recall,
+  with slightly higher BLEU-4/METEOR and more varied reports.
+- Bengali: no consistent clinical-F1 gain; the head reduced seed variance
+  (SD 0.085 -> 0.019) and raised abnormal F1 and BLEU-4. Run 1's 0.000 -> 0.265
+  (one seed, CIDEr selection) did not replicate.
+- 4 of 12 runs chose epochs 35-37 of 40: longer training may help.
+- The three seeds share the same 98 test studies, so per-seed p-values are not
+  independent; a pooled bootstrap over seeds is the right combined test.
