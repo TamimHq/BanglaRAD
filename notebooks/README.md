@@ -6,7 +6,10 @@
 
 **Evidence of the runs**
 
-- Public Kaggle version (logs and outputs kept by Kaggle): *link added after the run*
+- Development notebook on Kaggle (Bengali corpus translation runs 1–4, gold-set sheet, first models and debugging):
+  [BanglaRad1](https://www.kaggle.com/code/tamimhaque1921549042/notebookc8ae294b61). Outputs exist only for its saved versions;
+  interactive sessions were not kept, so `results/` is the record for that phase.
+- Experiment notebook on Kaggle (final 3-seed results): *link added after the run*
 - Executed copy with outputs: `runs/` (added after each run)
 - Logs and summaries: [`../results/`](../results/)
 
