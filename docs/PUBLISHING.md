@@ -1,7 +1,7 @@
 # Publishing the models and the demo
 
 Steps to put the two trained models on Hugging Face and start the demo Space.
-This takes about 30 minutes, most of it uploading. Steps 0–3 are done (11 Dec 2026).
+This takes about 30 minutes, most of it uploading. All steps were done on 11 Dec 2026; the demo is at https://huggingface.co/spaces/TamimHq/BanglaRAD.
 
 **What goes where**
 
