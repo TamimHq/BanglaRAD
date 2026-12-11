@@ -9,7 +9,7 @@ This takes about 30 minutes, most of it uploading.
 |---|---|
 | Model repository `TamimHq/banglarad` | the weights of `bn_head_s42` and `en_head_s42`, and the model card |
 | Space `TamimHq/BanglaRAD` | the demo: `app.py`, `requirements.txt`, `README.md` |
-| GitHub (this repository) | the code; the Space downloads it at tag `v1.0` |
+| GitHub (this repository) | the code; the Space downloads it at a fixed commit (`BANGLARAD_REF` in `app.py`) |
 
 ## 0. Check the dataset terms (do this first)
 
@@ -88,6 +88,6 @@ Check: upload a chest X-ray, press **Write report**, and a report appears in
 | What you see | Cause and fix |
 |---|---|
 | `Repository Not Found` / `404` in the Space logs | The model repository name differs, or it is private. Set `BANGLARAD_HF_REPO`, or make the model repository public (or add an `HF_TOKEN` secret to the Space). |
-| `fatal: Remote branch v1.0 not found` | The tag is missing on GitHub. Set the Space variable `BANGLARAD_REF` = `main`. |
+| `error: pathspec ... did not match` in the logs | The pinned commit is missing. Set the Space variable `BANGLARAD_REF` = `main`. |
 | `best.pt not found` | A file was uploaded outside its run folder. It must be `bn_head_s42/best.pt`, not `best.pt` at the top. |
 | Space shows "Runtime error" after a while idle | Free Spaces sleep. Open the page and it restarts. |

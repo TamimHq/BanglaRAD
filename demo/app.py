@@ -18,7 +18,8 @@ import subprocess
 import sys
 
 GITHUB = "https://github.com/TamimHq/BanglaRAD.git"
-REF = os.environ.get("BANGLARAD_REF", "v1.0")
+# code version the published weights were made with (a commit, tag or branch)
+REF = os.environ.get("BANGLARAD_REF", "1be3658")
 HF_REPO = os.environ.get("BANGLARAD_HF_REPO", "TamimHq/banglarad")
 RUNS = {"বাংলা (Bengali)": "bn_head_s42", "English": "en_head_s42"}
 
@@ -32,7 +33,8 @@ def _code_dir():
         return repo
     clone = os.path.join(HERE, "banglarad_code")
     if not os.path.isdir(clone):
-        subprocess.run(["git", "clone", "--depth", "1", "--branch", REF, GITHUB, clone], check=True)
+        subprocess.run(["git", "clone", "-q", GITHUB, clone], check=True)
+        subprocess.run(["git", "-C", clone, "checkout", "-q", REF], check=True)
     return clone
 
 
