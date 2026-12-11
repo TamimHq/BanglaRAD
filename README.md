@@ -23,6 +23,20 @@ Test study 686 (seed 42). The reference is the physician-corrected Bengali; Engl
 
 A selected example: across the whole test set the Bengali model's gain is not significant (see Results).
 
+## Try it
+
+- **Online demo:** [BanglaRAD Space](https://huggingface.co/spaces/TamimHq/BanglaRAD). Upload a chest X-ray and get a Bengali or English report. No setup.
+- **Trained models:** [huggingface.co/TamimHq/banglarad](https://huggingface.co/TamimHq/banglarad) (seed 42, with the finding head). No training needed:
+
+```bash
+git clone https://github.com/TamimHq/BanglaRAD && cd BanglaRAD
+pip install torch torchvision pandas pillow huggingface_hub
+huggingface-cli download TamimHq/banglarad --local-dir weights
+python model/predict.py --model weights/bn_head_s42 --frontal frontal.png --lateral lateral.png
+```
+
+Runs on a CPU in a few seconds per study. Research prototype, not a medical device.
+
 ## How it works
 
 ![Model architecture](docs/figures/architecture.svg)
@@ -61,15 +75,17 @@ Training runs on a free Kaggle GPU.
 - **Experiment notebook:** [`notebooks/banglarad_kaggle_train.ipynb`](notebooks/banglarad_kaggle_train.ipynb), pinned to the code version behind the results. It runs [`scripts/run_stage_ab.sh`](scripts/run_stage_ab.sh): 4 settings × 3 seeds, clinical scoring and paired tests (about 4–6 hours).
 - **Runs on Kaggle:** [final 3-seed experiment](https://www.kaggle.com/code/tamimhaque1921549042/banglarad) · [development notebook](https://www.kaggle.com/code/tamimhaque1921549042/notebookc8ae294b61) (corpus building, first models). Executed copies with outputs are in [`notebooks/`](notebooks/).
 - **Pooled test:** `python model/pooled_eval.py --dir results/stage_ab_run2/predictions --gold results/gold_final/gold_test.csv`
-- **Offline tests** (no GPU): `python tests/test_translate_pipeline.py`, `tests/test_gold_set.py`, `tests/test_labeler.py`, `tests/test_stage_a.py`
+- **Offline tests** (no GPU): `python tests/test_translate_pipeline.py`, `tests/test_gold_set.py`, `tests/test_labeler.py`, `tests/test_stage_a.py`, `tests/test_predict.py`
 
 ```
 data/        IU X-ray preparation, translation pipeline, gold-set tools, lexicon + translation memory
-model/       dataset, model, training, labeler, clinical and pooled evaluation
+model/       dataset, model, training, inference (predict.py), labeler, evaluation
+demo/        Gradio demo app (Hugging Face Space)
+hf/          model card and Space README for Hugging Face
 scripts/     the full experiment in one script
 notebooks/   Kaggle notebooks (recipe + executed runs)
 results/     evaluation notes, gold set, run summaries and predictions
-docs/        figures, development log, hospital collaboration documents
+docs/        figures, development log, publishing guide, hospital collaboration documents
 tests/       offline tests
 ```
 
