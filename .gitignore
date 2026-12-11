@@ -38,3 +38,6 @@ checkpoints/
 .idea/
 .vscode/
 !results/**/*.csv
+
+# figures for the README and report
+!docs/figures/*.png
