@@ -18,17 +18,20 @@ evaluation protocol for clinical correctness in a low-resource language.
 
 ## Project status
 
+*Updated 11 Dec 2026. The stage names below are from the original plan; the plan changed as the work went (see each row).*
+
 | Stage | Description | Status |
 |---|---|---|
 | Data prep | IU X-ray download, parse, patient-level split, manifest | ✅ working |
 | Tag normalization | MeSH tags → canonical multi-label set (laterality as attribute) | ✅ working |
 | Bengali corpus | MT + clinical lexicon + human verification | ✅ silver corpus final (run 4: 90.1% accepted); held-out error 11.2% (7.9% serious) |
 | Gold test set | Clinician-corrected Bengali for ~100 test reports | ✅ 98 usable gold reports; MT serious-error rate 4.2% (clinician-measured) |
-| Stage A | English baseline (DenseNet-121/CheXNet + LSTM) | ⬜ not started |
-| Stage B | English transformer decoder | ⬜ not started |
-| Stage C | Bengali generation (C1 pipeline / C2 direct) | ⬜ not started |
-| Evaluation | NLG metrics + Bengali clinical-efficacy labeler | ⬜ not started |
-| Deployment | FastAPI + demo (Hugging Face Space) | ⬜ not started |
+| Stage A (plan) | English baseline (DenseNet-121/CheXNet + LSTM) | ⏭️ skipped: went straight to the Transformer decoder; an LSTM baseline would add little |
+| Stage B (plan) | English transformer decoder | ✅ done: two-view DenseNet-121 + 3-layer Transformer, with and without finding head, 3 seeds (called "Stage A" in [EVAL_NOTES](../results/EVAL_NOTES.md)) |
+| Stage C2 | Bengali generation, direct | ✅ done: same model trained on the silver Bengali corpus, 3 seeds (called "Stage B" in EVAL_NOTES) |
+| Stage C1 | Bengali generation, pipeline (English report → NLLB pipeline → Bengali) | ⬜ next: no training needed; translate the saved English test predictions and compare with C2 on the gold set |
+| Evaluation | NLG metrics + Bengali clinical-efficacy labeler | ✅ done: BLEU/CIDEr, bilingual 14-finding labeler (MeSH micro F1 0.911), bootstrap CIs, pooled 3-seed paired test. Finding head: English clinical F1 0.132 → 0.250 (P = 0.002); Bengali 0.099 → 0.115 (P = 0.28) |
+| Deployment | ~~FastAPI~~ in-browser demo + published weights | ✅ done: [static Space](https://huggingface.co/spaces/TamimHq/BanglaRAD) (ONNX Runtime Web, same reports as PyTorch), [weights](https://huggingface.co/TamimHq/banglarad), Colab demo, `model/predict.py` |
 | Local data | Bangladeshi hospital collection (ethics + collaboration) | 🔶 in discussion |
 
 ## Dataset
