@@ -157,6 +157,7 @@ for the test set. Plan: clinician-corrected **gold** test set.
    feeds them to the decoder as 14 extra tokens. Experiment: baseline vs
    baseline + finding head, in English and Bengali, scored on the 98 gold
    studies.
+   Kaggle notebook (pinned to the experiment commit): [`notebooks/banglarad_kaggle_train.ipynb`](notebooks/banglarad_kaggle_train.ipynb).
    All four runs + summary table in one go (Kaggle, "Save & Run All"):
    `bash scripts/run_stage_ab.sh` → `/kaggle/working/runs/summary.txt`.
 
