@@ -2,6 +2,7 @@
 
 | Notebook | What it does |
 | --- | --- |
+| [`banglarad-development-bengali-corpus-and-first-models.ipynb`](banglarad-development-bengali-corpus-and-first-models.ipynb) | The development notebook as run on Kaggle, with its outputs: data preparation, translation trials (rows 0–399, 600M vs 1.3B model, held-out sample), the full corpus runs 1–4, the gold-set review sheet, the first English and Bengali models and the labeler checks. Kept unedited as a record; cells show the work in the order it happened. |
 | [`banglarad_kaggle_train.ipynb`](banglarad_kaggle_train.ipynb) | Trains and evaluates the English and Bengali models (baseline and finding head, 3 seeds) on Kaggle and writes the summary table. Code pinned to one commit. |
 
 **Evidence of the runs**
