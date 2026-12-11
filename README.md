@@ -85,6 +85,10 @@ tests/       offline tests
 
 Only public, de-identified data were used (the Indiana University chest X-ray collection via its [Kaggle release](https://www.kaggle.com/datasets/raddar/chest-xrays-indiana-university)); no Bangladeshi patient data. The physician corrected translations of these public reports. A planned extension with a Bangladeshi hospital requires ethics approval (BMRC/NREC) and on-site de-identification; see [`docs/project_pitch.md`](docs/project_pitch.md) and [`docs/study_protocol_outline.md`](docs/study_protocol_outline.md).
 
+## License
+
+Code: [MIT](LICENSE). The data files derived from IU X-ray (the Bengali corpus files, gold set and predictions under `results/`) remain subject to the terms of the original dataset; check them before reuse.
+
 ## Author
 
 Md Tamim Haque · [GitHub](https://github.com/TamimHq) · [LinkedIn](https://linkedin.com/in/tamimhaque) · [tamimportfolio.com](https://tamimportfolio.com)
