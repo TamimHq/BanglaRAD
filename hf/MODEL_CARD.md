@@ -42,7 +42,8 @@ test score.
 ## Training data
 
 - **Images and English reports:** IU X-ray (Indiana University / Open-i), 3,199
-  studies, split by patient 2,239 / 320 / 640.
+  studies, split by patient 2,239 / 320 / 640. 2,943 studies (92%) have a
+  lateral image; for the other 256 the frontal is used as both views.
 - **Bengali reports:** machine-translated (NLLB-200 600M) sentence by sentence,
   with a 255-term radiology lexicon, a 138-entry translation memory (96 entries
   checked by a physician) and automatic quality checks; 90.1% of reports passed

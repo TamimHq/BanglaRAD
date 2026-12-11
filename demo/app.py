@@ -101,7 +101,7 @@ def build_ui():
                 table = gr.Dataframe(headers=["finding", "stated in report", "finding-head probability"],
                                      label="Findings", interactive=False)
                 gr.Markdown("*Without a lateral view the frontal image is used for both views "
-                            "(as in the few training studies that had none); "
+                            "(as in the 8% of studies that had none); "
                             "reports are expected to be better with both views.*")
         go.click(run, [frontal, lateral, language], [report, table])
     return ui
