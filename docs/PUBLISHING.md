@@ -71,7 +71,7 @@ demo runs the model in the visitor's browser with ONNX Runtime Web.
 1. Open `notebooks/export_onnx_colab.ipynb` in Colab:
    https://colab.research.google.com/github/TamimHq/BanglaRAD/blob/main/notebooks/export_onnx_colab.ipynb
 2. **Runtime → Run all**. Cell 3 must end with `ALL CHECKS PASSED` (every line `5/5`).
-3. Cell 4 asks for your Hugging Face token (Write). Paste it in the box.
+3. Cell 4 shows a box: paste your Hugging Face token (Write) and press Enter.
 
 Check: the model repository now has an `onnx/` folder with `bn_head_s42/` and
 `en_head_s42/`, each holding `encoder_web.onnx`, `decoder_web.onnx` and `config.json`.
