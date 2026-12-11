@@ -350,3 +350,20 @@ Bengali +0.068 / -0.060 / +0.038 (0.047 / 0.844 / 0.210).
 - 4 of 12 runs chose epochs 35-37 of 40: longer training may help.
 - The three seeds share the same 98 test studies, so per-seed p-values are not
   independent; a pooled bootstrap over seeds is the right combined test.
+
+**Pooled paired bootstrap over the three seeds** (`model/pooled_eval.py`,
+5,000 resamples of the 98 gold studies, the same studies for every seed;
+statistic = head minus baseline averaged over seeds; `results/stage_ab_run2/pooled.json`):
+
+| Language | Metric | Baseline | Head | Difference (95% CI) | P(head not better) |
+|---|---|---|---|---|---|
+| English | clinical micro F1 | 0.132 | 0.250 | +0.118 (+0.038 to +0.195) | 0.002 |
+| English | clinical recall | 0.089 | 0.188 | +0.099 (+0.036 to +0.160) | 0.002 |
+| English | abnormal F1 | 0.366 | 0.541 | +0.175 (+0.038 to +0.309) | 0.007 |
+| Bengali | clinical micro F1 | 0.099 | 0.115 | +0.015 (-0.033 to +0.062) | 0.281 |
+| Bengali | clinical recall | 0.069 | 0.074 | +0.005 (-0.031 to +0.039) | 0.427 |
+| Bengali | abnormal F1 | 0.364 | 0.434 | +0.070 (-0.057 to +0.196) | 0.135 |
+
+English: significant on all three. Bengali: not significant. English recall
+gains come mostly from degenerative spine (0.17 -> 0.43), cardiomegaly
+(0.09 -> 0.18), effusion and granuloma; per-finding support is 1-14 studies.
