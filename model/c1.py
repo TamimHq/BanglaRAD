@@ -74,6 +74,12 @@ def prepare(a):
 
 # ---------------------------------------------------------------- evaluation
 
+def precision(ref, hyp):
+    tp = sum(len(r & h) for r, h in zip(ref, hyp))
+    fp = sum(len(h - r) for r, h in zip(ref, hyp))
+    return tp / (tp + fp) if tp + fp else 0.0
+
+
 def recall(ref, hyp):
     tp = sum(len(r & h) for r, h in zip(ref, hyp))
     fn = sum(len(r - h) for r, h in zip(ref, hyp))
@@ -101,10 +107,11 @@ def pooled(pairs, n=5000, seed=0):
         b_v = [fn(r, b) for r, x, b in pairs]
         diff = sum(bv - av for av, bv in zip(a_v, b_v)) / len(pairs)
         bs = sorted(boots[m])
-        p = 2 * min(sum(x <= 0 for x in bs), sum(x >= 0 for x in bs)) / n
+        p_nb = sum(x <= 0 for x in bs) / n          # P(B not better), as pooled_eval.py
+        p2 = 2 * min(sum(x <= 0 for x in bs), sum(x >= 0 for x in bs)) / n
         out[m] = {"A": round(sum(a_v) / len(a_v), 4), "B": round(sum(b_v) / len(b_v), 4),
                   "diff": round(diff, 4), "ci95": [round(bs[int(0.025 * n)], 4), round(bs[int(0.975 * n)], 4)],
-                  "p": round(min(1.0, p), 4)}
+                  "p_not_better": round(p_nb, 4), "p_two_sided": round(min(1.0, p2), 4), "resamples": n}
     return out
 
 
@@ -137,7 +144,8 @@ def evaluate(a):
             hyp = [label(x, "bn") for x in d["generated"]]
             s = nlg_scores(d["reference"].tolist(), d["generated"].tolist(), "bn")
             rows.append({"system": sysname, "seed": seed, "BLEU-4": s["BLEU-4"], "CIDEr": s["CIDEr"],
-                         "micro_f1": micro_f1(ref, hyp), "recall": recall(ref, hyp),
+                         "micro_f1": micro_f1(ref, hyp), "precision": precision(ref, hyp),
+                         "recall": recall(ref, hyp),
                          "abnormal_f1": abnormal_f1(ref, hyp),
                          "unique_reports": d["generated"].nunique()})
     per = pd.DataFrame(rows)
@@ -162,7 +170,7 @@ def evaluate(a):
         if "bn_status" in tr else {}
     res = {"studies": len(uids), "translation_accepted": status, "pooled_tests": tests,
            "mean_sd": {s: {m: [round(mean.loc[s, (m, "mean")], 4), round(mean.loc[s, (m, "std")], 4)]
-                           for m in ("BLEU-4", "CIDEr", "micro_f1", "recall", "abnormal_f1")}
+                           for m in ("BLEU-4", "CIDEr", "micro_f1", "precision", "recall", "abnormal_f1")}
                        for s in mean.index}}
     with open(os.path.join(a.out, "c1_results.json"), "w") as f:
         json.dump(res, f, indent=1)
@@ -175,13 +183,14 @@ def evaluate(a):
             v = res["mean_sd"][s]
             print(f"{s:10s} " + " ".join(f"{v[m][0]:7.3f} ({v[m][1]:.3f})"
                                          for m in ("BLEU-4", "CIDEr", "micro_f1", "recall", "abnormal_f1")))
-    print("\nPooled paired bootstrap over seeds (B minus A)")
+    print(f"\nPooled paired bootstrap over seeds (B minus A, {a.n} resamples; P = P(B not better))")
     for name, t in tests.items():
         print(f"  {name}:")
         for m in METRICS:
             r = t[m]
             print(f"    {m:12s} {r['A']:.3f} -> {r['B']:.3f}  diff {r['diff']:+.3f} "
-                  f"(95% CI {r['ci95'][0]:+.3f} to {r['ci95'][1]:+.3f}), P = {r['p']:.3f}")
+                  f"(95% CI {r['ci95'][0]:+.3f} to {r['ci95'][1]:+.3f}), "
+                  f"P {'< ' + format(1 / a.n, '.4f') if r['p_not_better'] == 0 else '= ' + format(r['p_not_better'], '.3f')}")
     if status:
         print(f"\nTranslations that passed every check: {status}")
     print(f"\nwritten: {a.out}/c1_results.json, per_run.csv, predictions/")

@@ -1,0 +1,288 @@
+sentence,bn,back,chrf,ok,inline,reasons,attempts,model
+the heart is not significantly enlarged,হৃদপিণ্ড উল্লেখযোগ্যভাবে প্রসারিত হয় না।,The heart does not expand significantly.,0.5658,1,,,1,facebook/nllb-200-distilled-600M
+there are calcified aorta,ক্যালসিফাইড অ্যাওর্টা আছে।,There's a calcified aorta.,0.73,1,,,1,facebook/nllb-200-distilled-600M
+arthritic changes of the skeletal structures are normal,স্কেলেটের কাঠামোর আর্থ্রাইটিক পরিবর্তন স্বাভাবিক।,Arthritic changes in the structure of the skeleton are normal.,0.7603,1,,,1,facebook/nllb-200-distilled-600M
+normal,স্বাভাবিক।,It's all right.,0.1045,1,,,1,facebook/nllb-200-distilled-600M
+no pleural effusion is identified,কোন প্লুরাল ইফিউশন সনাক্ত করা হয়নি।,No plural effusion was detected.,0.4749,1,,,1,facebook/nllb-200-distilled-600M
+cardiac and mediastinal contours are unremarkable,হৃদপিণ্ড ও মিডিয়াস্টিনামের কনট্যুর হয় স্বাভাবিক .,The contours of the heart and mediastinum are normal.,0.4288,1,,,1,facebook/nllb-200-distilled-600M
+there is no focal air space opacities pleural effusion or pneumothorax,কোন ফোকাল এয়ারস্পেস অপাসিটি প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,There is no focal airspace facility plural effusion or pneumothorax.,0.7895,1,,,1,facebook/nllb-200-distilled-600M
+are grossly unremarkable,কি সামগ্রিকভাবে স্বাভাবিক .,What a natural thing to do.,0.0731,1,,,2,facebook/nllb-200-distilled-600M
+are normal,স্বাভাবিক।,It's all right.,0.0803,1,,,1,facebook/nllb-200-distilled-600M
+lung volumes are low,ফুসফুস ভলিউম কম।,Pulmonary volume is low.,0.3667,1,,,1,facebook/nllb-200-distilled-600M
+there is no infiltrates,কোন ইনফিলট্রেট নেই .,There are no infiltrates.,0.7381,1,,,1,facebook/nllb-200-distilled-600M
+heart and mediastinum are normal,হৃদপিণ্ড এবং মিডিয়াস্টিনাম স্বাভাবিক।,The heart and mediastinum are normal.,0.9778,1,,,1,facebook/nllb-200-distilled-600M
+there are calcified right hilar and mediastinal contour,এখানে ক্যালসিফাইড ডান হাইলার এবং মিডিয়াস্টিনাল কনট্যুর আছে।,Here's the calcified right healer and the mediastinal contour.,0.7181,1,,,1,facebook/nllb-200-distilled-600M
+degenerative changes in the spine,ক্ষয়জনিত পরিবর্তন মেরুদণ্ডে.,Damaging changes in the spine.,0.6073,1,,,1,facebook/nllb-200-distilled-600M
+there is mild cardiomegaly,সেখানে হালকা কার্ডিওমেগালি আছে .,There's a slight cardiomegaly.,0.6001,1,,,1,facebook/nllb-200-distilled-600M
+the aorta is tortuous,অ্যাওর্টা হল টরটুয়াস ।,Aorta is the tortoise.,0.4911,1,,,1,facebook/nllb-200-distilled-600M
+there are increased interstitial markings throughout the lungs are mildly hypoinflated,ফুসফুস জুড়ে ইন্টারস্টিশিয়াল মার্কিংস বৃদ্ধি পায় এবং হালকাভাবে হাইপোগ্রাফি করা হয়।,Interstitial markings across the lungs are increased and slightly hypographic.,0.5618,1,,,1,facebook/nllb-200-distilled-600M
+there is no focal infiltrate or effusion,কোন ফোকাল ইনফিলট্রেট বা ইফিউশন নেই।,There's no focal infiltrate or effusion.,0.8892,1,,,1,facebook/nllb-200-distilled-600M
+bony structures reveal no acute abnormalities,হাড়ের কাঠামো কোন তীব্র অস্বাভাবিকতা প্রকাশ করে না।,The bone structure does not show any severe abnormalities.,0.5675,1,,,1,facebook/nllb-200-distilled-600M
+frontal and lateral views of the chest show normal size and configuration of the cardiac silhouette,বুক এর ফ্রন্টাল এবং ল্যাটেরাল ভিউ দেখায় হৃদপিণ্ডের আকৃতি এর স্বাভাবিক আকার এবং কনফিগারেশন।,The frontal and lateral view of the chest shows the normal shape and configuration of the heart.,0.685,1,,,2,facebook/nllb-200-distilled-600M
+normal mediastinal contour pulmonary and vasculature central airways and lung volumes,স্বাভাবিক মিডিয়াস্টিনাল কনট্যুর ফুসফুস এবং ভাস্কুলেচার কেন্দ্রীয় শ্বাসযন্ত্র এবং ফুসফুস ভলিউম।,The normal mediastinal contour is the pulmonary and vascular central respiratory tract and pulmonary volume.,0.6454,1,,,1,facebook/nllb-200-distilled-600M
+there are degenerative changes of the spine,মেরুদণ্ডের ক্ষয়জনিত পরিবর্তন আছে।,There's a degenerative change in the spine.,0.6975,1,,,2,facebook/nllb-200-distilled-600M
+there are atherosclerotic changes of the aorta,অ্যাওর্টা এর এথেরোস্ক্লেরোটিক পরিবর্তন ঘটে।,Aortic atherosclerotic changes occur.,0.6032,1,,,1,facebook/nllb-200-distilled-600M
+scoliosis and mediastinal lymph,স্কোলিওসিস এবং মিডিয়াস্টিনাল লিম্ফ।,Scoliosis and mediastinal lymph.,1.0,1,,,1,facebook/nllb-200-distilled-600M
+there are no focal air space consolidations,কোন ফোকাল এয়ারস্পেস কনসোলিডেশন নেই .,There is no focal airspace consolidation.,0.8037,1,,,1,facebook/nllb-200-distilled-600M
+the hilar and mediastinal contours are normal,হাইলার এবং মিডিয়াস্টিনাল কনট্যুর স্বাভাবিক।,The hilar and mediastinal contours are normal.,1.0,1,,,1,facebook/nllb-200-distilled-600M
+the heart and lungs have in the interval,হৃদপিণ্ড এবং ফুসফুস এর মধ্যে রয়েছে।,These include the heart and lungs.,0.5179,1,,,1,facebook/nllb-200-distilled-600M
+the lungs are clear and without focal airspace opacity,ফুসফুস পরিষ্কার এবং ফোকাল এয়ারস্পেস অপাসিটি ছাড়া।,The lungs are clean and without focal airspace.,0.7674,1,,,1,facebook/nllb-200-distilled-600M
+the cardiomediastinal silhouette is normal in size and contour and stable,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট আকার ও কনট্যুর মধ্যে স্বাভাবিক এবং স্থিতিশীল।,The cardiomediastinal silhouette is normal and stable in size and contour.,0.9034,1,,,1,facebook/nllb-200-distilled-600M
+mild tortuosity of the thoracic aorta,হালকা টরচুয়োসিটি এর থোরাসিক অ্যাওর্টা .,The thoracic aorta of the light torchiocyte.,0.5427,1,,,1,facebook/nllb-200-distilled-600M
+there is no focal area of consolidation pneumothorax or pleural effusion,কনসোলিডেশন নিউমোথোরাক্স বা প্লুরাল ইফিউশন এর কোন ফোকাল এলাকা নেই।,Consolidation pneumothorax or plural effusion has no focal area.,0.7734,1,,,1,facebook/nllb-200-distilled-600M
+the are intact,এগুলো অক্ষয়।,These are incorruptible.,0.3641,1,,,1,facebook/nllb-200-distilled-600M
+there is no focal infiltrates,কোন ফোকাল ইনফিলট্রেট নেই .,There is no focal infiltrate.,0.9288,1,,,1,facebook/nllb-200-distilled-600M
+heart size is upper limits of normal pulmonary vascularity within normal limits,হৃদপিণ্ড আকার হল স্বাভাবিক পালমোনারি ভাস্কুলারিটি স্বাভাবিক সীমার মধ্যে এর উপরের সীমা।,The size of the heart is the upper limit of the normal pulmonary vascularity within the normal range.,0.6587,1,,,1,facebook/nllb-200-distilled-600M
+there is no acute osseus abnormality,অস্থির অস্বাভাবিকতা নেই।,There are no abnormalities of instability.,0.437,1,,,1,facebook/nllb-200-distilled-600M
+stable mild cardiomegaly,স্থিতিশীল হালকা কার্ডিওমেগালি .,Stable light cardiomegaly .,0.6816,1,,,1,facebook/nllb-200-distilled-600M
+there is no pneumothorax pleural effusion or focal airspace disease,নিউমোথোরাক্স প্লুরাল ইফিউশন বা ফোকাল এয়ারস্পেস ডিজিজ নেই।,There is no pneumothorax plural effusion or focal airspace disease.,0.9404,1,,,1,facebook/nllb-200-distilled-600M
+bony structures intact,হাড়ের কাঠামো অক্ষত।,The bone structure is intact.,0.6662,1,,,1,facebook/nllb-200-distilled-600M
+heart size is mildly enlarged,হৃদপিণ্ড আকার সামান্য বাড়ানো হয়।,The size of the heart is slightly enlarged.,0.5161,1,,,1,facebook/nllb-200-distilled-600M
+mild degenerative changes of the spine,মেরুদণ্ডের হালকা ক্ষয়জনিত পরিবর্তন।,Minor damage to the spinal cord.,0.234,1,,,3,facebook/nllb-200-distilled-600M
+cardiomediastinal silhouette is unremarkable,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট হল স্বাভাবিক ।,Cardiomediastinal silhouette is normal.,0.72,1,,,1,facebook/nllb-200-distilled-600M
+the mediastinum is normal,মিডিয়াস্টিনাম স্বাভাবিক।,The mediastinum is normal.,1.0,1,,,1,facebook/nllb-200-distilled-600M
+heart size within normal limits stable mediastinal and hilar contours,হৃদপিণ্ড আকার স্বাভাবিক সীমার মধ্যে স্থিতিশীল মিডিয়াস্টিনাল এবং হাইলার কনট্যুর ।,The mediastinal and hilar contours are stable within the normal range of cardiac size.,0.6527,1,,,1,facebook/nllb-200-distilled-600M
+calcified lymph are present,ক্যালসিফাইড লিম্ফ উপস্থিত আছে।,Calcified lymph is present.,0.755,1,,,1,facebook/nllb-200-distilled-600M
+there are degenerative changes in the thoracic spine,ক্ষয়জনিত পরিবর্তন এর মধ্যে বক্ষীয় মেরুদণ্ড আছে।,The degenerative changes include the lateral spine.,0.61,1,,,1,facebook/nllb-200-distilled-600M
+there is no focal airspace consolidation pneumothorax or large pleural effusion,কোন ফোকাল এয়ারস্পেস কনসোলিডেশন নিউমোথোরাক্স বা বড় প্লুরাল ইফিউশন নেই।,There is no focal airspace consolidation pneumothorax or major plural effusion.,0.8582,1,,,1,facebook/nllb-200-distilled-600M
+normal heart and mediastinal contours,স্বাভাবিক হৃদপিণ্ড এবং মিডিয়াস্টিনাল কনট্যুর ।,Normal heart and mediastinal contour.,0.9473,1,,,1,facebook/nllb-200-distilled-600M
+normal pulmonary vasculature,স্বাভাবিক পালমোনারি ভাস্কুলেচার .,Normal pulmonary sculpture.,0.6806,1,,,1,facebook/nllb-200-distilled-600M
+bony thorax intact,হাড়ের থ্রক্স অক্ষত।,The thorax of the bone is intact.,0.5232,1,,,1,facebook/nllb-200-distilled-600M
+there are opacities in both lung bases compatible with scarring or atelectasis,উভয় ফুসফুসের নিচের অংশ ক্ষতচিহ্ন বা অ্যাটেলেকটেসিস এর সাথে সামঞ্জস্যপূর্ণ অপাসিটি রয়েছে।,The lower part of both lungs has consistent apathy with ulcers or athletecises.,0.2944,1,,,1,facebook/nllb-200-distilled-600M
+no acute infiltrate is seen,কোন তীব্র ইনফিলট্রেট দেখা যায় না।,There's no sign of severe infiltration.,0.4061,1,,,1,facebook/nllb-200-distilled-600M
+arthritic changes throughout the skeletal structures are noted,স্কেলেটাল স্ট্রাকচার জুড়ে আর্থ্রাইটিক পরিবর্তন লক্ষ্য করা হয়।,Arthritic changes were observed throughout the skeletal structure.,0.7832,1,,,1,facebook/nllb-200-distilled-600M
+the heart is mildly enlarged,হৃদপিণ্ড সামান্য প্রসারিত হয়।,The heart expands slightly.,0.3231,1,,,1,facebook/nllb-200-distilled-600M
+the hilar and mediastinal contours are stable,হাইলার এবং মিডিয়াস্টিনাল কনট্যুর স্থিতিশীল।,The healer and mediastinal contours are stable.,0.8595,1,,,1,facebook/nllb-200-distilled-600M
+the mediastinum is within normal limits,মিডিয়াস্টিনাম হল স্বাভাবিক সীমার মধ্যে ।,The mediastinum is within normal range.,0.7937,1,,,1,facebook/nllb-200-distilled-600M
+there is a calcified right lower lobe granuloma,নীচের ডানদিকে একটি ক্যালসিফাইড খণ্ড গ্রানুলোমা আছে।,Below to the right is a calcified fragment of granuloma.,0.5709,1,,,1,facebook/nllb-200-distilled-600M
+there are small right pleural effusion with bibasilar air space opacities are also present,ছোট ডান প্লুরাল ইফিউশন সঙ্গে বাইবেসিলার এয়ারস্পেস অপাসিটিও উপস্থিত।,There is also a Biblical Aerospace Opposite with a small right plural effusion.,0.4591,1,,,1,facebook/nllb-200-distilled-600M
+there is a calcified granuloma in the left upper lung,বাম উপরের অংশে ক্যালসিফাইড গ্রানুলোমা একটি ফুসফুস আছে।,On the upper left side is a calcified granulomatous lung.,0.6663,1,,,3,facebook/nllb-200-distilled-600M
+calcified hilar lymph,ক্যালসিফাইড হাইলার লিম্ফ।,Calcified healer's lymph.,0.6194,1,,,1,facebook/nllb-200-distilled-600M
+calcified granuloma,ক্যালসিফাইড গ্রানুলোমা .,Calcified granuloma.,1.0,1,,,2,facebook/nllb-200-distilled-600M
+calcified granulomas,ক্যালসিফাইড গ্রানুলোমা .,Calcified granuloma.,0.9033,1,,,2,facebook/nllb-200-distilled-600M
+there are mild degenerative changes of the spine,মেরুদণ্ডের সামান্য ক্ষয়জনিত পরিবর্তন রয়েছে।,There are slight degenerative changes in the spine.,0.7179,1,degenerative change,,4,facebook/nllb-200-distilled-600M
+heart size and mediastinal contour are within normal limits,হৃদপিণ্ড আকার এবং মিডিয়াস্টিনাল কনট্যুর হল স্বাভাবিক সীমার মধ্যে ।,Heart size and mediastinal contour are within normal range.,0.8651,1,,,1,facebook/nllb-200-distilled-600M
+the lungs are hyperexpanded,ফুসফুস হল হাইপারএক্সপ্যান্ডেড ।,The lungs are hyperexpanded.,1.0,1,,,1,facebook/nllb-200-distilled-600M
+there are degenerative changes of the thoracic spine,সেখানে ক্ষয়জনিত পরিবর্তন এর বক্ষীয় মেরুদণ্ড আছে।,There's a degenerate change in its lateral spine.,0.4293,1,,,1,facebook/nllb-200-distilled-600M
+there is no acute bone abnormality,কোন তীব্র হাড়ের অস্বাভাবিকতা নেই .,There are no severe bone abnormalities.,0.5627,1,,,1,facebook/nllb-200-distilled-600M
+arthritic changes of noted,অস্থি রোগের লক্ষণীয় পরিবর্তন।,Significant changes in bone disease.,0.2755,1,,,1,facebook/nllb-200-distilled-600M
+there are low lung volumes with associated bronchovascular crowding and basilar subsegmental atelectasis,কম ফুসফুস ভলিউম রয়েছে যার সাথে সম্পর্কিত ব্রঙ্কোভাস্কুলার ভিড় এবং বেসিলার সাবসেগমেন্টাল অ্যাটেলেকটেসিস ।,There is low pulmonary volume associated with bronchovascular congestion and basillary subsegmental athletaxis.,0.5651,1,,,1,facebook/nllb-200-distilled-600M
+there is no focal consolidation or pleural effusions,কোন ফোকাল কনসোলিডেশন বা প্লুরাল ইফিউশন নেই।,There is no focal consolidation or plural effusion.,0.8836,1,,,1,facebook/nllb-200-distilled-600M
+degenerative changes of the spine,মেরুদণ্ডের ক্ষয়জনিত পরিবর্তন।,Damage to the spinal cord.,0.2349,1,degenerative change,,4,facebook/nllb-200-distilled-600M
+the pulmonary vascularity is within normal limits in appearance,পালমোনারি ভাস্কুলারিটি এর চেহারা স্বাভাবিক সীমার মধ্যে।,The appearance of pulmonary vascularity is within normal range.,0.7576,1,,,1,facebook/nllb-200-distilled-600M
+there is no focal air space opacities,কোন ফোকাল এয়ারস্পেস অপাসিটি নেই .,There is no focal airspace.,0.7084,1,,,1,facebook/nllb-200-distilled-600M
+there is no pleural effusions or pneumothorax,প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,There is no plural effusion or pneumothorax.,0.8175,1,,,1,facebook/nllb-200-distilled-600M
+aorta is tortuous,অ্যাওর্টা হল টরটুয়াস ।,Aorta is the tortoise.,0.5083,1,,,1,facebook/nllb-200-distilled-600M
+the lungs are are clear,ফুসফুস পরিষ্কার।,The lungs are clear.,0.8226,1,,,1,facebook/nllb-200-distilled-600M
+heart size mediastinal contour and pulmonary vascularity are within normal limits,হৃদপিণ্ড আকার মিডিয়াস্টিনাল কনট্যুর এবং পালমোনারি ভাস্কুলারিটি হল স্বাভাবিক সীমার মধ্যে ।,Heart size mediastinal contour and pulmonary vascularity are within normal range.,0.9041,1,,,1,facebook/nllb-200-distilled-600M
+no focal consolidation suspicious pulmonary opacity large pleural effusion or pneumothorax is identified,কোন ফোকাল কনসোলিডেশন সন্দেহজনক পালমোনারি অপাসিটি বড় প্লুরাল ইফিউশন বা নিউমোথোরাক্স সনাক্ত করা হয়নি।,No focal consolidation suspected pulmonary impairment major plural effusion or pneumothorax was detected.,0.624,1,,,1,facebook/nllb-200-distilled-600M
+there is no acute displaced rib fracture,কোন তীব্র স্থানচ্যুত পাঁজর ভাঙা নেই।,There are no severely displaced limbs broken.,0.3311,1,,,1,facebook/nllb-200-distilled-600M
+lung volumes and bronchovascular crowding,ফুসফুস ভলিউম এবং ব্রঙ্কোভাসকুলার ভিড়।,Pulmonary volume and bronchoscular mass.,0.447,1,,,1,facebook/nllb-200-distilled-600M
+<unk> interstitial markings,ইন্টারস্টিশিয়াল মার্কিংস .,The interstitial markings.,0.7998,1,,,1,facebook/nllb-200-distilled-600M
+degenerative changes of the thoracic spine osteophytes,ক্ষয়জনিত পরিবর্তন এর বক্ষীয় মেরুদণ্ড অস্টিওফাইট .,The degenerative changes of the lateral spine osteophyte.,0.7502,1,,,1,facebook/nllb-200-distilled-600M
+the heart is top normal in size,হৃদপিণ্ড এর আকার সর্বোচ্চ।,The size of the heart is maximal.,0.4438,1,,,1,facebook/nllb-200-distilled-600M
+the aorta is atherosclerotic,অ্যাওর্টা এথেরোস্ক্লেরোটিক।,The aorta is atherosclerotic.,1.0,1,,,1,facebook/nllb-200-distilled-600M
+there is eventration of the right hemidiaphragm,ডানদিকে ইভেন্ট্রেশন আছে হেমিডায়াফ্রাম ।,There's a hemidiaphragm on the right.,0.5175,1,,,1,facebook/nllb-200-distilled-600M
+degenerative changes are present in the spine,ক্ষয়জনিত পরিবর্তন মেরুদণ্ডে উপস্থিত থাকে।,The degenerative changes are present in the spinal cord.,0.9158,1,,,1,facebook/nllb-200-distilled-600M
+there is no focal pulmonary consolidation pleural effusion or pneumothorax,কোন ফোকাল ফুসফুস কনসোলিডেশন প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,There is no focal lung consolidation plural effusion or pneumothorax.,0.7845,1,,,1,facebook/nllb-200-distilled-600M
+mild degenerative changes thoracic spine,হালকা ক্ষয়জনিত পরিবর্তন বক্ষীয় মেরুদণ্ড .,Light corrosive changes to the lateral spine.,0.4254,1,,,1,facebook/nllb-200-distilled-600M
+there is no large pleural fluid,কোন বড় প্লেরাল তরল নেই।,There's no major pleural fluid.,0.5738,1,,,1,facebook/nllb-200-distilled-600M
+the are grossly normal,তারা সামগ্রিকভাবে স্বাভাবিক।,They're totally normal.,0.4542,1,grossly,,4,facebook/nllb-200-distilled-600M
+trachea is midline,শ্বাসনালী মধ্য লাইন।,The middle line of the respiratory tract.,0.2864,1,,,1,facebook/nllb-200-distilled-600M
+there is no pneumothorax pleural effusion focal airspace disease,কোন নিউমোথোরাক্স প্লুরাল ইফিউশন ফোকাল এয়ারস্পেস ডিজিজ নেই।,There is no pneumothorax plural effusion focal airspace disease.,0.9382,1,,,1,facebook/nllb-200-distilled-600M
+there is no visible pleural effusion,কোন দৃশ্যমান প্লুরাল ইফিউশন নেই .,There is no visible plural effusion.,0.8836,1,,,1,facebook/nllb-200-distilled-600M
+there mild degenerative changes of the thoracic spine,সেখানে হালকা ক্ষয়জনিত পরিবর্তন এর বক্ষীয় মেরুদণ্ড .,There's a slight deterioration of the lateral spine.,0.3081,1,,,1,facebook/nllb-200-distilled-600M
+there is no visible pneumothorax,কোন দৃশ্যমান নিউমোথোরাক্স নেই .,There is no visible pneumothorax.,1.0,1,,,1,facebook/nllb-200-distilled-600M
+the cardiac silhouette,হৃদপিণ্ডের আকৃতি .,The shape of the heart.,0.1477,1,,,1,facebook/nllb-200-distilled-600M
+the are grossly clear,সামগ্রিকভাবে পরিষ্কার।,It's totally clear.,0.3699,1,grossly,,4,facebook/nllb-200-distilled-600M
+the osseous structures are grossly normal,অস্থি কাঠামো হল সামগ্রিকভাবে স্বাভাবিক।,The bone structure is generally normal.,0.4441,1,,,1,facebook/nllb-200-distilled-600M
+visualized osseous structures are unremarkable in appearance,ভিজ্যুয়ালাইজড অস্থি কাঠামো স্বাভাবিক চেহারা।,The visualized bone structure looks normal.,0.3349,1,,,1,facebook/nllb-200-distilled-600M
+there is a left base opacity,বাম বেস আছে অপাসিটি .,There's no access to the left base.,0.3929,1,,,1,facebook/nllb-200-distilled-600M
+the heart is normal,হৃদপিণ্ড স্বাভাবিক।,The heart is normal.,1.0,1,,,1,facebook/nllb-200-distilled-600M
+scarring is noted in the lingula,ক্ষতচিহ্ন লিঙ্গুলায় নোট করা হয়।,Wound marks are noted on the tongue.,0.2367,1,,,1,facebook/nllb-200-distilled-600M
+arthritic changes of l1 changes in the skeletal structures are noted,স্কেলেটাল স্ট্রাকচারগুলিতে l1 পরিবর্তনগুলির আর্থ্রাইটিক পরিবর্তনগুলি লক্ষ্য করা হয়।,Arthritic changes of l1 changes in skeletal structures are observed.,0.8182,1,,,1,facebook/nllb-200-distilled-600M
+vascular calcification is noted,ভাস্কুলার ক্যালসিফিকেশন লক্ষ্য করা হয়।,Vascular calcification is observed.,0.7957,1,,,1,facebook/nllb-200-distilled-600M
+the heart size is enlarged,হৃদপিণ্ড আকার বাড়ানো হয়েছে।,The heart has been enlarged.,0.5843,1,,,1,facebook/nllb-200-distilled-600M
+mediastinal contour is normal,মিডিয়াস্টিনাল কনট্যুর স্বাভাবিক।,The mediastinal contour is normal.,0.976,1,,,1,facebook/nllb-200-distilled-600M
+there are streaky streaky bibasilar opacities,সেখানে ধারাবাহিক ধারাবাহিক বাইবেসিলার অপাসিটি আছে .,There's the absence of a continuous series of Bibles.,0.203,1,,,1,facebook/nllb-200-distilled-600M
+degenerative changes of the thoracic spine,ক্ষয়জনিত পরিবর্তন এর বক্ষীয় মেরুদণ্ড .,Damaging changes to the lateral spine.,0.3233,1,,,1,facebook/nllb-200-distilled-600M
+there are diminished lung volumes with atelectasis,অ্যাটেলেকটেসিস এর সাথে ফুসফুস ভলিউম হ্রাস পেয়েছে।,Pulmonary volume decreases with athleteosis.,0.3597,1,,,1,facebook/nllb-200-distilled-600M
+the cardiac silhouette is within normal limits,হৃদপিণ্ডের আকৃতি হল স্বাভাবিক সীমার মধ্যে ।,The shape of the heart is within normal range.,0.3768,1,,,1,facebook/nllb-200-distilled-600M
+there is no acute bony abnormality identified,কোন তীব্র হাড়ের অস্বাভাবিকতা সনাক্ত করা হয়নি।,No severe bone abnormalities have been detected.,0.3638,1,,,1,facebook/nllb-200-distilled-600M
+there is no suspicious pulmonary opacities,কোন সন্দেহজনক পালমোনারি অপাসিটি নেই .,There is no suspicious pulmonary embolism.,0.7438,1,,,1,facebook/nllb-200-distilled-600M
+there is no evidence of pneumothorax,নিউমোথোরাক্স এর কোন প্রমাণ নেই।,There is no evidence of pneumothorax.,1.0,1,,,1,facebook/nllb-200-distilled-600M
+cardiomediastinal silhouettes are within normal limits,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট হয় স্বাভাবিক সীমার মধ্যে .,The cardiomediastinal silhouette is within normal range.,0.7375,1,,,1,facebook/nllb-200-distilled-600M
+lungs are clear without focal consolidation pneumothorax or pleural effusion,ফুসফুস ফোকাল কনসোলিডেশন নিউমোথোরাক্স বা প্লুরাল ইফিউশন ছাড়া পরিষ্কার।,Pulmonary focal consolidation is clear without pneumothorax or plural effusion.,0.7609,1,,,1,facebook/nllb-200-distilled-600M
+bony thorax is unremarkable,হাড়ের থ্রোক্স হল স্বাভাবিক .,Bone thorax is normal.,0.353,1,,,1,facebook/nllb-200-distilled-600M
+arthritic changes are noted,আর্থ্রাইটিস পরিবর্তন লক্ষ্য করা হয়।,Changes in arthritis have been observed.,0.4888,1,,,1,facebook/nllb-200-distilled-600M
+the cardiac silhouette mediastinal contours are within normal limits,হৃদপিণ্ডের আকৃতি মিডিয়াস্টিনাল কনট্যুর হল স্বাভাবিক সীমার মধ্যে ।,The mediastinal contour of the heart is within normal range.,0.5155,1,,,1,facebook/nllb-200-distilled-600M
+there are low lung volumes,সেখানে কম ফুসফুস ভলিউম রয়েছে।,There's less lung volume.,0.5187,1,,,1,facebook/nllb-200-distilled-600M
+there is no focal opacities,কোন ফোকাল অপাসিটি নেই .,There's no focal length.,0.3932,1,,,1,facebook/nllb-200-distilled-600M
+prior granulomatous disease,প্রিরিয়র গ্রানুলোম্যাটাস ডিজিজ .,Prior granulomatous disease.,1.0,1,,,1,facebook/nllb-200-distilled-600M
+stable enlargement of the cardiac silhouette stable mediastinal contours,হৃদপিণ্ডের আকৃতি স্থিতিশীল মিডিয়াস্টিনাল কনট্যুর স্থিতিশীল সম্প্রসারণ।,The shape of the heart is a steady expansion of the mediastinal contour.,0.3912,1,,,1,facebook/nllb-200-distilled-600M
+increased interstitial markings in the central lungs and bases right greater than left,কেন্দ্রীয় ফুসফুস এ ইন্টারস্টিশিয়াল মার্কিংস বৃদ্ধি পেয়েছে এবং বামের চেয়ে ডান বেস বড়।,The interstitial markings in the central lung are increased and the right base is larger than the left.,0.6971,1,,,1,facebook/nllb-200-distilled-600M
+the heart size and mediastinal silhouette are within normal limits for contour,হৃদপিণ্ড আকার এবং মিডিয়াস্টিনাল সিলুয়েট কনট্যুরের জন্য স্বাভাবিক সীমার মধ্যে।,Within normal range for cardiac size and mediastinal silhouette contour.,0.6665,1,,,1,facebook/nllb-200-distilled-600M
+the heart size is mildly enlarged,হৃদপিণ্ড আকারটি সামান্য প্রসারিত হয়।,The size of the heart is slightly enlarged.,0.5805,1,,,1,facebook/nllb-200-distilled-600M
+the pulmonary and mediastinum are within normal limits,ফুসফুস এবং মিডিয়াস্টিনাম হল স্বাভাবিক সীমার মধ্যে ।,The lungs and mediastinum are within normal range.,0.6413,1,,,1,facebook/nllb-200-distilled-600M
+there is no focal airspace opacity,কোন ফোকাল এয়ারস্পেস অপাসিটি নেই .,There is no focal airspace.,0.7519,1,,,1,facebook/nllb-200-distilled-600M
+there is no focal opacity,কোন ফোকাল অপাসিটি নেই .,There's no focal length.,0.4172,1,,,1,facebook/nllb-200-distilled-600M
+there are streaky opacities bilaterally,দ্বিপাক্ষিকভাবে ধারাবাহিক অপাসিটি আছে।,There is a continuous bilateral gap.,0.3604,1,,,3,facebook/nllb-200-distilled-600M
+there are calcified mediastinal lymph,এখানে ক্যালসিফাইড মিডিয়াস্টিনাল লিম্ফ রয়েছে।,This is calcified mediastinal lymph.,0.7699,1,,,1,facebook/nllb-200-distilled-600M
+arthritic changes of the spine,মেরুদণ্ডের আর্থ্রাইটিক পরিবর্তন।,Arthritic changes in the spine.,0.8105,1,,,1,facebook/nllb-200-distilled-600M
+no focal consolidation pleural effusion or pneumothorax is identified,কোন ফোকাল কনসোলিডেশন প্লুরাল ইফিউশন বা নিউমোথোরাক্স সনাক্ত করা হয়নি।,No focal consolidation plural effusion or pneumothorax was detected.,0.7592,1,,,1,facebook/nllb-200-distilled-600M
+no acute osseous abnormality identified,কোন তীব্র অস্থির অস্বাভাবিকতা সনাক্ত করা হয়নি।,No abnormalities of severe instability have been detected.,0.3684,1,,,1,facebook/nllb-200-distilled-600M
+heart size upper limits of normal pulmonary vascularity within normal limits,হৃদপিণ্ড আকার স্বাভাবিক পালমোনারি ভাস্কুলারিটি স্বাভাবিক সীমার মধ্যে এর উপরের সীমা।,The size of the heart is the upper limit of the normal pulmonary vascularity within the normal range.,0.6842,1,,,1,facebook/nllb-200-distilled-600M
+the cardiomediastinal silhouette and vasculature are within normal limits for size and contour,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট এবং ভাস্কুলেচার আকার ও কনট্যুর এর জন্য স্বাভাবিক সীমার মধ্যে ।,Within normal range for cardiomediastinal silhouette and vascular size and contour.,0.7521,1,,,1,facebook/nllb-200-distilled-600M
+the lungs are normally inflated and clear,ফুসফুস হয় স্বাভাবিকভাবে স্ফীত এবং পরিষ্কার.,The lungs are naturally swollen and clear.,0.5585,1,,,1,facebook/nllb-200-distilled-600M
+arthritic are noted,আর্থ্রাইটিস লক্ষণীয়।,Arthritis is noticeable.,0.4489,1,,,1,facebook/nllb-200-distilled-600M
+the thoracic aorta is tortuous,থোরাসিক অ্যাওর্টা হল টরটুয়াস ।,The thoracic aorta is the tortoise.,0.7306,1,,,1,facebook/nllb-200-distilled-600M
+there is no pneumothorax pleural effusion or focal airspace consolidation,নিউমোথোরাক্স প্লুরাল ইফিউশন বা ফোকাল এয়ারস্পেস কনসোলিডেশন নেই।,There is no pneumothorax plural effusion or focal airspace consolidation.,0.9462,1,,,1,facebook/nllb-200-distilled-600M
+heart size remains normal,হৃদপিণ্ড আকার স্বাভাবিক থাকে।,The size of the heart is normal.,0.4564,1,,,1,facebook/nllb-200-distilled-600M
+the lungs are clear with no pleural effusion or pneumothorax,ফুসফুস কোন প্লুরাল ইফিউশন বা নিউমোথোরাক্স ছাড়া পরিষ্কার।,The lungs are clear without plural effusion or pneumothorax.,0.86,1,,,1,facebook/nllb-200-distilled-600M
+there is no visualized pneumothorax,কোন ভিজ্যুয়ালাইজড নিউমোথোরাক্স নেই .,There is no visualized pneumothorax.,1.0,1,,,1,facebook/nllb-200-distilled-600M
+the cardiomediastinal silhouette is grossly unremarkable,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট হল সামগ্রিকভাবে স্বাভাবিক ।,Cardiomediastinal silhouette is generally normal.,0.6207,1,,,1,facebook/nllb-200-distilled-600M
+heart size mildly enlarged stable mediastinal and hilar contours,হৃদপিণ্ড আকার হালকা প্রসারিত স্থিতিশীল মিডিয়াস্টিনাল এবং হাইলার কনট্যুর ।,The heart is lightly elongated with a stable mediastinal and hilar contour.,0.6256,1,,,1,facebook/nllb-200-distilled-600M
+there is no focal pulmonary opacity pleural effusion or pneumothorax,কোন ফোকাল পালমোনারি অপাসিটি প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,There is no focal pulmonary impairment plural effusion or pneumothorax.,0.8011,1,,,1,facebook/nllb-200-distilled-600M
+the heart and mediastinum are unremarkable,হৃদপিণ্ড এবং মিডিয়াস্টিনাম হল স্বাভাবিক ।,The heart and mediastinum are normal.,0.687,1,,,1,facebook/nllb-200-distilled-600M
+the lungs are clear without infiltrate,ফুসফুস ছাড়া ইনফিলট্রেট পরিষ্কার।,,,0,,without_inverted,3,facebook/nllb-200-distilled-600M
+there is bronchovascular crowding,ব্রঙ্কোভাসকুলার ভিড় আছে।,There's a crowd of Broncos.,0.2961,1,,,1,facebook/nllb-200-distilled-600M
+heart and mediastinal contours within normal limits,হৃদপিণ্ড এবং মিডিয়াস্টিনাল কনট্যুর স্বাভাবিক সীমার মধ্যে ।,The heart and mediastinal contents are within normal range.,0.69,1,,,1,facebook/nllb-200-distilled-600M
+visualized osseous structures intact,ভিজ্যুয়ালাইজড অস্থি কাঠামো অক্ষত।,The visualized bone structure is intact.,0.623,1,,,1,facebook/nllb-200-distilled-600M
+stable cardiomegaly,স্থিতিশীল কার্ডিওমেগালি .,Stable cardiomegaly.,1.0,1,,,1,facebook/nllb-200-distilled-600M
+stable tortuosity of the aorta,স্থিতিশীল টরচুয়োসিটি এর অ্যাওর্টা .,The aorta of stable torchiocity.,0.5471,1,,,1,facebook/nllb-200-distilled-600M
+there is no focal airspace opacities pneumothorax or pleural effusion,কোন ফোকাল এয়ারস্পেস অপাসিটি নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,There is no focal airspace opacity pneumothorax or plural effusion.,0.8531,1,,,1,facebook/nllb-200-distilled-600M
+mild degenerative changes of the thoracic spine,হালকা ক্ষয়জনিত পরিবর্তন এর বক্ষীয় মেরুদণ্ড .,Light corrosive changes of the lateral spine.,0.4813,1,,,1,facebook/nllb-200-distilled-600M
+mild degenerative endplate changes of the spine,মেরুদণ্ডের হালকা অবনতিশীল শেষ প্লেট পরিবর্তন।,Light deterioration of the last plate of the spine.,0.3659,1,,,1,facebook/nllb-200-distilled-600M
+there is no focal consolidation pleural effusion or pneumothoraces,কোন ফোকাল কনসোলিডেশন প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,There is no focal consolidation plural effusion or pneumothorax.,0.8784,1,,,1,facebook/nllb-200-distilled-600M
+are unremarkable,স্বাভাবিক ।,It's all right.,0.0433,1,unremarkable,,4,facebook/nllb-200-distilled-600M
+there are minimal degenerative changes of the spine,মেরুদণ্ডের ন্যূনতম ক্ষয়জনিত পরিবর্তন আছে।,There is minimal damage to the spinal cord.,0.3526,1,,,1,facebook/nllb-200-distilled-600M
+there is tortuosity of the thoracic aorta stable compared with prior,পূর্বের তুলনায় থোরাসিক অ্যাওর্টা স্থিতিশীল টরচুয়োসিটি আছে।,The thoracic aorta has a stable torchiocyte compared to the previous one.,0.5084,1,,,1,facebook/nllb-200-distilled-600M
+there is no focal airspace disease or effusion,কোন ফোকাল এয়ারস্পেস ডিজিজ বা ইফিউশন নেই।,There is no focal airspace disease or effusion.,1.0,1,,,1,facebook/nllb-200-distilled-600M
+the lungs are hypoinflated but grossly clear,ফুসফুস হাইপোইনফ্লেটেড কিন্তু সামগ্রিকভাবে পরিষ্কার।,The lungs are hypoinflated but overall clear.,0.7498,1,,,1,facebook/nllb-200-distilled-600M
+significant degenerative changes of the are again noted bilaterally,"দ্বিপাক্ষিকভাবে আবারও উল্লেখ করা হয়েছে যে, এর মধ্যে উল্লেখযোগ্য ক্ষয়জনিত পরিবর্তন রয়েছে।","Bilaterally, it has been reiterated that there are significant detrimental changes.",0.5021,1,,,1,facebook/nllb-200-distilled-600M
+the lungs are hyperinflated with flattening of the diaphragms and <unk> of the distal pulmonary vasculature,ফুসফুস হল অতিস্ফীত যা ডায়াফ্রাম এবং ডিস্টাল পালমোনারি ভাস্কুলেচার এর কে সমতল করে।,The lung is the superflamma that flatens the diaphragm and distal pulmonary cartilage.,0.4308,1,,,1,facebook/nllb-200-distilled-600M
+heart size is upper limits of normal,হৃদপিণ্ড আকার স্বাভাবিকের উপরের সীমা।,Heart size is above normal.,0.4885,1,,,1,facebook/nllb-200-distilled-600M
+there is no focal air space opacity,কোন ফোকাল এয়ারস্পেস অপাসিটি নেই .,There is no focal airspace.,0.7519,1,,,1,facebook/nllb-200-distilled-600M
+mild congestion without edema,হালকা রক্তসঞ্চয় ছাড়া ইডিমা .,,,0,,without_inverted,3,facebook/nllb-200-distilled-600M
+lungs are expanded and clear of airspace disease,ফুসফুস প্রসারিত হয় এবং এয়ারস্পেস ডিজিজ থেকে মুক্ত হয়।,The lungs expand and are free of aerospace diseases.,0.4998,1,,,1,facebook/nllb-200-distilled-600M
+there is no pneumothorax or pleural effusion,নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,No pneumothorax or plural effusion.,0.742,1,,,1,facebook/nllb-200-distilled-600M
+redemonstrated are endplate <unk> of the vertebral bodies compatible with <unk> changes,পরিবর্তনগুলির সাথে সামঞ্জস্যপূর্ণ মেরুদণ্ডের শরীরের শেষ প্লেট পুনরায় প্রদর্শিত হয়।,"The last plate of the spinal body is reappeared, consistent with the changes.",0.2929,1,,,1,facebook/nllb-200-distilled-600M
+the cardiac silhouette is at the upper limits of normal for size,হৃদপিণ্ডের আকৃতি আকারের জন্য স্বাভাবিকের উপরের সীমাতে রয়েছে।,The shape of the heart is above normal for size.,0.3483,1,,,1,facebook/nllb-200-distilled-600M
+patchy opacities are demonstrated in the left lung base,প্যাচিং অপাসিটি বাম ফুসফুসের নিচের অংশ এ প্রদর্শিত হয়।,The patching obstruction is shown in the lower left lung.,0.3257,1,,,1,facebook/nllb-200-distilled-600M
+there is no focal pulmonary consolidation,কোন ফোকাল ফুসফুস কনসোলিডেশন নেই।,There is no focal lung consolidation.,0.697,1,,,1,facebook/nllb-200-distilled-600M
+minimal degenerative changes of the thoracic spine,বক্ষীয় মেরুদণ্ড এর সর্বনিম্ন ক্ষয়জনিত পরিবর্তন ।,Minimum damage to the spinal cord.,0.2034,1,,,1,facebook/nllb-200-distilled-600M
+calcified granuloma is identified,ক্যালসিফাইড গ্রানুলোমা সনাক্ত করা হয়েছে।,Calcified granuloma has been identified.,0.8148,1,,,1,facebook/nllb-200-distilled-600M
+there are emphysematous changes with increased interstitial markings <unk> in the <unk> and lung bases,এবং ফুসফুসের নিচের অংশ এর মধ্যে বাড়তি ইন্টারস্টিশিয়াল মার্কিংস সহ এমফাইসিমেটাস পরিবর্তন রয়েছে।,"And the lower part of the lungs, including increased interstitial markings, has amphysematous changes.",0.5908,1,,,2,facebook/nllb-200-distilled-600M
+the lungs are clear of focal infiltrates,ফুসফুস ফোকাল ইনফিলট্রেট থেকে মুক্ত।,The lungs are free of focal infiltrate.,0.7273,1,,,1,facebook/nllb-200-distilled-600M
+cardiomediastinal silhouette is within normal limits of size and appearance,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট আকার এবং চেহারা স্বাভাবিক সীমার মধ্যে।,The cardiomediastinal silhouette is within normal range of size and appearance.,0.8646,1,,,1,facebook/nllb-200-distilled-600M
+the pulmonary vascularity is unremarkable,পালমোনারি ভাস্কুলারিটি হল স্বাভাবিক ।,Pulmonary vascularity is normal.,0.6099,1,,,1,facebook/nllb-200-distilled-600M
+limited bone evaluation reveals no acute abnormality,সীমিত হাড়ের মূল্যায়ন কোন তীব্র অস্বাভাবিকতা প্রকাশ করে না।,The limited bone evaluation does not reveal any severe abnormalities.,0.6783,1,,,1,facebook/nllb-200-distilled-600M
+there is incompletely evaluated lumbar levoscoliosis,অসম্পূর্ণভাবে মূল্যায়ন করা হয়েছে লম্বার লেভোস্কোলিওসিস ।,Incomplete evaluation of lumbar levoscoliosis has been made.,0.6369,1,,,1,facebook/nllb-200-distilled-600M
+there are changes of sternotomy and cabg,স্টার্নোটমি এবং cabg এর পরিবর্তন আছে।,,,0,,english_leak,3,facebook/nllb-200-distilled-600M
+there is no focal airspace consolidation pleural effusions or pneumothorax,কোন ফোকাল এয়ারস্পেস কনসোলিডেশন প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,There is no focal airspace consolidation plural effusion or pneumothorax.,0.8939,1,,,1,facebook/nllb-200-distilled-600M
+a few bandlike opacities are present which are to represent small areas of scarring or atelectasis,কিছু ব্যান্ডের মতো অপাসিটি উপস্থিত রয়েছে যা ক্ষতচিহ্ন বা অ্যাটেলেকটেসিস এর ছোট এলাকা প্রতিনিধিত্ব করবে।,Some band-like abscesses are present that will represent small areas of ulcers or athleteces.,0.4694,1,,,1,facebook/nllb-200-distilled-600M
+calcified granuloma is present in the left,ক্যালসিফাইড গ্রানুলোমা বাম দিকে উপস্থিত।,Calcified granuloma appears on the left.,0.66,1,,,1,facebook/nllb-200-distilled-600M
+the lungs are hyperinflated,ফুসফুস হল অতিস্ফীত ।,The lungs are inflated .,0.6894,1,,,1,facebook/nllb-200-distilled-600M
+there is biapical scarring,বিয়াপিকাল ক্ষতচিহ্ন আছে।,There's a biopsy.,0.1807,1,,,1,facebook/nllb-200-distilled-600M
+no acute infiltrate or pleural effusion seen,কোনও তীব্র ইনফিলট্রেট বা প্লুরাল ইফিউশন দেখা যায়নি।,There were no severe inflorescences or plural effusions.,0.416,1,,,1,facebook/nllb-200-distilled-600M
+stable tortuous aorta,স্থিতিশীল টরটুয়াস অ্যাওর্টা .,Stable tortoise aorta.,0.632,1,,,1,facebook/nllb-200-distilled-600M
+there is no pneumothorax pleural effusion or suspicious focal air space opacity,কোন নিউমোথোরাক্স প্লুরাল ইফিউশন বা সন্দেহজনক ফোকাল এয়ারস্পেস অপাসিটি নেই।,There is no pneumothorax plural effusion or suspicious focal airspace opacity.,0.9495,1,,,1,facebook/nllb-200-distilled-600M
+prior granulomatous disease appears stable,পূর্ববর্তী গ্রানুলোম্যাটাস ডিজিজ স্থিতিশীল বলে মনে হচ্ছে।,Previous granulomatous disease appears to be stable.,0.7876,1,,,1,facebook/nllb-200-distilled-600M
+the thoracic spine appears intact,বক্ষীয় মেরুদণ্ড অক্ষত বলে মনে হচ্ছে।,The lateral spine appears to be intact.,0.5535,1,,,1,facebook/nllb-200-distilled-600M
+no acute displaced rib fractures identified,কোনও তীব্র স্থানচ্যুত পাঁজর ভাঙা সনাক্ত করা হয়নি।,No acute displacement fractures have been detected.,0.5641,1,,,1,facebook/nllb-200-distilled-600M
+the heart size and mediastinal contours appear within normal limits,হৃদপিণ্ড আকার এবং মিডিয়াস্টিনাল কনট্যুর স্বাভাবিক সীমার মধ্যে প্রদর্শিত হয়।,The heart size and mediastinal contour appear within normal range.,0.8217,1,,,1,facebook/nllb-200-distilled-600M
+there is no focal airspace consolidation pleural effusion or pneumothorax,কোন ফোকাল এয়ারস্পেস কনসোলিডেশন প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,There is no focal airspace consolidation plural effusion or pneumothorax.,0.9462,1,,,1,facebook/nllb-200-distilled-600M
+the heart is enlarged,হৃদপিণ্ড বড় হয়ে গেছে।,The heart has grown.,0.3878,1,,,1,facebook/nllb-200-distilled-600M
+the lungs are hypoinflated but clear,ফুসফুস হাইপোইনফ্লেটেড কিন্তু পরিষ্কার।,The lungs are hypoinflated but clear.,1.0,1,,,1,facebook/nllb-200-distilled-600M
+degenerative changes of the spine are noted,মেরুদণ্ডের ক্ষয়জনিত পরিবর্তন নোট করা হয়।,Damaging changes to the spine are noted.,0.5754,1,,,1,facebook/nllb-200-distilled-600M
+lungs are clear bilaterally with no focal infiltrate pleural effusion or pneumothoraces,ফুসফুস দ্বিপাক্ষিকভাবে পরিষ্কার এবং কোন ফোকাল ইনফিলট্রেট প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,The lungs are bilaterally clear and have no focal infiltrate plural effusion or pneumothorax.,0.7497,1,,,1,facebook/nllb-200-distilled-600M
+and soft tissues are unremarkable,আর নরম টিস্যু হচ্ছে স্বাভাবিক .,And soft tissue is normal.,0.45,1,,,1,facebook/nllb-200-distilled-600M
+the heart and mediastinum are within normal limits,হৃদপিণ্ড এবং মিডিয়াস্টিনাম হল স্বাভাবিক সীমার মধ্যে ।,The heart and mediastinum are within normal range.,0.8389,1,,,1,facebook/nllb-200-distilled-600M
+the heart is large,হৃদপিণ্ড বড়।,The heart is big.,0.5864,1,,,1,facebook/nllb-200-distilled-600M
+in the interval pulmonary venous engorgement has developed,এই সময়ের মধ্যে ফুসফুস ভেনের ভারসাম্য বৃদ্ধি পায়।,"During this time, the balance of the pulmonary vein increases.",0.3083,1,,,1,facebook/nllb-200-distilled-600M
+also bibasilar interstitial infiltrates are present,এছাড়াও বাইবেসিলার ইন্টারস্টিশিয়াল ইনফিলট্রেট উপস্থিত রয়েছে।,There is also the Interstitial Infiltrate of the Bible.,0.5344,1,,,1,facebook/nllb-200-distilled-600M
+the lungs are clear without evidence of focal infiltrate or effusion,ফুসফুস ফোকাল ইনফিলট্রেট বা ইফিউশন এর প্রমাণ ছাড়াই পরিষ্কার।,The pulmonary focal is clear without evidence of infiltration or effusion.,0.6915,1,,,1,facebook/nllb-200-distilled-600M
+the visualized bony structures reveal no acute abnormalities,উপস্থাপিত হাড়ের কাঠামো কোন তীব্র অস্বাভাবিকতা প্রকাশ করে না।,The bone structure presented does not reveal any severe abnormalities.,0.517,1,,,1,facebook/nllb-200-distilled-600M
+cardiomegaly,কার্ডিওমেগালি .,It's cardiomegaly.,0.9279,1,,,2,facebook/nllb-200-distilled-600M
+there is no focal consolidation effusion or pneumothorax,কোন ফোকাল কনসোলিডেশন ইফিউশন বা নিউমোথোরাক্স নেই।,There is no focal consolidation effusion or pneumothorax.,1.0,1,,,1,facebook/nllb-200-distilled-600M
+mild unfolding of the thoracic aorta,হালকা আনফোল্ডিং এর থোরাসিক অ্যাওর্টা .,The thoracic aorta of light unfolding.,0.7002,1,,,1,facebook/nllb-200-distilled-600M
+bony thorax and soft tissues grossly unremarkable,হাড়ের থ্রক্স এবং নরম টিস্যু সামগ্রিকভাবে স্বাভাবিক .,Bone thorax and soft tissue are generally normal.,0.4967,1,,,1,facebook/nllb-200-distilled-600M
+cardiomediastinal silhouette and pulmonary vasculature are within normal limits,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট এবং পালমোনারি ভাস্কুলেচার হল স্বাভাবিক সীমার মধ্যে ।,Cardiomediastinal silhouette and pulmonary cartilage are within normal range.,0.7459,1,,,1,facebook/nllb-200-distilled-600M
+the lungs are hypoinflated,ফুসফুস হাইপোইনফ্লেটেড হয়।,The lungs are hypoinflated.,1.0,1,,,1,facebook/nllb-200-distilled-600M
+no focal consolidation is seen,কোন ফোকাল কনসোলিডেশন দেখা যায় না।,There is no focal consolidation.,0.7505,1,,,1,facebook/nllb-200-distilled-600M
+postsurgical <unk> changes overlying the right breast,অস্ত্রোপচারের পর ডান বুকের উপর অবস্থিত পরিবর্তন।,Changes in position on the right chest after surgery.,0.3445,1,,,1,facebook/nllb-200-distilled-600M
+biapical <unk> thickening scarring,বিয়াপিকাল পুরু হওয়া ক্ষতচিহ্ন .,It's a thickening of the biceps.,0.3146,1,,,1,facebook/nllb-200-distilled-600M
+hyperexpanded lungs without focal consolidation pneumothorax or large pleural effusion,হাইপারএক্সপ্যান্ডেড ফুসফুস ফোকাল কনসোলিডেশন নিউমোথোরাক্স বা বড় প্লুরাল ইফিউশন ছাড়া।,Hyperexpanded pulmonary focal consolidation without pneumothorax or major plural effusion.,0.709,1,,,1,facebook/nllb-200-distilled-600M
+calcified right hilar lymph noted,ক্যালসিফাইড ডান হাইলার লিম্ফ নোট করা হয়েছে।,Calcified right hilar lymph is noted.,0.8919,1,,,1,facebook/nllb-200-distilled-600M
+there is persistent marked enlargement of the pulmonary arteries,পালমোনারি আর্টারি এর স্থিতিশীল প্রবল প্রসারিততা দেখা দেয়।,"The pulmonary artery shows a steady, strong expansion.",0.3546,1,,,1,facebook/nllb-200-distilled-600M
+bibasilar consolidation and bilateral costophrenic blunting are present,বাইবেসিলার কনসোলিডেশন এবং দ্বিপাক্ষিক কস্টোফ্রেনিক ব্লান্টিং উপস্থিত রয়েছে।,Biblical consolidation and bilateral costofrenic blunting are present.,0.8115,1,,,1,facebook/nllb-200-distilled-600M
+pulmonary normal,ফুসফুস স্বাভাবিক।,The lungs are normal.,0.3749,1,,,1,facebook/nllb-200-distilled-600M
+<unk> tubing <unk> the <unk> <unk> from top to,টিউব থেকে উপরে পর্যন্ত।,From the tube to the top.,0.1752,1,,,1,facebook/nllb-200-distilled-600M
+cardiomediastinal silhouette stable and within normal limits for size with unchanged atherosclerosis and tortuosity thoracic aorta,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট স্থিতিশীল এবং স্বাভাবিক সীমার মধ্যে আকারের জন্য অপরিবর্তিত অ্যাথেরোস্ক্লেরোসিস এবং টরচুয়োসিটি থোরাসিক অ্যাওর্টা ।,Cardiomediastinal silhouette is stable and unchanged atherosclerosis for size between normal range and torchiosity thoracic aorta.,0.7354,1,,,1,facebook/nllb-200-distilled-600M
+there is no focal consolidation pneumothorax or effusion,কোন ফোকাল কনসোলিডেশন নিউমোথোরাক্স বা ইফিউশন নেই।,There is no focal consolidation pneumothorax or effusion.,1.0,1,,,1,facebook/nllb-200-distilled-600M
+right hemidiaphragm eventration,ডান হেমিডায়াফ্রাম ইভেন্ট্রেশন .,Right hemidiaphragm invention.,0.7116,1,eventration;hemidiaphragm,,4,facebook/nllb-200-distilled-600M
+there is right basilar opacity with associated blunting of the costophrenic seen on lateral view,কোস্টোফ্রেনিকের ডান বেসিলার অপাসিটি এর সাথে সম্পর্কিত ব্লান্টিং আছে ল্যাটেরাল ভিউ এ দেখা যায়।,There is blunting associated with the proximity of the right basil of the costafrenic as seen in lateral view.,0.6053,1,,,1,facebook/nllb-200-distilled-600M
+in addition there is a <unk> along the left hemidiaphragm,উপরন্তু বাম দিকে একটি আছে হেমিডায়াফ্রাম .,There's also a hemidiaphragm on the left.,0.4593,1,,,1,facebook/nllb-200-distilled-600M
+this may represent attenuation artifact however further evaluation with right lateral <unk> views would better evaluate,এটি হ্রাসের প্রতিনিধিত্ব করতে পারে আর্টিফ্যাক্ট তবে সঠিক ল্যাটেরাল মতামত সহ আরও মূল্যায়ন আরও ভালভাবে মূল্যায়ন করবে।,,,0,,laterality_missing,3,facebook/nllb-200-distilled-600M
+cardiac silhouette and mediastinal contours are,হৃদপিণ্ডের আকৃতি এবং মিডিয়াস্টিনাল কনট্যুর হয়।,The shape of the heart and the mediastinal contour.,0.4597,1,,,1,facebook/nllb-200-distilled-600M
+the hilar and mediastinal contours are unchanged,হাইলার এবং মিডিয়াস্টিনাল কনট্যুর অপরিবর্তিত।,The healer and mediastinal contours remain unchanged.,0.7414,1,,,1,facebook/nllb-200-distilled-600M
+again noted is tortuosity and unfolding of the thoracic aorta,আবার উল্লেখ করা হল টরচুয়োসিটি এবং আনফোল্ডিং এর থোরাসিক অ্যাওর্টা ।,The thoracic aorta of torchiocitis and unfolding is also mentioned.,0.535,1,,,1,facebook/nllb-200-distilled-600M
+aortic vascular calcifications,অ্যাওর্টিক ভাস্কুলার ক্যালসিফিকেশন।,Calcification of the aortic vein.,0.5658,1,,,1,facebook/nllb-200-distilled-600M
+bone demineralization,হাড়ের খনিজকরণ।,Mining of bones.,0.1768,1,,,1,facebook/nllb-200-distilled-600M
+scattered bilateral calcified pulmonary nodules,বিচ্ছিন্ন দ্বিপাক্ষিক ক্যালসিফাইড ফুসফুস নডিউল .,Separated bilateral calcified lung nodules.,0.616,1,,,1,facebook/nllb-200-distilled-600M
+left picc line and <unk> tube remain in,বাম পিক লাইন এবং টিউব থাকবে।,There'll be a left pickup line and tubes.,0.3855,1,,,1,facebook/nllb-200-distilled-600M
+heart size and vascularity appear within normal limits,হৃদপিণ্ড আকার এবং ভাস্কুলারিটি স্বাভাবিক সীমার মধ্যে প্রদর্শিত হয়।,Heart size and vascularity appear within normal range.,0.8532,1,,,1,facebook/nllb-200-distilled-600M
+small bilateral pleural effusions are present,ছোট ছোট দ্বিপাক্ষিক প্লুরাল ইফিউশন উপস্থিত রয়েছে।,Small bilateral plural effusions are present.,0.9117,1,,,1,facebook/nllb-200-distilled-600M
+no pneumothorax is noted,কোন নিউমোথোরাক্স নোট করা হয় না।,No pneumothorax has been reported.,0.6372,1,,,1,facebook/nllb-200-distilled-600M
+calcified granuloma are present,ক্যালসিফাইড গ্রানুলোমা উপস্থিত।,Calcified granuloma is present.,0.7934,1,,,1,facebook/nllb-200-distilled-600M
+there is a large airspace opacity in the right lower and middle lobes,নীচের এবং মাঝারি ডানদিকে একটি বড় এয়ারস্পেস অপাসিটি আছে খণ্ড ।,There is a large aerospace gap in the lower and middle right.,0.6008,1,,,1,facebook/nllb-200-distilled-600M
+soft tissue and bony structures unremarkable,নরম টিস্যু এবং হাড়ের কাঠামো স্বাভাবিক .,Soft tissue and bone structure are normal.,0.6018,1,,,1,facebook/nllb-200-distilled-600M
+heart size and pulmonary vascularity are within normal limits,হৃদপিণ্ড আকার এবং পালমোনারি ভাস্কুলারিটি হল স্বাভাবিক সীমার মধ্যে ।,Heart size and pulmonary vascularity are within normal range.,0.8704,1,,,1,facebook/nllb-200-distilled-600M
+osseous structures are grossly intact,অস্থি কাঠামো সামগ্রিকভাবে অক্ষত আছে।,The bone structure as a whole is intact.,0.3961,1,,,1,facebook/nllb-200-distilled-600M
+there is no focal consolidation suspicious pulmonary opacity pneumothorax or definite pleural effusion,কোন ফোকাল কনসোলিডেশন সন্দেহজনক পালমোনারি অপাসিটি নিউমোথোরাক্স বা সুনির্দিষ্ট প্লুরাল ইফিউশন নেই।,There is no focal consolidation suspected pulmonary impairment pneumothorax or specific plural effusion.,0.689,1,,,1,facebook/nllb-200-distilled-600M
+heart size and pulmonary vascularity within normal limits visualized osseous structures appear intact,হৃদপিণ্ড আকার এবং পালমোনারি ভাস্কুলারিটি স্বাভাবিক সীমার মধ্যে ভিজ্যুয়ালাইজড অস্থি কাঠামো অক্ষত প্রদর্শিত হয়।,Visualized bone structure is displayed intact within normal range of cardiac size and pulmonary vascularity.,0.6184,1,,,1,facebook/nllb-200-distilled-600M
+heart size and mediastinal contour within normal limits,হৃদপিণ্ড আকার এবং মিডিয়াস্টিনাল কনট্যুর স্বাভাবিক সীমার মধ্যে ।,Within the normal range of cardiac size and mediastinal contour.,0.6454,1,,,1,facebook/nllb-200-distilled-600M
+low lung volumes with bibasilar subsegmental atelectasis,কম ফুসফুস ভলিউম বাইবেসিলার সাবসেগমেন্টাল অ্যাটেলেকটেসিস ।,Subsegmental athleteticism of the low pulmonary volume bible.,0.4174,1,,,1,facebook/nllb-200-distilled-600M
+there is no focal consolidations pleural effusions or pneumothoraces,কোন ফোকাল কনসোলিডেশন প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,There is no focal consolidation plural effusion or pneumothorax.,0.7831,1,,,1,facebook/nllb-200-distilled-600M
+heart size within normal limits stable mediastinal and hilar contours mediastinal calcifications suggest a previous granulomatous process,হৃদপিণ্ড আকার স্বাভাবিক সীমার মধ্যে স্থিতিশীল মিডিয়াস্টিনাল এবং হাইলার কনট্যুর মিডিয়াস্টিনাল ক্যালসিফিকেশনগুলি পূর্ববর্তী গ্রানুলোমাটাস প্রক্রিয়াটির পরামর্শ দেয়।,The mediastinal calcification of the mediastinal and hilar contour mediastinals within the normal range of cardiac size suggests a previous granulomatous process.,0.7269,1,,,1,facebook/nllb-200-distilled-600M
+the heart is normal size,হৃদপিণ্ড স্বাভাবিক আকারের।,The heart is of normal size.,0.837,1,,,1,facebook/nllb-200-distilled-600M
+there is no pleural effusion pneumothorax or focal airspace disease,কোন প্লুরাল ইফিউশন নিউমোথোরাক্স বা ফোকাল এয়ারস্পেস ডিজিজ নেই।,There is no plural effusion pneumothorax or focal airspace disease.,0.9404,1,,,1,facebook/nllb-200-distilled-600M
+mild degenerative changes are present within the spine,মেরুদণ্ডের ভিতরে হালকা ক্ষয়জনিত পরিবর্তন উপস্থিত থাকে।,There are slight detrimental changes inside the spine.,0.381,1,,,1,facebook/nllb-200-distilled-600M
+there is no suspicious bony opacities,কোন সন্দেহজনক হাড়ের অপাসিটি নেই .,There's no suspicious bone damage.,0.5457,1,opacity,,4,facebook/nllb-200-distilled-600M
+there has been interval placement of a dual lumen dialysis catheter with the distal tip projected over the right atrium,একটি দ্বৈত লুমেন ডায়ালাইসিস ক্যাথেটারের অন্তর্বর্তীকালীন স্থাপন করা হয়েছে যার ডিস্টাল টিপটি ডান অলিন্দ এর উপরে প্রজেক্ট করা হয়েছে।,An intermittent dual lumen dialysis catheter has been installed whose distal tip is projected above the right elbow.,0.5716,1,,,1,facebook/nllb-200-distilled-600M
+moderate cardiomegaly is identified,মাঝারি কার্ডিওমেগালি চিহ্নিত করা হয়।,Medium cardiomegaly is marked.,0.454,1,,,1,facebook/nllb-200-distilled-600M
+there is mild calcification of the transverse,ক্রসভার্সের হালকা ক্যালসিফিকেশন আছে।,Crossovers are lightly calcified.,0.2445,1,,,1,facebook/nllb-200-distilled-600M
+airspace opacities are identified with bilateral pleural effusions,এয়ারস্পেস অপাসিটি দ্বিপাক্ষিক প্লুরাল ইফিউশন এর সাথে চিহ্নিত করা হয়।,Aerospace opacity is characterized by bilateral plural effusion.,0.5084,1,,,1,facebook/nllb-200-distilled-600M
+the skeletal structures are noted,স্কেলেটের কাঠামো লক্ষ্য করা হয়।,The structure of the skeleton is observed.,0.5178,1,,,1,facebook/nllb-200-distilled-600M
+osseous structures are intact,অস্থি কাঠামো অক্ষত আছে.,The bone structure is intact.,0.4935,1,,,1,facebook/nllb-200-distilled-600M
+there is no acute osseous abnormality,কোন তীব্র অস্থির অস্বাভাবিকতা নেই .,There are no abnormalities of severe instability.,0.4355,1,,,1,facebook/nllb-200-distilled-600M
+soft tissue structures are within normal limits,নরম টিস্যু কাঠামো হল স্বাভাবিক সীমার মধ্যে ।,The soft tissue structure is within normal range.,0.6876,1,,,1,facebook/nllb-200-distilled-600M
+normal heart size and hilar vascular markings,সাধারণ হৃদপিণ্ড আকার এবং হাইলার ভাস্কুলার চিহ্নিতকরণ।,General cardiac size and characterization of the hilar vessel.,0.3048,1,,,1,facebook/nllb-200-distilled-600M
+the lungs are clear without focal area of consolidation pleural effusion pneumothorax,ফুসফুস এর ফোকাল এরিয়া ছাড়া কনসোলিডেশন প্লুরাল ইফিউশন নিউমোথোরাক্স পরিষ্কার।,Consolidation plural effusion pneumothorax is clear without focal area of the lung.,0.8233,1,,,1,facebook/nllb-200-distilled-600M
+scoliosis and degenerative changes are present in the spine,স্কোলিওসিস এবং ক্ষয়জনিত পরিবর্তন মেরুদণ্ডে উপস্থিত থাকে।,Scoliosis and degenerative changes are present in the spine.,1.0,1,,,1,facebook/nllb-200-distilled-600M
+right humeral head bone <unk>,ডান হুমেরাল মাথা হাড় .,Right humeral head bone.,0.7832,1,,,1,facebook/nllb-200-distilled-600M
+lung volumes are,ফুসফুস ভলিউম আছে।,There's a pulmonary volume.,0.3554,1,,,1,facebook/nllb-200-distilled-600M
+opacities are present in both lung bases,অপাসিটি উভয় ফুসফুসের নিচের অংশ মধ্যে উপস্থিত।,The opacity is present in the lower part of both lungs.,0.4928,1,,,1,facebook/nllb-200-distilled-600M
+a hiatal hernia is present,একটি হায়াটাল হার্নিয়া উপস্থিত।,A hyatal hernia is present.,0.8747,1,,,1,facebook/nllb-200-distilled-600M
+heart and pulmonary are normal,হৃদপিণ্ড এবং ফুসফুস স্বাভাবিক।,The heart and lungs are normal.,0.5463,1,,,1,facebook/nllb-200-distilled-600M
+heart size is enlarged,হৃদপিণ্ড আকার বাড়ানো হয়।,The heart is enlarged.,0.6307,1,,,1,facebook/nllb-200-distilled-600M
+mediastinal contours are within normal limits,মিডিয়াস্টিনাল কনট্যুর হল স্বাভাবিক সীমার মধ্যে ।,The mediastinal contour is within normal range.,0.6751,1,,,1,facebook/nllb-200-distilled-600M
+lung volumes are low with central bronchovascular crowding and patchy basilar atelectasis,"ফুসফুস ভলিউম কম, কেন্দ্রীয় ব্রঙ্কোভাসকুলার ক্রাউডিং এবং প্যাচযুক্ত বেসিলার অ্যাটেলেকটেসিস সঙ্গে।","Pulmonary volume is low, with central bronchoscular crowding and patched basillary athletectosis.",0.6145,1,,,1,facebook/nllb-200-distilled-600M
+there is mild blunting of consolidation,হালকা ব্লান্টিং of কনসোলিডেশন আছে।,,,0,,english_leak,3,facebook/nllb-200-distilled-600M
+degenerative changes are noted,ক্ষয়জনিত পরিবর্তন নোট করা হয়েছে।,Damaging changes have been noted.,0.3751,1,,,1,facebook/nllb-200-distilled-600M
+there is a right ij central venous catheter with tip overlying the inferior svc,একটি ডান আইজি কেন্দ্রীয় ভেন ক্যাথেটার রয়েছে যার শেষটি নীচের এসভিসির উপরে অবস্থিত।,There is a right IG central van catheter whose end is located above the lower SVC.,0.4656,1,,,1,facebook/nllb-200-distilled-600M
+cardiac silhouette is normal size,হৃদপিণ্ডের আকৃতি স্বাভাবিক আকারের।,The shape of the heart is normal.,0.2751,1,,,1,facebook/nllb-200-distilled-600M
+normal mediastinal contour and pulmonary vasculature,স্বাভাবিক মিডিয়াস্টিনাল কনট্যুর এবং পালমোনারি ভাস্কুলেচার ।,Normal mediastinal contour and pulmonary sculpture.,0.8323,1,,,1,facebook/nllb-200-distilled-600M
+no acute infiltrate or significant pleural effusion are noted,কোনও তীব্র ইনফিলট্রেট বা উল্লেখযোগ্য প্লুরাল ইফিউশন লক্ষণীয় নয়।,No severe inflorescence or significant plural effusion is noticeable.,0.5304,1,,,1,facebook/nllb-200-distilled-600M
+large hiatal hernia is present,বড় হায়াটাল হার্নিয়া উপস্থিত।,There's a major hiatal hernia.,0.4441,1,,,1,facebook/nllb-200-distilled-600M
+osteopenia and degenerative changes are present in the spine,মেরুদণ্ডে অস্টিওপেনিয়া এবং ক্ষয়জনিত পরিবর্তন উপস্থিত থাকে।,There are osteopenia and degenerative changes in the spine.,0.7922,1,,,1,facebook/nllb-200-distilled-600M
+there is a focal area of opacity in the right midlung zone,ডানদিকে ফুসফুসের মধ্যভাগ অঞ্চলে অপাসিটি এর একটি ফোকাল এলাকা রয়েছে।,"On the right side, there is a focal area of opacity in the medial region of the lung.",0.7345,1,,,1,facebook/nllb-200-distilled-600M
+this was not present on the recent prior study,সাম্প্রতিক পূর্ববর্তী গবেষণায় এটি উপস্থিত ছিল না।,This was not present in recent previous studies.,0.6078,1,,,1,facebook/nllb-200-distilled-600M
+there is prominence of the pulmonary markings throughout and there are small bilateral pleural effusions,ফুসফুসের সমস্ত চিহ্নের মধ্যে প্রমিনেন্স রয়েছে এবং ছোট ছোট দ্বিপাক্ষিক প্লুরাল ইফিউশন রয়েছে।,All marks of the lungs have prominence and small bilateral plural effusions.,0.4813,1,,,1,facebook/nllb-200-distilled-600M
+there are atherosclerotic changes of the skeletal structures show no evidence of the chest,স্কেলেটাল স্ট্রাকচারের এথেরোস্ক্লেরোটিক পরিবর্তনগুলি বুক এর কোন প্রমাণ দেখায় না।,Atherosclerotic changes in skeletal structure do not show any evidence for this.,0.5875,1,,,3,facebook/nllb-200-distilled-600M
+the lungs are hyperexpanded consistent with emphysema,ফুসফুস হাইপারএক্সপ্যান্ডেড এমফাইসিমা এর সাথে সামঞ্জস্যপূর্ণ।,The lung is compatible with hyperexpanded emphysema.,0.5627,1,,,1,facebook/nllb-200-distilled-600M
+no pneumothorax or pleural effusion is seen,কোন নিউমোথোরাক্স বা প্লুরাল ইফিউশন দেখা যায় না।,There is no pneumothorax or plural effusion.,0.7322,1,,,1,facebook/nllb-200-distilled-600M
+normal cardiomediastinal contours,স্বাভাবিক কার্ডিওমিডিয়েস্টিনাল কনট্যুর।,The normal cardiomediastinal contour.,0.9246,1,,,1,facebook/nllb-200-distilled-600M
+there is no pneumothorax or large pleural effusions,কোন নিউমোথোরাক্স বা বড় প্লুরাল ইফিউশন নেই।,There's no pneumothorax or major pleural effusion.,0.7048,1,,,1,facebook/nllb-200-distilled-600M
+small focal retrocardiac lung opacity,ছোট ফোকাল রেট্রোকার্ডিয়াক ফুসফুস অপাসিটি .,Small focal retrocardial pulmonary failure.,0.6158,1,,,1,facebook/nllb-200-distilled-600M
+normal mediastinal silhouette,স্বাভাবিক মিডিয়াস্টিনাল সিলুয়েট .,It's a typical mediastinal silhouette.,0.8045,1,,,1,facebook/nllb-200-distilled-600M

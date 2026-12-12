@@ -367,3 +367,68 @@ statistic = head minus baseline averaged over seeds; `results/stage_ab_run2/pool
 English: significant on all three. Bengali: not significant. English recall
 gains come mostly from degenerative spine (0.17 -> 0.43), cardiomegaly
 (0.09 -> 0.18), effusion and granuloma; per-finding support is 1-14 studies.
+
+## Stage C1: write in English, then translate (12 Dec 2026)
+
+**Question.** The finding head doubled English clinical F1 but barely helped
+Bengali (C2, the model trained to write Bengali directly). Is the gap in
+Bengali *generation*? C1 lets the English model write the report and the
+corpus pipeline (`data/translate_reports.py`: NLLB-200 600M, lexicon masking,
+translation memory, checks, retries) translate it. No training.
+
+**Setup** (`model/c1.py`, `notebooks/banglarad_c1_kaggle.ipynb`, Kaggle GPU):
+the saved English test predictions of all 6 runs (base/head x seeds 42-44) on
+the 98 gold studies -> 588 reports, 169 distinct. Same references (the
+physician-corrected gold), same cleaning and scorer as C2; C2 numbers
+reproduce exactly. One change: the generated English has no commas (training
+text was cleaned), so the translation memory's English keys were matched
+without commas (`tm_c1.csv`): memory hits 61% -> 72%, translations unchanged.
+
+**Translation run:** 2,265 sentences, 1,628 (71.9%) from the translation
+memory, 287 unique sentences translated by NLLB; 583/588 reports (99.1%)
+passed every check (head runs 96.9-99.0%, base 100%). 12 reports carried an
+`<unk>` token from the English model.
+
+**Results** (98 gold studies, mean ± SD over seeds; `results/c1/`):
+
+| System | BLEU-4 | CIDEr | Clinical precision | Clinical recall | Clinical F1 | Abnormal F1 |
+|---|---|---|---|---|---|---|
+| C2 baseline (direct) | 0.150 ± 0.007 | 0.685 ± 0.070 | 0.200 ± 0.100 | 0.069 ± 0.066 | 0.099 ± 0.085 | 0.364 ± 0.159 |
+| C2 + finding head | 0.168 ± 0.012 | 0.715 ± 0.130 | 0.272 ± 0.126 | 0.074 ± 0.009 | 0.115 ± 0.019 | 0.434 ± 0.111 |
+| C1 baseline (translate) | 0.162 ± 0.012 | 0.777 ± 0.070 | 0.300 ± 0.097 | 0.085 ± 0.051 | 0.127 ± 0.064 | 0.366 ± 0.133 |
+| **C1 + finding head** | 0.146 ± 0.018 | 0.621 ± 0.110 | 0.332 ± 0.068 | **0.169 ± 0.018** | **0.224 ± 0.031** | **0.537 ± 0.067** |
+
+**Pooled paired bootstrap** (5,000 resamples of the 98 studies, shared by the
+3 seeds; B minus A averaged over seeds; P = P(B not better)):
+
+| Comparison (B vs A) | Metric | A | B | Difference (95% CI) | P |
+|---|---|---|---|---|---|
+| C1 head vs C2 head | clinical F1 | 0.115 | 0.224 | +0.109 (+0.048 to +0.171) | < 0.0002 |
+| | clinical recall | 0.074 | 0.169 | +0.095 (+0.049 to +0.142) | < 0.0002 |
+| | abnormal F1 | 0.434 | 0.537 | +0.103 (-0.021 to +0.220) | 0.052 |
+| C1 base vs C2 base | clinical F1 | 0.099 | 0.127 | +0.027 (-0.044 to +0.097) | 0.230 |
+| C1 head vs C1 base | clinical F1 | 0.127 | 0.224 | +0.097 (+0.028 to +0.163) | 0.004 |
+| | clinical recall | 0.085 | 0.169 | +0.085 (+0.029 to +0.137) | 0.002 |
+| | abnormal F1 | 0.366 | 0.537 | +0.171 (+0.037 to +0.301) | 0.007 |
+
+**Reading.**
+- Translating the English model's report nearly **doubles Bengali clinical F1**
+  over writing Bengali directly (0.115 -> 0.224) and more than doubles recall.
+  C1 keeps most of the English model's clinical F1 (0.250 on the English
+  references; the two reference sets differ, so this is approximate).
+- Through the translation, the **finding head's English gain survives**
+  (C1 head vs C1 base: +0.097, P = 0.004). So the head works; what failed in
+  C2 is learning to write Bengali findings from about 2,000 translated reports.
+- Without the finding head, C1 and C2 are close (P = 0.23): translation helps
+  because the English model states findings, not because translated text is
+  easier to score. C1 head states at least one finding in 24% of reports
+  (C2 head 16%; gold references 41%).
+- **Word overlap disagrees again:** C1 head has the lowest BLEU-4 and CIDEr of
+  the four while being clinically best.
+
+**Caveats.** The gold references were made by correcting the same pipeline's
+translations of the original reports, so pipeline text may share wording with
+them; C2 also learned from that pipeline's text, and C1 head's lower BLEU
+argues against a style advantage, but it cannot be ruled out. C1 needs the
+600M-parameter translator at inference (the in-browser demo still uses C2).
+One reviewer, 98 studies: per-finding numbers stay rough.

@@ -1,0 +1,334 @@
+field,sentence,attempt,strategy,reward,ok,reasons,bn,back,roundtrip
+findings,The heart is not significantly enlarged.,1,beam4,1.0,1,,হৃদপিণ্ড উল্লেখযোগ্যভাবে প্রসারিত হয় না।,The heart does not expand significantly.,0.5658
+findings,There are calcified aorta.,1,beam4,1.0,1,,ক্যালসিফাইড অ্যাওর্টা আছে।,There's a calcified aorta.,0.73
+findings,Arthritic changes of the skeletal structures are normal.,1,beam4,1.0,1,,স্কেলেটের কাঠামোর আর্থ্রাইটিক পরিবর্তন স্বাভাবিক।,Arthritic changes in the structure of the skeleton are normal.,0.7603
+findings,Normal.,1,beam4,1.0,1,,স্বাভাবিক।,It's all right.,0.1045
+findings,No pleural effusion is identified.,1,beam4,1.0,1,,কোন প্লুরাল ইফিউশন সনাক্ত করা হয়নি।,No plural effusion was detected.,0.4749
+findings,Cardiac and mediastinal contours are unremarkable.,1,beam4,1.0,1,,হৃদপিণ্ড ও মিডিয়াস্টিনামের কনট্যুর হয় স্বাভাবিক .,The contours of the heart and mediastinum are normal.,0.4288
+findings,There is no focal air space opacities pleural effusion or pneumothorax.,1,beam4,1.0,1,,কোন ফোকাল এয়ারস্পেস অপাসিটি প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,There is no focal airspace facility plural effusion or pneumothorax.,0.7895
+findings,Are grossly unremarkable.,1,beam4,0.5,0,lost_term,. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .,,
+findings,Are normal.,1,beam4,1.0,1,,স্বাভাবিক।,It's all right.,0.0803
+findings,Lung volumes are low.,1,beam4,1.0,1,,ফুসফুস ভলিউম কম।,Pulmonary volume is low.,0.3667
+findings,There is no infiltrates.,1,beam4,1.0,1,,কোন ইনফিলট্রেট নেই .,There are no infiltrates.,0.7381
+findings,Heart and mediastinum are normal.,1,beam4,1.0,1,,হৃদপিণ্ড এবং মিডিয়াস্টিনাম স্বাভাবিক।,The heart and mediastinum are normal.,0.9778
+findings,There are calcified right hilar and mediastinal contour.,1,beam4,1.0,1,,এখানে ক্যালসিফাইড ডান হাইলার এবং মিডিয়াস্টিনাল কনট্যুর আছে।,Here's the calcified right healer and the mediastinal contour.,0.7181
+findings,Degenerative changes in the spine.,1,beam4,1.0,1,,ক্ষয়জনিত পরিবর্তন মেরুদণ্ডে.,Damaging changes in the spine.,0.6073
+findings,There is mild cardiomegaly.,1,beam4,1.0,1,,সেখানে হালকা কার্ডিওমেগালি আছে .,There's a slight cardiomegaly.,0.6001
+findings,The aorta is tortuous.,1,beam4,1.0,1,,অ্যাওর্টা হল টরটুয়াস ।,Aorta is the tortoise.,0.4911
+findings,There are increased interstitial markings throughout the lungs are mildly hypoinflated.,1,beam4,1.0,1,,ফুসফুস জুড়ে ইন্টারস্টিশিয়াল মার্কিংস বৃদ্ধি পায় এবং হালকাভাবে হাইপোগ্রাফি করা হয়।,Interstitial markings across the lungs are increased and slightly hypographic.,0.5618
+findings,There is no focal infiltrate or effusion.,1,beam4,1.0,1,,কোন ফোকাল ইনফিলট্রেট বা ইফিউশন নেই।,There's no focal infiltrate or effusion.,0.8892
+findings,Bony structures reveal no acute abnormalities.,1,beam4,1.0,1,,হাড়ের কাঠামো কোন তীব্র অস্বাভাবিকতা প্রকাশ করে না।,The bone structure does not show any severe abnormalities.,0.5675
+findings,Frontal and lateral views of the chest show normal size and configuration of the cardiac silhouette.,1,beam4,0.7833,0,lost_term,বুক এর ফ্রন্টাল এবং ল্যাটেরাল ভিউ এর স্বাভাবিক আকার এবং কনফিগারেশন দেখায়।,,
+findings,Normal mediastinal contour pulmonary and vasculature central airways and lung volumes.,1,beam4,1.0,1,,স্বাভাবিক মিডিয়াস্টিনাল কনট্যুর ফুসফুস এবং ভাস্কুলেচার কেন্দ্রীয় শ্বাসযন্ত্র এবং ফুসফুস ভলিউম।,The normal mediastinal contour is the pulmonary and vascular central respiratory tract and pulmonary volume.,0.6454
+findings,There are degenerative changes of the spine.,1,beam4,0.5,0,lost_term,মেরুদণ্ডের _______ আছে।,,
+findings,There are atherosclerotic changes of the aorta.,1,beam4,1.0,1,,অ্যাওর্টা এর এথেরোস্ক্লেরোটিক পরিবর্তন ঘটে।,Aortic atherosclerotic changes occur.,0.6032
+findings,Scoliosis and mediastinal lymph.,1,beam4,1.0,1,,স্কোলিওসিস এবং মিডিয়াস্টিনাল লিম্ফ।,Scoliosis and mediastinal lymph.,1.0
+findings,There are no focal air space consolidations.,1,beam4,1.0,1,,কোন ফোকাল এয়ারস্পেস কনসোলিডেশন নেই .,There is no focal airspace consolidation.,0.8037
+findings,The hilar and mediastinal contours are normal.,1,beam4,1.0,1,,হাইলার এবং মিডিয়াস্টিনাল কনট্যুর স্বাভাবিক।,The hilar and mediastinal contours are normal.,1.0
+findings,The heart and lungs have in the interval.,1,beam4,1.0,1,,হৃদপিণ্ড এবং ফুসফুস এর মধ্যে রয়েছে।,These include the heart and lungs.,0.5179
+findings,The lungs are clear and without focal airspace opacity.,1,beam4,1.0,1,,ফুসফুস পরিষ্কার এবং ফোকাল এয়ারস্পেস অপাসিটি ছাড়া।,The lungs are clean and without focal airspace.,0.7674
+findings,The cardiomediastinal silhouette is normal in size and contour and stable.,1,beam4,1.0,1,,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট আকার ও কনট্যুর মধ্যে স্বাভাবিক এবং স্থিতিশীল।,The cardiomediastinal silhouette is normal and stable in size and contour.,0.9034
+findings,Mild tortuosity of the thoracic aorta.,1,beam4,1.0,1,,হালকা টরচুয়োসিটি এর থোরাসিক অ্যাওর্টা .,The thoracic aorta of the light torchiocyte.,0.5427
+findings,There is no focal area of consolidation pneumothorax or pleural effusion.,1,beam4,1.0,1,,কনসোলিডেশন নিউমোথোরাক্স বা প্লুরাল ইফিউশন এর কোন ফোকাল এলাকা নেই।,Consolidation pneumothorax or plural effusion has no focal area.,0.7734
+findings,The are intact.,1,beam4,1.0,1,,এগুলো অক্ষয়।,These are incorruptible.,0.3641
+findings,There is no focal infiltrates.,1,beam4,1.0,1,,কোন ফোকাল ইনফিলট্রেট নেই .,There is no focal infiltrate.,0.9288
+findings,Heart size is upper limits of normal pulmonary vascularity within normal limits.,1,beam4,1.0,1,,হৃদপিণ্ড আকার হল স্বাভাবিক পালমোনারি ভাস্কুলারিটি স্বাভাবিক সীমার মধ্যে এর উপরের সীমা।,The size of the heart is the upper limit of the normal pulmonary vascularity within the normal range.,0.6587
+findings,There is no acute osseus abnormality.,1,beam4,1.0,1,,অস্থির অস্বাভাবিকতা নেই।,There are no abnormalities of instability.,0.437
+findings,Stable mild cardiomegaly.,1,beam4,1.0,1,,স্থিতিশীল হালকা কার্ডিওমেগালি .,Stable light cardiomegaly .,0.6816
+findings,There is no pneumothorax pleural effusion or focal airspace disease.,1,beam4,1.0,1,,নিউমোথোরাক্স প্লুরাল ইফিউশন বা ফোকাল এয়ারস্পেস ডিজিজ নেই।,There is no pneumothorax plural effusion or focal airspace disease.,0.9404
+findings,Bony structures intact.,1,beam4,1.0,1,,হাড়ের কাঠামো অক্ষত।,The bone structure is intact.,0.6662
+findings,Heart size is mildly enlarged.,1,beam4,1.0,1,,হৃদপিণ্ড আকার সামান্য বাড়ানো হয়।,The size of the heart is slightly enlarged.,0.5161
+findings,Mild degenerative changes of the spine.,1,beam4,0.5,0,lost_term,মেরুদণ্ডের হালকা ত্বক।,,
+findings,Cardiomediastinal silhouette is unremarkable.,1,beam4,1.0,1,,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট হল স্বাভাবিক ।,Cardiomediastinal silhouette is normal.,0.72
+findings,The mediastinum is normal.,1,beam4,1.0,1,,মিডিয়াস্টিনাম স্বাভাবিক।,The mediastinum is normal.,1.0
+findings,Heart size within normal limits stable mediastinal and hilar contours.,1,beam4,1.0,1,,হৃদপিণ্ড আকার স্বাভাবিক সীমার মধ্যে স্থিতিশীল মিডিয়াস্টিনাল এবং হাইলার কনট্যুর ।,The mediastinal and hilar contours are stable within the normal range of cardiac size.,0.6527
+findings,Calcified lymph are present.,1,beam4,1.0,1,,ক্যালসিফাইড লিম্ফ উপস্থিত আছে।,Calcified lymph is present.,0.755
+findings,There are degenerative changes in the thoracic spine.,1,beam4,1.0,1,,ক্ষয়জনিত পরিবর্তন এর মধ্যে বক্ষীয় মেরুদণ্ড আছে।,The degenerative changes include the lateral spine.,0.61
+findings,There is no focal airspace consolidation pneumothorax or large pleural effusion.,1,beam4,1.0,1,,কোন ফোকাল এয়ারস্পেস কনসোলিডেশন নিউমোথোরাক্স বা বড় প্লুরাল ইফিউশন নেই।,There is no focal airspace consolidation pneumothorax or major plural effusion.,0.8582
+findings,Normal heart and mediastinal contours.,1,beam4,1.0,1,,স্বাভাবিক হৃদপিণ্ড এবং মিডিয়াস্টিনাল কনট্যুর ।,Normal heart and mediastinal contour.,0.9473
+findings,Normal pulmonary vasculature.,1,beam4,1.0,1,,স্বাভাবিক পালমোনারি ভাস্কুলেচার .,Normal pulmonary sculpture.,0.6806
+findings,Bony thorax intact.,1,beam4,1.0,1,,হাড়ের থ্রক্স অক্ষত।,The thorax of the bone is intact.,0.5232
+findings,There are opacities in both lung bases compatible with scarring or atelectasis.,1,beam4,1.0,1,,উভয় ফুসফুসের নিচের অংশ ক্ষতচিহ্ন বা অ্যাটেলেকটেসিস এর সাথে সামঞ্জস্যপূর্ণ অপাসিটি রয়েছে।,The lower part of both lungs has consistent apathy with ulcers or athletecises.,0.2944
+findings,No acute infiltrate is seen.,1,beam4,1.0,1,,কোন তীব্র ইনফিলট্রেট দেখা যায় না।,There's no sign of severe infiltration.,0.4061
+findings,Arthritic changes throughout the skeletal structures are noted.,1,beam4,1.0,1,,স্কেলেটাল স্ট্রাকচার জুড়ে আর্থ্রাইটিক পরিবর্তন লক্ষ্য করা হয়।,Arthritic changes were observed throughout the skeletal structure.,0.7832
+findings,The heart is mildly enlarged.,1,beam4,1.0,1,,হৃদপিণ্ড সামান্য প্রসারিত হয়।,The heart expands slightly.,0.3231
+findings,The hilar and mediastinal contours are stable.,1,beam4,1.0,1,,হাইলার এবং মিডিয়াস্টিনাল কনট্যুর স্থিতিশীল।,The healer and mediastinal contours are stable.,0.8595
+findings,The mediastinum is within normal limits.,1,beam4,1.0,1,,মিডিয়াস্টিনাম হল স্বাভাবিক সীমার মধ্যে ।,The mediastinum is within normal range.,0.7937
+findings,There is a calcified right lower lobe granuloma.,1,beam4,1.0,1,,নীচের ডানদিকে একটি ক্যালসিফাইড খণ্ড গ্রানুলোমা আছে।,Below to the right is a calcified fragment of granuloma.,0.5709
+findings,There are small right pleural effusion with bibasilar air space opacities are also present.,1,beam4,1.0,1,,ছোট ডান প্লুরাল ইফিউশন সঙ্গে বাইবেসিলার এয়ারস্পেস অপাসিটিও উপস্থিত।,There is also a Biblical Aerospace Opposite with a small right plural effusion.,0.4591
+findings,There is a calcified granuloma in the left upper lung.,1,beam4,0.75,0,lost_term,বাম দিকের উপরের অংশে একটি ক্যালসিফাইড গ্রানুলোমা আছে।,,
+findings,Calcified hilar lymph.,1,beam4,1.0,1,,ক্যালসিফাইড হাইলার লিম্ফ।,Calcified healer's lymph.,0.6194
+findings,Calcified granuloma.,1,beam4,0.5,0,lost_term,. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .,,
+findings,Calcified granulomas.,1,beam4,0.5,0,lost_term,. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .,,
+findings,There are mild degenerative changes of the spine.,1,beam4,0.5,0,lost_term,মেরুদণ্ডে হালকা টিও আছে।,,
+findings,Heart size and mediastinal contour are within normal limits.,1,beam4,1.0,1,,হৃদপিণ্ড আকার এবং মিডিয়াস্টিনাল কনট্যুর হল স্বাভাবিক সীমার মধ্যে ।,Heart size and mediastinal contour are within normal range.,0.8651
+findings,The lungs are hyperexpanded.,1,beam4,1.0,1,,ফুসফুস হল হাইপারএক্সপ্যান্ডেড ।,The lungs are hyperexpanded.,1.0
+findings,There are degenerative changes of the thoracic spine.,1,beam4,1.0,1,,সেখানে ক্ষয়জনিত পরিবর্তন এর বক্ষীয় মেরুদণ্ড আছে।,There's a degenerate change in its lateral spine.,0.4293
+findings,There is no acute bone abnormality.,1,beam4,1.0,1,,কোন তীব্র হাড়ের অস্বাভাবিকতা নেই .,There are no severe bone abnormalities.,0.5627
+findings,Arthritic changes of noted.,1,beam4,1.0,1,,অস্থি রোগের লক্ষণীয় পরিবর্তন।,Significant changes in bone disease.,0.2755
+findings,There are low lung volumes with associated bronchovascular crowding and basilar subsegmental atelectasis.,1,beam4,1.0,1,,কম ফুসফুস ভলিউম রয়েছে যার সাথে সম্পর্কিত ব্রঙ্কোভাস্কুলার ভিড় এবং বেসিলার সাবসেগমেন্টাল অ্যাটেলেকটেসিস ।,There is low pulmonary volume associated with bronchovascular congestion and basillary subsegmental athletaxis.,0.5651
+findings,There is no focal consolidation or pleural effusions.,1,beam4,1.0,1,,কোন ফোকাল কনসোলিডেশন বা প্লুরাল ইফিউশন নেই।,There is no focal consolidation or plural effusion.,0.8836
+findings,Degenerative changes of the spine.,1,beam4,0.3,0,lost_term;length,মেরুদণ্ডের।,,
+findings,The pulmonary vascularity is within normal limits in appearance.,1,beam4,1.0,1,,পালমোনারি ভাস্কুলারিটি এর চেহারা স্বাভাবিক সীমার মধ্যে।,The appearance of pulmonary vascularity is within normal range.,0.7576
+findings,There is no focal air space opacities.,1,beam4,1.0,1,,কোন ফোকাল এয়ারস্পেস অপাসিটি নেই .,There is no focal airspace.,0.7084
+findings,There is no pleural effusions or pneumothorax.,1,beam4,1.0,1,,প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,There is no plural effusion or pneumothorax.,0.8175
+findings,Aorta is tortuous.,1,beam4,1.0,1,,অ্যাওর্টা হল টরটুয়াস ।,Aorta is the tortoise.,0.5083
+findings,The lungs are are clear.,1,beam4,1.0,1,,ফুসফুস পরিষ্কার।,The lungs are clear.,0.8226
+findings,Heart size mediastinal contour and pulmonary vascularity are within normal limits.,1,beam4,1.0,1,,হৃদপিণ্ড আকার মিডিয়াস্টিনাল কনট্যুর এবং পালমোনারি ভাস্কুলারিটি হল স্বাভাবিক সীমার মধ্যে ।,Heart size mediastinal contour and pulmonary vascularity are within normal range.,0.9041
+findings,No focal consolidation suspicious pulmonary opacity large pleural effusion or pneumothorax is identified.,1,beam4,1.0,1,,কোন ফোকাল কনসোলিডেশন সন্দেহজনক পালমোনারি অপাসিটি বড় প্লুরাল ইফিউশন বা নিউমোথোরাক্স সনাক্ত করা হয়নি।,No focal consolidation suspected pulmonary impairment major plural effusion or pneumothorax was detected.,0.624
+findings,There is no acute displaced rib fracture.,1,beam4,1.0,1,,কোন তীব্র স্থানচ্যুত পাঁজর ভাঙা নেই।,There are no severely displaced limbs broken.,0.3311
+findings,Lung volumes and bronchovascular crowding.,1,beam4,1.0,1,,ফুসফুস ভলিউম এবং ব্রঙ্কোভাসকুলার ভিড়।,Pulmonary volume and bronchoscular mass.,0.447
+findings,<unk> interstitial markings.,1,beam4,1.0,1,,ইন্টারস্টিশিয়াল মার্কিংস .,The interstitial markings.,0.7998
+findings,Degenerative changes of the thoracic spine osteophytes.,1,beam4,1.0,1,,ক্ষয়জনিত পরিবর্তন এর বক্ষীয় মেরুদণ্ড অস্টিওফাইট .,The degenerative changes of the lateral spine osteophyte.,0.7502
+findings,The heart is top normal in size.,1,beam4,1.0,1,,হৃদপিণ্ড এর আকার সর্বোচ্চ।,The size of the heart is maximal.,0.4438
+findings,The aorta is atherosclerotic.,1,beam4,1.0,1,,অ্যাওর্টা এথেরোস্ক্লেরোটিক।,The aorta is atherosclerotic.,1.0
+findings,There is eventration of the right hemidiaphragm.,1,beam4,1.0,1,,ডানদিকে ইভেন্ট্রেশন আছে হেমিডায়াফ্রাম ।,There's a hemidiaphragm on the right.,0.5175
+findings,Degenerative changes are present in the spine.,1,beam4,1.0,1,,ক্ষয়জনিত পরিবর্তন মেরুদণ্ডে উপস্থিত থাকে।,The degenerative changes are present in the spinal cord.,0.9158
+findings,There is no focal pulmonary consolidation pleural effusion or pneumothorax.,1,beam4,1.0,1,,কোন ফোকাল ফুসফুস কনসোলিডেশন প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,There is no focal lung consolidation plural effusion or pneumothorax.,0.7845
+findings,Mild degenerative changes thoracic spine.,1,beam4,1.0,1,,হালকা ক্ষয়জনিত পরিবর্তন বক্ষীয় মেরুদণ্ড .,Light corrosive changes to the lateral spine.,0.4254
+findings,There is no large pleural fluid.,1,beam4,1.0,1,,কোন বড় প্লেরাল তরল নেই।,There's no major pleural fluid.,0.5738
+findings,The are grossly normal.,1,beam4,0.5,0,lost_term,তারা স্বাভাবিক।,,
+findings,Trachea is midline.,1,beam4,1.0,1,,শ্বাসনালী মধ্য লাইন।,The middle line of the respiratory tract.,0.2864
+findings,There is no pneumothorax pleural effusion focal airspace disease.,1,beam4,1.0,1,,কোন নিউমোথোরাক্স প্লুরাল ইফিউশন ফোকাল এয়ারস্পেস ডিজিজ নেই।,There is no pneumothorax plural effusion focal airspace disease.,0.9382
+findings,There is no visible pleural effusion.,1,beam4,1.0,1,,কোন দৃশ্যমান প্লুরাল ইফিউশন নেই .,There is no visible plural effusion.,0.8836
+findings,There mild degenerative changes of the thoracic spine.,1,beam4,1.0,1,,সেখানে হালকা ক্ষয়জনিত পরিবর্তন এর বক্ষীয় মেরুদণ্ড .,There's a slight deterioration of the lateral spine.,0.3081
+findings,There is no visible pneumothorax.,1,beam4,1.0,1,,কোন দৃশ্যমান নিউমোথোরাক্স নেই .,There is no visible pneumothorax.,1.0
+findings,The cardiac silhouette.,1,beam4,1.0,1,,হৃদপিণ্ডের আকৃতি .,The shape of the heart.,0.1477
+findings,The are grossly clear.,1,beam4,0.5,0,lost_term,তারা পরিষ্কার।,,
+findings,The osseous structures are grossly normal.,1,beam4,1.0,1,,অস্থি কাঠামো হল সামগ্রিকভাবে স্বাভাবিক।,The bone structure is generally normal.,0.4441
+findings,Visualized osseous structures are unremarkable in appearance.,1,beam4,1.0,1,,ভিজ্যুয়ালাইজড অস্থি কাঠামো স্বাভাবিক চেহারা।,The visualized bone structure looks normal.,0.3349
+findings,There is a left base opacity.,1,beam4,1.0,1,,বাম বেস আছে অপাসিটি .,There's no access to the left base.,0.3929
+findings,The heart is normal.,1,beam4,1.0,1,,হৃদপিণ্ড স্বাভাবিক।,The heart is normal.,1.0
+findings,Scarring is noted in the lingula.,1,beam4,1.0,1,,ক্ষতচিহ্ন লিঙ্গুলায় নোট করা হয়।,Wound marks are noted on the tongue.,0.2367
+findings,Arthritic changes of l1 changes in the skeletal structures are noted.,1,beam4,1.0,1,,স্কেলেটাল স্ট্রাকচারগুলিতে l1 পরিবর্তনগুলির আর্থ্রাইটিক পরিবর্তনগুলি লক্ষ্য করা হয়।,Arthritic changes of l1 changes in skeletal structures are observed.,0.8182
+findings,Vascular calcification is noted.,1,beam4,1.0,1,,ভাস্কুলার ক্যালসিফিকেশন লক্ষ্য করা হয়।,Vascular calcification is observed.,0.7957
+findings,The heart size is enlarged.,1,beam4,1.0,1,,হৃদপিণ্ড আকার বাড়ানো হয়েছে।,The heart has been enlarged.,0.5843
+findings,Mediastinal contour is normal.,1,beam4,1.0,1,,মিডিয়াস্টিনাল কনট্যুর স্বাভাবিক।,The mediastinal contour is normal.,0.976
+findings,There are streaky streaky bibasilar opacities.,1,beam4,1.0,1,,সেখানে ধারাবাহিক ধারাবাহিক বাইবেসিলার অপাসিটি আছে .,There's the absence of a continuous series of Bibles.,0.203
+findings,Degenerative changes of the thoracic spine.,1,beam4,1.0,1,,ক্ষয়জনিত পরিবর্তন এর বক্ষীয় মেরুদণ্ড .,Damaging changes to the lateral spine.,0.3233
+findings,There are diminished lung volumes with atelectasis.,1,beam4,1.0,1,,অ্যাটেলেকটেসিস এর সাথে ফুসফুস ভলিউম হ্রাস পেয়েছে।,Pulmonary volume decreases with athleteosis.,0.3597
+findings,The cardiac silhouette is within normal limits.,1,beam4,1.0,1,,হৃদপিণ্ডের আকৃতি হল স্বাভাবিক সীমার মধ্যে ।,The shape of the heart is within normal range.,0.3768
+findings,There is no acute bony abnormality identified.,1,beam4,1.0,1,,কোন তীব্র হাড়ের অস্বাভাবিকতা সনাক্ত করা হয়নি।,No severe bone abnormalities have been detected.,0.3638
+findings,There is no suspicious pulmonary opacities.,1,beam4,1.0,1,,কোন সন্দেহজনক পালমোনারি অপাসিটি নেই .,There is no suspicious pulmonary embolism.,0.7438
+findings,There is no evidence of pneumothorax.,1,beam4,1.0,1,,নিউমোথোরাক্স এর কোন প্রমাণ নেই।,There is no evidence of pneumothorax.,1.0
+findings,Cardiomediastinal silhouettes are within normal limits.,1,beam4,1.0,1,,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট হয় স্বাভাবিক সীমার মধ্যে .,The cardiomediastinal silhouette is within normal range.,0.7375
+findings,Lungs are clear without focal consolidation pneumothorax or pleural effusion.,1,beam4,1.0,1,,ফুসফুস ফোকাল কনসোলিডেশন নিউমোথোরাক্স বা প্লুরাল ইফিউশন ছাড়া পরিষ্কার।,Pulmonary focal consolidation is clear without pneumothorax or plural effusion.,0.7609
+findings,Bony thorax is unremarkable.,1,beam4,1.0,1,,হাড়ের থ্রোক্স হল স্বাভাবিক .,Bone thorax is normal.,0.353
+findings,Arthritic changes are noted.,1,beam4,1.0,1,,আর্থ্রাইটিস পরিবর্তন লক্ষ্য করা হয়।,Changes in arthritis have been observed.,0.4888
+findings,The cardiac silhouette mediastinal contours are within normal limits.,1,beam4,1.0,1,,হৃদপিণ্ডের আকৃতি মিডিয়াস্টিনাল কনট্যুর হল স্বাভাবিক সীমার মধ্যে ।,The mediastinal contour of the heart is within normal range.,0.5155
+findings,There are low lung volumes.,1,beam4,1.0,1,,সেখানে কম ফুসফুস ভলিউম রয়েছে।,There's less lung volume.,0.5187
+findings,There is no focal opacities.,1,beam4,1.0,1,,কোন ফোকাল অপাসিটি নেই .,There's no focal length.,0.3932
+findings,Prior granulomatous disease.,1,beam4,1.0,1,,প্রিরিয়র গ্রানুলোম্যাটাস ডিজিজ .,Prior granulomatous disease.,1.0
+findings,Stable enlargement of the cardiac silhouette stable mediastinal contours.,1,beam4,1.0,1,,হৃদপিণ্ডের আকৃতি স্থিতিশীল মিডিয়াস্টিনাল কনট্যুর স্থিতিশীল সম্প্রসারণ।,The shape of the heart is a steady expansion of the mediastinal contour.,0.3912
+findings,Increased interstitial markings in the central lungs and bases right greater than left.,1,beam4,1.0,1,,কেন্দ্রীয় ফুসফুস এ ইন্টারস্টিশিয়াল মার্কিংস বৃদ্ধি পেয়েছে এবং বামের চেয়ে ডান বেস বড়।,The interstitial markings in the central lung are increased and the right base is larger than the left.,0.6971
+findings,The heart size and mediastinal silhouette are within normal limits for contour.,1,beam4,1.0,1,,হৃদপিণ্ড আকার এবং মিডিয়াস্টিনাল সিলুয়েট কনট্যুরের জন্য স্বাভাবিক সীমার মধ্যে।,Within normal range for cardiac size and mediastinal silhouette contour.,0.6665
+findings,The heart size is mildly enlarged.,1,beam4,1.0,1,,হৃদপিণ্ড আকারটি সামান্য প্রসারিত হয়।,The size of the heart is slightly enlarged.,0.5805
+findings,The pulmonary and mediastinum are within normal limits.,1,beam4,1.0,1,,ফুসফুস এবং মিডিয়াস্টিনাম হল স্বাভাবিক সীমার মধ্যে ।,The lungs and mediastinum are within normal range.,0.6413
+findings,There is no focal airspace opacity.,1,beam4,1.0,1,,কোন ফোকাল এয়ারস্পেস অপাসিটি নেই .,There is no focal airspace.,0.7519
+findings,There is no focal opacity.,1,beam4,1.0,1,,কোন ফোকাল অপাসিটি নেই .,There's no focal length.,0.4172
+findings,There are streaky opacities bilaterally.,1,beam4,0.5,0,lost_term,দ্বিপাক্ষিকভাবে ত্বরান্বিত হচ্ছে।,,
+findings,There are calcified mediastinal lymph.,1,beam4,1.0,1,,এখানে ক্যালসিফাইড মিডিয়াস্টিনাল লিম্ফ রয়েছে।,This is calcified mediastinal lymph.,0.7699
+findings,Arthritic changes of the spine.,1,beam4,1.0,1,,মেরুদণ্ডের আর্থ্রাইটিক পরিবর্তন।,Arthritic changes in the spine.,0.8105
+findings,No focal consolidation pleural effusion or pneumothorax is identified.,1,beam4,1.0,1,,কোন ফোকাল কনসোলিডেশন প্লুরাল ইফিউশন বা নিউমোথোরাক্স সনাক্ত করা হয়নি।,No focal consolidation plural effusion or pneumothorax was detected.,0.7592
+findings,No acute osseous abnormality identified.,1,beam4,1.0,1,,কোন তীব্র অস্থির অস্বাভাবিকতা সনাক্ত করা হয়নি।,No abnormalities of severe instability have been detected.,0.3684
+findings,Heart size upper limits of normal pulmonary vascularity within normal limits.,1,beam4,1.0,1,,হৃদপিণ্ড আকার স্বাভাবিক পালমোনারি ভাস্কুলারিটি স্বাভাবিক সীমার মধ্যে এর উপরের সীমা।,The size of the heart is the upper limit of the normal pulmonary vascularity within the normal range.,0.6842
+findings,The cardiomediastinal silhouette and vasculature are within normal limits for size and contour.,1,beam4,1.0,1,,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট এবং ভাস্কুলেচার আকার ও কনট্যুর এর জন্য স্বাভাবিক সীমার মধ্যে ।,Within normal range for cardiomediastinal silhouette and vascular size and contour.,0.7521
+findings,The lungs are normally inflated and clear.,1,beam4,1.0,1,,ফুসফুস হয় স্বাভাবিকভাবে স্ফীত এবং পরিষ্কার.,The lungs are naturally swollen and clear.,0.5585
+findings,Arthritic are noted.,1,beam4,1.0,1,,আর্থ্রাইটিস লক্ষণীয়।,Arthritis is noticeable.,0.4489
+findings,The thoracic aorta is tortuous.,1,beam4,1.0,1,,থোরাসিক অ্যাওর্টা হল টরটুয়াস ।,The thoracic aorta is the tortoise.,0.7306
+findings,There is no pneumothorax pleural effusion or focal airspace consolidation.,1,beam4,1.0,1,,নিউমোথোরাক্স প্লুরাল ইফিউশন বা ফোকাল এয়ারস্পেস কনসোলিডেশন নেই।,There is no pneumothorax plural effusion or focal airspace consolidation.,0.9462
+findings,Heart size remains normal.,1,beam4,1.0,1,,হৃদপিণ্ড আকার স্বাভাবিক থাকে।,The size of the heart is normal.,0.4564
+findings,The lungs are clear with no pleural effusion or pneumothorax.,1,beam4,1.0,1,,ফুসফুস কোন প্লুরাল ইফিউশন বা নিউমোথোরাক্স ছাড়া পরিষ্কার।,The lungs are clear without plural effusion or pneumothorax.,0.86
+findings,There is no visualized pneumothorax.,1,beam4,1.0,1,,কোন ভিজ্যুয়ালাইজড নিউমোথোরাক্স নেই .,There is no visualized pneumothorax.,1.0
+findings,The cardiomediastinal silhouette is grossly unremarkable.,1,beam4,1.0,1,,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট হল সামগ্রিকভাবে স্বাভাবিক ।,Cardiomediastinal silhouette is generally normal.,0.6207
+findings,Heart size mildly enlarged stable mediastinal and hilar contours.,1,beam4,1.0,1,,হৃদপিণ্ড আকার হালকা প্রসারিত স্থিতিশীল মিডিয়াস্টিনাল এবং হাইলার কনট্যুর ।,The heart is lightly elongated with a stable mediastinal and hilar contour.,0.6256
+findings,There is no focal pulmonary opacity pleural effusion or pneumothorax.,1,beam4,1.0,1,,কোন ফোকাল পালমোনারি অপাসিটি প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,There is no focal pulmonary impairment plural effusion or pneumothorax.,0.8011
+findings,The heart and mediastinum are unremarkable.,1,beam4,1.0,1,,হৃদপিণ্ড এবং মিডিয়াস্টিনাম হল স্বাভাবিক ।,The heart and mediastinum are normal.,0.687
+findings,The lungs are clear without infiltrate.,1,beam4,0.6,0,without_inverted,ফুসফুস ছাড়া ইনফিলট্রেট পরিষ্কার।,,
+findings,There is bronchovascular crowding.,1,beam4,1.0,1,,ব্রঙ্কোভাসকুলার ভিড় আছে।,There's a crowd of Broncos.,0.2961
+findings,Heart and mediastinal contours within normal limits.,1,beam4,1.0,1,,হৃদপিণ্ড এবং মিডিয়াস্টিনাল কনট্যুর স্বাভাবিক সীমার মধ্যে ।,The heart and mediastinal contents are within normal range.,0.69
+findings,Visualized osseous structures intact.,1,beam4,1.0,1,,ভিজ্যুয়ালাইজড অস্থি কাঠামো অক্ষত।,The visualized bone structure is intact.,0.623
+findings,Stable cardiomegaly.,1,beam4,1.0,1,,স্থিতিশীল কার্ডিওমেগালি .,Stable cardiomegaly.,1.0
+findings,Stable tortuosity of the aorta.,1,beam4,1.0,1,,স্থিতিশীল টরচুয়োসিটি এর অ্যাওর্টা .,The aorta of stable torchiocity.,0.5471
+findings,There is no focal airspace opacities pneumothorax or pleural effusion.,1,beam4,1.0,1,,কোন ফোকাল এয়ারস্পেস অপাসিটি নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,There is no focal airspace opacity pneumothorax or plural effusion.,0.8531
+findings,Mild degenerative changes of the thoracic spine.,1,beam4,1.0,1,,হালকা ক্ষয়জনিত পরিবর্তন এর বক্ষীয় মেরুদণ্ড .,Light corrosive changes of the lateral spine.,0.4813
+findings,Mild degenerative endplate changes of the spine.,1,beam4,1.0,1,,মেরুদণ্ডের হালকা অবনতিশীল শেষ প্লেট পরিবর্তন।,Light deterioration of the last plate of the spine.,0.3659
+findings,There is no focal consolidation pleural effusion or pneumothoraces.,1,beam4,1.0,1,,কোন ফোকাল কনসোলিডেশন প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,There is no focal consolidation plural effusion or pneumothorax.,0.8784
+findings,Are unremarkable.,1,beam4,0.5,0,lost_term,. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .,,
+findings,There are minimal degenerative changes of the spine.,1,beam4,1.0,1,,মেরুদণ্ডের ন্যূনতম ক্ষয়জনিত পরিবর্তন আছে।,There is minimal damage to the spinal cord.,0.3526
+findings,There is tortuosity of the thoracic aorta stable compared with prior.,1,beam4,1.0,1,,পূর্বের তুলনায় থোরাসিক অ্যাওর্টা স্থিতিশীল টরচুয়োসিটি আছে।,The thoracic aorta has a stable torchiocyte compared to the previous one.,0.5084
+findings,There is no focal airspace disease or effusion.,1,beam4,1.0,1,,কোন ফোকাল এয়ারস্পেস ডিজিজ বা ইফিউশন নেই।,There is no focal airspace disease or effusion.,1.0
+findings,The lungs are hypoinflated but grossly clear.,1,beam4,1.0,1,,ফুসফুস হাইপোইনফ্লেটেড কিন্তু সামগ্রিকভাবে পরিষ্কার।,The lungs are hypoinflated but overall clear.,0.7498
+findings,Significant degenerative changes of the are again noted bilaterally.,1,beam4,1.0,1,,"দ্বিপাক্ষিকভাবে আবারও উল্লেখ করা হয়েছে যে, এর মধ্যে উল্লেখযোগ্য ক্ষয়জনিত পরিবর্তন রয়েছে।","Bilaterally, it has been reiterated that there are significant detrimental changes.",0.5021
+findings,The lungs are hyperinflated with flattening of the diaphragms and <unk> of the distal pulmonary vasculature.,1,beam4,1.0,1,,ফুসফুস হল অতিস্ফীত যা ডায়াফ্রাম এবং ডিস্টাল পালমোনারি ভাস্কুলেচার এর কে সমতল করে।,The lung is the superflamma that flatens the diaphragm and distal pulmonary cartilage.,0.4308
+findings,Heart size is upper limits of normal.,1,beam4,1.0,1,,হৃদপিণ্ড আকার স্বাভাবিকের উপরের সীমা।,Heart size is above normal.,0.4885
+findings,There is no focal air space opacity.,1,beam4,1.0,1,,কোন ফোকাল এয়ারস্পেস অপাসিটি নেই .,There is no focal airspace.,0.7519
+findings,Mild congestion without edema.,1,beam4,0.6,0,without_inverted,হালকা রক্তসঞ্চয় ছাড়া ইডিমা .,,
+findings,Lungs are expanded and clear of airspace disease.,1,beam4,1.0,1,,ফুসফুস প্রসারিত হয় এবং এয়ারস্পেস ডিজিজ থেকে মুক্ত হয়।,The lungs expand and are free of aerospace diseases.,0.4998
+findings,There is no pneumothorax or pleural effusion.,1,beam4,1.0,1,,নিউমোথোরাক্স বা প্লুরাল ইফিউশন নেই।,No pneumothorax or plural effusion.,0.742
+findings,Redemonstrated are endplate <unk> of the vertebral bodies compatible with <unk> changes.,1,beam4,1.0,1,,পরিবর্তনগুলির সাথে সামঞ্জস্যপূর্ণ মেরুদণ্ডের শরীরের শেষ প্লেট পুনরায় প্রদর্শিত হয়।,"The last plate of the spinal body is reappeared, consistent with the changes.",0.2929
+findings,The cardiac silhouette is at the upper limits of normal for size.,1,beam4,1.0,1,,হৃদপিণ্ডের আকৃতি আকারের জন্য স্বাভাবিকের উপরের সীমাতে রয়েছে।,The shape of the heart is above normal for size.,0.3483
+findings,Patchy opacities are demonstrated in the left lung base.,1,beam4,1.0,1,,প্যাচিং অপাসিটি বাম ফুসফুসের নিচের অংশ এ প্রদর্শিত হয়।,The patching obstruction is shown in the lower left lung.,0.3257
+findings,There is no focal pulmonary consolidation.,1,beam4,1.0,1,,কোন ফোকাল ফুসফুস কনসোলিডেশন নেই।,There is no focal lung consolidation.,0.697
+findings,Minimal degenerative changes of the thoracic spine.,1,beam4,1.0,1,,বক্ষীয় মেরুদণ্ড এর সর্বনিম্ন ক্ষয়জনিত পরিবর্তন ।,Minimum damage to the spinal cord.,0.2034
+findings,Calcified granuloma is identified.,1,beam4,1.0,1,,ক্যালসিফাইড গ্রানুলোমা সনাক্ত করা হয়েছে।,Calcified granuloma has been identified.,0.8148
+findings,There are emphysematous changes with increased interstitial markings <unk> in the <unk> and lung bases.,1,beam4,0.6667,0,lost_term,এবং T2__ এর মধ্যে T0__ বৃদ্ধি সঙ্গে এমফাইসিমেটাস পরিবর্তন আছে।,,
+findings,The lungs are clear of focal infiltrates.,1,beam4,1.0,1,,ফুসফুস ফোকাল ইনফিলট্রেট থেকে মুক্ত।,The lungs are free of focal infiltrate.,0.7273
+findings,Cardiomediastinal silhouette is within normal limits of size and appearance.,1,beam4,1.0,1,,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট আকার এবং চেহারা স্বাভাবিক সীমার মধ্যে।,The cardiomediastinal silhouette is within normal range of size and appearance.,0.8646
+findings,The pulmonary vascularity is unremarkable.,1,beam4,1.0,1,,পালমোনারি ভাস্কুলারিটি হল স্বাভাবিক ।,Pulmonary vascularity is normal.,0.6099
+findings,Limited bone evaluation reveals no acute abnormality.,1,beam4,1.0,1,,সীমিত হাড়ের মূল্যায়ন কোন তীব্র অস্বাভাবিকতা প্রকাশ করে না।,The limited bone evaluation does not reveal any severe abnormalities.,0.6783
+findings,There is incompletely evaluated lumbar levoscoliosis.,1,beam4,1.0,1,,অসম্পূর্ণভাবে মূল্যায়ন করা হয়েছে লম্বার লেভোস্কোলিওসিস ।,Incomplete evaluation of lumbar levoscoliosis has been made.,0.6369
+findings,There are changes of sternotomy and cabg.,1,beam4,0.8333,0,english_leak,স্টার্নোটমি এবং cabg এর পরিবর্তন আছে।,,
+findings,There is no focal airspace consolidation pleural effusions or pneumothorax.,1,beam4,1.0,1,,কোন ফোকাল এয়ারস্পেস কনসোলিডেশন প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,There is no focal airspace consolidation plural effusion or pneumothorax.,0.8939
+findings,A few bandlike opacities are present which are to represent small areas of scarring or atelectasis.,1,beam4,1.0,1,,কিছু ব্যান্ডের মতো অপাসিটি উপস্থিত রয়েছে যা ক্ষতচিহ্ন বা অ্যাটেলেকটেসিস এর ছোট এলাকা প্রতিনিধিত্ব করবে।,Some band-like abscesses are present that will represent small areas of ulcers or athleteces.,0.4694
+findings,Calcified granuloma is present in the left.,1,beam4,1.0,1,,ক্যালসিফাইড গ্রানুলোমা বাম দিকে উপস্থিত।,Calcified granuloma appears on the left.,0.66
+findings,The lungs are hyperinflated.,1,beam4,1.0,1,,ফুসফুস হল অতিস্ফীত ।,The lungs are inflated .,0.6894
+findings,There is biapical scarring.,1,beam4,1.0,1,,বিয়াপিকাল ক্ষতচিহ্ন আছে।,There's a biopsy.,0.1807
+findings,No acute infiltrate or pleural effusion seen.,1,beam4,1.0,1,,কোনও তীব্র ইনফিলট্রেট বা প্লুরাল ইফিউশন দেখা যায়নি।,There were no severe inflorescences or plural effusions.,0.416
+findings,Stable tortuous aorta.,1,beam4,1.0,1,,স্থিতিশীল টরটুয়াস অ্যাওর্টা .,Stable tortoise aorta.,0.632
+findings,There is no pneumothorax pleural effusion or suspicious focal air space opacity.,1,beam4,1.0,1,,কোন নিউমোথোরাক্স প্লুরাল ইফিউশন বা সন্দেহজনক ফোকাল এয়ারস্পেস অপাসিটি নেই।,There is no pneumothorax plural effusion or suspicious focal airspace opacity.,0.9495
+findings,Prior granulomatous disease appears stable.,1,beam4,1.0,1,,পূর্ববর্তী গ্রানুলোম্যাটাস ডিজিজ স্থিতিশীল বলে মনে হচ্ছে।,Previous granulomatous disease appears to be stable.,0.7876
+findings,The thoracic spine appears intact.,1,beam4,1.0,1,,বক্ষীয় মেরুদণ্ড অক্ষত বলে মনে হচ্ছে।,The lateral spine appears to be intact.,0.5535
+findings,No acute displaced rib fractures identified.,1,beam4,1.0,1,,কোনও তীব্র স্থানচ্যুত পাঁজর ভাঙা সনাক্ত করা হয়নি।,No acute displacement fractures have been detected.,0.5641
+findings,The heart size and mediastinal contours appear within normal limits.,1,beam4,1.0,1,,হৃদপিণ্ড আকার এবং মিডিয়াস্টিনাল কনট্যুর স্বাভাবিক সীমার মধ্যে প্রদর্শিত হয়।,The heart size and mediastinal contour appear within normal range.,0.8217
+findings,There is no focal airspace consolidation pleural effusion or pneumothorax.,1,beam4,1.0,1,,কোন ফোকাল এয়ারস্পেস কনসোলিডেশন প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,There is no focal airspace consolidation plural effusion or pneumothorax.,0.9462
+findings,The heart is enlarged.,1,beam4,1.0,1,,হৃদপিণ্ড বড় হয়ে গেছে।,The heart has grown.,0.3878
+findings,The lungs are hypoinflated but clear.,1,beam4,1.0,1,,ফুসফুস হাইপোইনফ্লেটেড কিন্তু পরিষ্কার।,The lungs are hypoinflated but clear.,1.0
+findings,Degenerative changes of the spine are noted.,1,beam4,1.0,1,,মেরুদণ্ডের ক্ষয়জনিত পরিবর্তন নোট করা হয়।,Damaging changes to the spine are noted.,0.5754
+findings,Lungs are clear bilaterally with no focal infiltrate pleural effusion or pneumothoraces.,1,beam4,1.0,1,,ফুসফুস দ্বিপাক্ষিকভাবে পরিষ্কার এবং কোন ফোকাল ইনফিলট্রেট প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,The lungs are bilaterally clear and have no focal infiltrate plural effusion or pneumothorax.,0.7497
+findings,And soft tissues are unremarkable.,1,beam4,1.0,1,,আর নরম টিস্যু হচ্ছে স্বাভাবিক .,And soft tissue is normal.,0.45
+findings,The heart and mediastinum are within normal limits.,1,beam4,1.0,1,,হৃদপিণ্ড এবং মিডিয়াস্টিনাম হল স্বাভাবিক সীমার মধ্যে ।,The heart and mediastinum are within normal range.,0.8389
+findings,The heart is large.,1,beam4,1.0,1,,হৃদপিণ্ড বড়।,The heart is big.,0.5864
+findings,In the interval pulmonary venous engorgement has developed.,1,beam4,1.0,1,,এই সময়ের মধ্যে ফুসফুস ভেনের ভারসাম্য বৃদ্ধি পায়।,"During this time, the balance of the pulmonary vein increases.",0.3083
+findings,Also bibasilar interstitial infiltrates are present.,1,beam4,1.0,1,,এছাড়াও বাইবেসিলার ইন্টারস্টিশিয়াল ইনফিলট্রেট উপস্থিত রয়েছে।,There is also the Interstitial Infiltrate of the Bible.,0.5344
+findings,The lungs are clear without evidence of focal infiltrate or effusion.,1,beam4,1.0,1,,ফুসফুস ফোকাল ইনফিলট্রেট বা ইফিউশন এর প্রমাণ ছাড়াই পরিষ্কার।,The pulmonary focal is clear without evidence of infiltration or effusion.,0.6915
+findings,The visualized bony structures reveal no acute abnormalities.,1,beam4,1.0,1,,উপস্থাপিত হাড়ের কাঠামো কোন তীব্র অস্বাভাবিকতা প্রকাশ করে না।,The bone structure presented does not reveal any severe abnormalities.,0.517
+findings,Cardiomegaly.,1,beam4,0.5,0,lost_term,. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .,,
+findings,There is no focal consolidation effusion or pneumothorax.,1,beam4,1.0,1,,কোন ফোকাল কনসোলিডেশন ইফিউশন বা নিউমোথোরাক্স নেই।,There is no focal consolidation effusion or pneumothorax.,1.0
+findings,Mild unfolding of the thoracic aorta.,1,beam4,1.0,1,,হালকা আনফোল্ডিং এর থোরাসিক অ্যাওর্টা .,The thoracic aorta of light unfolding.,0.7002
+findings,Bony thorax and soft tissues grossly unremarkable.,1,beam4,1.0,1,,হাড়ের থ্রক্স এবং নরম টিস্যু সামগ্রিকভাবে স্বাভাবিক .,Bone thorax and soft tissue are generally normal.,0.4967
+findings,Cardiomediastinal silhouette and pulmonary vasculature are within normal limits.,1,beam4,1.0,1,,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট এবং পালমোনারি ভাস্কুলেচার হল স্বাভাবিক সীমার মধ্যে ।,Cardiomediastinal silhouette and pulmonary cartilage are within normal range.,0.7459
+findings,The lungs are hypoinflated.,1,beam4,1.0,1,,ফুসফুস হাইপোইনফ্লেটেড হয়।,The lungs are hypoinflated.,1.0
+findings,No focal consolidation is seen.,1,beam4,1.0,1,,কোন ফোকাল কনসোলিডেশন দেখা যায় না।,There is no focal consolidation.,0.7505
+findings,Postsurgical <unk> changes overlying the right breast.,1,beam4,1.0,1,,অস্ত্রোপচারের পর ডান বুকের উপর অবস্থিত পরিবর্তন।,Changes in position on the right chest after surgery.,0.3445
+findings,Biapical <unk> thickening scarring.,1,beam4,1.0,1,,বিয়াপিকাল পুরু হওয়া ক্ষতচিহ্ন .,It's a thickening of the biceps.,0.3146
+findings,Hyperexpanded lungs without focal consolidation pneumothorax or large pleural effusion.,1,beam4,1.0,1,,হাইপারএক্সপ্যান্ডেড ফুসফুস ফোকাল কনসোলিডেশন নিউমোথোরাক্স বা বড় প্লুরাল ইফিউশন ছাড়া।,Hyperexpanded pulmonary focal consolidation without pneumothorax or major plural effusion.,0.709
+findings,Calcified right hilar lymph noted.,1,beam4,1.0,1,,ক্যালসিফাইড ডান হাইলার লিম্ফ নোট করা হয়েছে।,Calcified right hilar lymph is noted.,0.8919
+findings,There is persistent marked enlargement of the pulmonary arteries.,1,beam4,1.0,1,,পালমোনারি আর্টারি এর স্থিতিশীল প্রবল প্রসারিততা দেখা দেয়।,"The pulmonary artery shows a steady, strong expansion.",0.3546
+findings,Bibasilar consolidation and bilateral costophrenic blunting are present.,1,beam4,1.0,1,,বাইবেসিলার কনসোলিডেশন এবং দ্বিপাক্ষিক কস্টোফ্রেনিক ব্লান্টিং উপস্থিত রয়েছে।,Biblical consolidation and bilateral costofrenic blunting are present.,0.8115
+findings,Pulmonary normal.,1,beam4,1.0,1,,ফুসফুস স্বাভাবিক।,The lungs are normal.,0.3749
+findings,<unk> tubing <unk> the <unk> <unk> from top to.,1,beam4,1.0,1,,টিউব থেকে উপরে পর্যন্ত।,From the tube to the top.,0.1752
+findings,Cardiomediastinal silhouette stable and within normal limits for size with unchanged atherosclerosis and tortuosity thoracic aorta.,1,beam4,1.0,1,,কার্ডিওমিডিয়াস্টিনাল সিলুয়েট স্থিতিশীল এবং স্বাভাবিক সীমার মধ্যে আকারের জন্য অপরিবর্তিত অ্যাথেরোস্ক্লেরোসিস এবং টরচুয়োসিটি থোরাসিক অ্যাওর্টা ।,Cardiomediastinal silhouette is stable and unchanged atherosclerosis for size between normal range and torchiosity thoracic aorta.,0.7354
+findings,There is no focal consolidation pneumothorax or effusion.,1,beam4,1.0,1,,কোন ফোকাল কনসোলিডেশন নিউমোথোরাক্স বা ইফিউশন নেই।,There is no focal consolidation pneumothorax or effusion.,1.0
+findings,Right hemidiaphragm eventration.,1,beam4,0.1,0,lost_term;laterality_missing,ঠিক আছে . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .,,
+findings,There is right basilar opacity with associated blunting of the costophrenic seen on lateral view.,1,beam4,1.0,1,,কোস্টোফ্রেনিকের ডান বেসিলার অপাসিটি এর সাথে সম্পর্কিত ব্লান্টিং আছে ল্যাটেরাল ভিউ এ দেখা যায়।,There is blunting associated with the proximity of the right basil of the costafrenic as seen in lateral view.,0.6053
+findings,In addition there is a <unk> along the left hemidiaphragm.,1,beam4,1.0,1,,উপরন্তু বাম দিকে একটি আছে হেমিডায়াফ্রাম .,There's also a hemidiaphragm on the left.,0.4593
+findings,This may represent attenuation artifact however further evaluation with right lateral <unk> views would better evaluate.,1,beam4,0.6,0,laterality_missing,এটি হ্রাসের প্রতিনিধিত্ব করতে পারে আর্টিফ্যাক্ট তবে সঠিক ল্যাটেরাল মতামত সহ আরও মূল্যায়ন আরও ভালভাবে মূল্যায়ন করবে।,,
+findings,Cardiac silhouette and mediastinal contours are.,1,beam4,1.0,1,,হৃদপিণ্ডের আকৃতি এবং মিডিয়াস্টিনাল কনট্যুর হয়।,The shape of the heart and the mediastinal contour.,0.4597
+findings,The hilar and mediastinal contours are unchanged.,1,beam4,1.0,1,,হাইলার এবং মিডিয়াস্টিনাল কনট্যুর অপরিবর্তিত।,The healer and mediastinal contours remain unchanged.,0.7414
+findings,Again noted is tortuosity and unfolding of the thoracic aorta.,1,beam4,1.0,1,,আবার উল্লেখ করা হল টরচুয়োসিটি এবং আনফোল্ডিং এর থোরাসিক অ্যাওর্টা ।,The thoracic aorta of torchiocitis and unfolding is also mentioned.,0.535
+findings,Aortic vascular calcifications.,1,beam4,1.0,1,,অ্যাওর্টিক ভাস্কুলার ক্যালসিফিকেশন।,Calcification of the aortic vein.,0.5658
+findings,Bone demineralization.,1,beam4,1.0,1,,হাড়ের খনিজকরণ।,Mining of bones.,0.1768
+findings,Scattered bilateral calcified pulmonary nodules.,1,beam4,1.0,1,,বিচ্ছিন্ন দ্বিপাক্ষিক ক্যালসিফাইড ফুসফুস নডিউল .,Separated bilateral calcified lung nodules.,0.616
+findings,Left picc line and <unk> tube remain in.,1,beam4,1.0,1,,বাম পিক লাইন এবং টিউব থাকবে।,There'll be a left pickup line and tubes.,0.3855
+findings,Heart size and vascularity appear within normal limits.,1,beam4,1.0,1,,হৃদপিণ্ড আকার এবং ভাস্কুলারিটি স্বাভাবিক সীমার মধ্যে প্রদর্শিত হয়।,Heart size and vascularity appear within normal range.,0.8532
+findings,Small bilateral pleural effusions are present.,1,beam4,1.0,1,,ছোট ছোট দ্বিপাক্ষিক প্লুরাল ইফিউশন উপস্থিত রয়েছে।,Small bilateral plural effusions are present.,0.9117
+findings,No pneumothorax is noted.,1,beam4,1.0,1,,কোন নিউমোথোরাক্স নোট করা হয় না।,No pneumothorax has been reported.,0.6372
+findings,Calcified granuloma are present.,1,beam4,1.0,1,,ক্যালসিফাইড গ্রানুলোমা উপস্থিত।,Calcified granuloma is present.,0.7934
+findings,There is a large airspace opacity in the right lower and middle lobes.,1,beam4,1.0,1,,নীচের এবং মাঝারি ডানদিকে একটি বড় এয়ারস্পেস অপাসিটি আছে খণ্ড ।,There is a large aerospace gap in the lower and middle right.,0.6008
+findings,Soft tissue and bony structures unremarkable.,1,beam4,1.0,1,,নরম টিস্যু এবং হাড়ের কাঠামো স্বাভাবিক .,Soft tissue and bone structure are normal.,0.6018
+findings,Heart size and pulmonary vascularity are within normal limits.,1,beam4,1.0,1,,হৃদপিণ্ড আকার এবং পালমোনারি ভাস্কুলারিটি হল স্বাভাবিক সীমার মধ্যে ।,Heart size and pulmonary vascularity are within normal range.,0.8704
+findings,Osseous structures are grossly intact.,1,beam4,1.0,1,,অস্থি কাঠামো সামগ্রিকভাবে অক্ষত আছে।,The bone structure as a whole is intact.,0.3961
+findings,There is no focal consolidation suspicious pulmonary opacity pneumothorax or definite pleural effusion.,1,beam4,1.0,1,,কোন ফোকাল কনসোলিডেশন সন্দেহজনক পালমোনারি অপাসিটি নিউমোথোরাক্স বা সুনির্দিষ্ট প্লুরাল ইফিউশন নেই।,There is no focal consolidation suspected pulmonary impairment pneumothorax or specific plural effusion.,0.689
+findings,Heart size and pulmonary vascularity within normal limits visualized osseous structures appear intact.,1,beam4,1.0,1,,হৃদপিণ্ড আকার এবং পালমোনারি ভাস্কুলারিটি স্বাভাবিক সীমার মধ্যে ভিজ্যুয়ালাইজড অস্থি কাঠামো অক্ষত প্রদর্শিত হয়।,Visualized bone structure is displayed intact within normal range of cardiac size and pulmonary vascularity.,0.6184
+findings,Heart size and mediastinal contour within normal limits.,1,beam4,1.0,1,,হৃদপিণ্ড আকার এবং মিডিয়াস্টিনাল কনট্যুর স্বাভাবিক সীমার মধ্যে ।,Within the normal range of cardiac size and mediastinal contour.,0.6454
+findings,Low lung volumes with bibasilar subsegmental atelectasis.,1,beam4,1.0,1,,কম ফুসফুস ভলিউম বাইবেসিলার সাবসেগমেন্টাল অ্যাটেলেকটেসিস ।,Subsegmental athleteticism of the low pulmonary volume bible.,0.4174
+findings,There is no focal consolidations pleural effusions or pneumothoraces.,1,beam4,1.0,1,,কোন ফোকাল কনসোলিডেশন প্লুরাল ইফিউশন বা নিউমোথোরাক্স নেই।,There is no focal consolidation plural effusion or pneumothorax.,0.7831
+findings,Heart size within normal limits stable mediastinal and hilar contours mediastinal calcifications suggest a previous granulomatous process.,1,beam4,1.0,1,,হৃদপিণ্ড আকার স্বাভাবিক সীমার মধ্যে স্থিতিশীল মিডিয়াস্টিনাল এবং হাইলার কনট্যুর মিডিয়াস্টিনাল ক্যালসিফিকেশনগুলি পূর্ববর্তী গ্রানুলোমাটাস প্রক্রিয়াটির পরামর্শ দেয়।,The mediastinal calcification of the mediastinal and hilar contour mediastinals within the normal range of cardiac size suggests a previous granulomatous process.,0.7269
+findings,The heart is normal size.,1,beam4,1.0,1,,হৃদপিণ্ড স্বাভাবিক আকারের।,The heart is of normal size.,0.837
+findings,There is no pleural effusion pneumothorax or focal airspace disease.,1,beam4,1.0,1,,কোন প্লুরাল ইফিউশন নিউমোথোরাক্স বা ফোকাল এয়ারস্পেস ডিজিজ নেই।,There is no plural effusion pneumothorax or focal airspace disease.,0.9404
+findings,Mild degenerative changes are present within the spine.,1,beam4,1.0,1,,মেরুদণ্ডের ভিতরে হালকা ক্ষয়জনিত পরিবর্তন উপস্থিত থাকে।,There are slight detrimental changes inside the spine.,0.381
+findings,There is no suspicious bony opacities.,1,beam4,0.5,0,lost_term,কোন সন্দেহজনক হাড় নেই।,,
+findings,There has been interval placement of a dual lumen dialysis catheter with the distal tip projected over the right atrium.,1,beam4,1.0,1,,একটি দ্বৈত লুমেন ডায়ালাইসিস ক্যাথেটারের অন্তর্বর্তীকালীন স্থাপন করা হয়েছে যার ডিস্টাল টিপটি ডান অলিন্দ এর উপরে প্রজেক্ট করা হয়েছে।,An intermittent dual lumen dialysis catheter has been installed whose distal tip is projected above the right elbow.,0.5716
+findings,Moderate cardiomegaly is identified.,1,beam4,1.0,1,,মাঝারি কার্ডিওমেগালি চিহ্নিত করা হয়।,Medium cardiomegaly is marked.,0.454
+findings,There is mild calcification of the transverse.,1,beam4,1.0,1,,ক্রসভার্সের হালকা ক্যালসিফিকেশন আছে।,Crossovers are lightly calcified.,0.2445
+findings,Airspace opacities are identified with bilateral pleural effusions.,1,beam4,1.0,1,,এয়ারস্পেস অপাসিটি দ্বিপাক্ষিক প্লুরাল ইফিউশন এর সাথে চিহ্নিত করা হয়।,Aerospace opacity is characterized by bilateral plural effusion.,0.5084
+findings,The skeletal structures are noted.,1,beam4,1.0,1,,স্কেলেটের কাঠামো লক্ষ্য করা হয়।,The structure of the skeleton is observed.,0.5178
+findings,Osseous structures are intact.,1,beam4,1.0,1,,অস্থি কাঠামো অক্ষত আছে.,The bone structure is intact.,0.4935
+findings,There is no acute osseous abnormality.,1,beam4,1.0,1,,কোন তীব্র অস্থির অস্বাভাবিকতা নেই .,There are no abnormalities of severe instability.,0.4355
+findings,Soft tissue structures are within normal limits.,1,beam4,1.0,1,,নরম টিস্যু কাঠামো হল স্বাভাবিক সীমার মধ্যে ।,The soft tissue structure is within normal range.,0.6876
+findings,Normal heart size and hilar vascular markings.,1,beam4,1.0,1,,সাধারণ হৃদপিণ্ড আকার এবং হাইলার ভাস্কুলার চিহ্নিতকরণ।,General cardiac size and characterization of the hilar vessel.,0.3048
+findings,The lungs are clear without focal area of consolidation pleural effusion pneumothorax.,1,beam4,1.0,1,,ফুসফুস এর ফোকাল এরিয়া ছাড়া কনসোলিডেশন প্লুরাল ইফিউশন নিউমোথোরাক্স পরিষ্কার।,Consolidation plural effusion pneumothorax is clear without focal area of the lung.,0.8233
+findings,Scoliosis and degenerative changes are present in the spine.,1,beam4,1.0,1,,স্কোলিওসিস এবং ক্ষয়জনিত পরিবর্তন মেরুদণ্ডে উপস্থিত থাকে।,Scoliosis and degenerative changes are present in the spine.,1.0
+findings,Right humeral head bone <unk>.,1,beam4,1.0,1,,ডান হুমেরাল মাথা হাড় .,Right humeral head bone.,0.7832
+findings,Lung volumes are.,1,beam4,1.0,1,,ফুসফুস ভলিউম আছে।,There's a pulmonary volume.,0.3554
+findings,Opacities are present in both lung bases.,1,beam4,1.0,1,,অপাসিটি উভয় ফুসফুসের নিচের অংশ মধ্যে উপস্থিত।,The opacity is present in the lower part of both lungs.,0.4928
+findings,A hiatal hernia is present.,1,beam4,1.0,1,,একটি হায়াটাল হার্নিয়া উপস্থিত।,A hyatal hernia is present.,0.8747
+findings,Heart and pulmonary are normal.,1,beam4,1.0,1,,হৃদপিণ্ড এবং ফুসফুস স্বাভাবিক।,The heart and lungs are normal.,0.5463
+findings,Heart size is enlarged.,1,beam4,1.0,1,,হৃদপিণ্ড আকার বাড়ানো হয়।,The heart is enlarged.,0.6307
+findings,Mediastinal contours are within normal limits.,1,beam4,1.0,1,,মিডিয়াস্টিনাল কনট্যুর হল স্বাভাবিক সীমার মধ্যে ।,The mediastinal contour is within normal range.,0.6751
+findings,Lung volumes are low with central bronchovascular crowding and patchy basilar atelectasis.,1,beam4,1.0,1,,"ফুসফুস ভলিউম কম, কেন্দ্রীয় ব্রঙ্কোভাসকুলার ক্রাউডিং এবং প্যাচযুক্ত বেসিলার অ্যাটেলেকটেসিস সঙ্গে।","Pulmonary volume is low, with central bronchoscular crowding and patched basillary athletectosis.",0.6145
+findings,There is mild blunting of consolidation.,1,beam4,0.8,0,english_leak,হালকা ব্লান্টিং of কনসোলিডেশন আছে।,,
+findings,Degenerative changes are noted.,1,beam4,1.0,1,,ক্ষয়জনিত পরিবর্তন নোট করা হয়েছে।,Damaging changes have been noted.,0.3751
+findings,There is a right ij central venous catheter with tip overlying the inferior svc.,1,beam4,1.0,1,,একটি ডান আইজি কেন্দ্রীয় ভেন ক্যাথেটার রয়েছে যার শেষটি নীচের এসভিসির উপরে অবস্থিত।,There is a right IG central van catheter whose end is located above the lower SVC.,0.4656
+findings,Cardiac silhouette is normal size.,1,beam4,1.0,1,,হৃদপিণ্ডের আকৃতি স্বাভাবিক আকারের।,The shape of the heart is normal.,0.2751
+findings,Normal mediastinal contour and pulmonary vasculature.,1,beam4,1.0,1,,স্বাভাবিক মিডিয়াস্টিনাল কনট্যুর এবং পালমোনারি ভাস্কুলেচার ।,Normal mediastinal contour and pulmonary sculpture.,0.8323
+findings,No acute infiltrate or significant pleural effusion are noted.,1,beam4,1.0,1,,কোনও তীব্র ইনফিলট্রেট বা উল্লেখযোগ্য প্লুরাল ইফিউশন লক্ষণীয় নয়।,No severe inflorescence or significant plural effusion is noticeable.,0.5304
+findings,Large hiatal hernia is present.,1,beam4,1.0,1,,বড় হায়াটাল হার্নিয়া উপস্থিত।,There's a major hiatal hernia.,0.4441
+findings,Osteopenia and degenerative changes are present in the spine.,1,beam4,1.0,1,,মেরুদণ্ডে অস্টিওপেনিয়া এবং ক্ষয়জনিত পরিবর্তন উপস্থিত থাকে।,There are osteopenia and degenerative changes in the spine.,0.7922
+findings,There is a focal area of opacity in the right midlung zone.,1,beam4,1.0,1,,ডানদিকে ফুসফুসের মধ্যভাগ অঞ্চলে অপাসিটি এর একটি ফোকাল এলাকা রয়েছে।,"On the right side, there is a focal area of opacity in the medial region of the lung.",0.7345
+findings,This was not present on the recent prior study.,1,beam4,1.0,1,,সাম্প্রতিক পূর্ববর্তী গবেষণায় এটি উপস্থিত ছিল না।,This was not present in recent previous studies.,0.6078
+findings,There is prominence of the pulmonary markings throughout and there are small bilateral pleural effusions.,1,beam4,1.0,1,,ফুসফুসের সমস্ত চিহ্নের মধ্যে প্রমিনেন্স রয়েছে এবং ছোট ছোট দ্বিপাক্ষিক প্লুরাল ইফিউশন রয়েছে।,All marks of the lungs have prominence and small bilateral plural effusions.,0.4813
+findings,There are atherosclerotic changes of the skeletal structures show no evidence of the chest.,1,beam4,0.6,0,negation_flip,স্কেলেটাল কাঠামোর এথেরোস্ক্লেরোটিক পরিবর্তন আছে বুক এর কোন প্রমাণ দেখায় না।,,
+findings,The lungs are hyperexpanded consistent with emphysema.,1,beam4,1.0,1,,ফুসফুস হাইপারএক্সপ্যান্ডেড এমফাইসিমা এর সাথে সামঞ্জস্যপূর্ণ।,The lung is compatible with hyperexpanded emphysema.,0.5627
+findings,No pneumothorax or pleural effusion is seen.,1,beam4,1.0,1,,কোন নিউমোথোরাক্স বা প্লুরাল ইফিউশন দেখা যায় না।,There is no pneumothorax or plural effusion.,0.7322
+findings,Normal cardiomediastinal contours.,1,beam4,1.0,1,,স্বাভাবিক কার্ডিওমিডিয়েস্টিনাল কনট্যুর।,The normal cardiomediastinal contour.,0.9246
+findings,There is no pneumothorax or large pleural effusions.,1,beam4,1.0,1,,কোন নিউমোথোরাক্স বা বড় প্লুরাল ইফিউশন নেই।,There's no pneumothorax or major pleural effusion.,0.7048
+findings,Small focal retrocardiac lung opacity.,1,beam4,1.0,1,,ছোট ফোকাল রেট্রোকার্ডিয়াক ফুসফুস অপাসিটি .,Small focal retrocardial pulmonary failure.,0.6158
+findings,Normal mediastinal silhouette.,1,beam4,1.0,1,,স্বাভাবিক মিডিয়াস্টিনাল সিলুয়েট .,It's a typical mediastinal silhouette.,0.8045
+findings,Are grossly unremarkable.,2,beam8_norepeat,1.0,1,,কি সামগ্রিকভাবে স্বাভাবিক .,What a natural thing to do.,0.0731
+findings,Frontal and lateral views of the chest show normal size and configuration of the cardiac silhouette.,2,beam8_norepeat,1.0,1,,বুক এর ফ্রন্টাল এবং ল্যাটেরাল ভিউ দেখায় হৃদপিণ্ডের আকৃতি এর স্বাভাবিক আকার এবং কনফিগারেশন।,The frontal and lateral view of the chest shows the normal shape and configuration of the heart.,0.685
+findings,There are degenerative changes of the spine.,2,beam8_norepeat,1.0,1,,মেরুদণ্ডের ক্ষয়জনিত পরিবর্তন আছে।,There's a degenerative change in the spine.,0.6975
+findings,Mild degenerative changes of the spine.,2,beam8_norepeat,0.5,0,lost_term,মেরুদণ্ডের হালকা ত্বক।,,
+findings,There is a calcified granuloma in the left upper lung.,2,beam8_norepeat,0.75,0,lost_term,বাম দিকের উপরের অংশে একটি ক্যালসিফাইড গ্রানুলোমা আছে।,,
+findings,Calcified granuloma.,2,beam8_norepeat,1.0,1,,ক্যালসিফাইড গ্রানুলোমা .,Calcified granuloma.,1.0
+findings,Calcified granulomas.,2,beam8_norepeat,1.0,1,,ক্যালসিফাইড গ্রানুলোমা .,Calcified granuloma.,0.9033
+findings,There are mild degenerative changes of the spine.,2,beam8_norepeat,0.5,0,lost_term,মেরুদণ্ডে হালকা ত্বক রয়েছে।,,
+findings,Degenerative changes of the spine.,2,beam8_norepeat,0.3,0,lost_term;length,মেরুদণ্ডের।,,
+findings,The are grossly normal.,2,beam8_norepeat,0.5,0,lost_term,তারা স্বাভাবিক।,,
+findings,The are grossly clear.,2,beam8_norepeat,0.5,0,lost_term,তারা পরিষ্কার।,,
+findings,There are streaky opacities bilaterally.,2,beam8_norepeat,0.5,0,lost_term,দ্বিপাক্ষিকভাবে ত্বরান্বিত হচ্ছে।,,
+findings,The lungs are clear without infiltrate.,2,beam8_norepeat,0.6,0,without_inverted,ফুসফুস ছাড়া ইনফিলট্রেট পরিষ্কার।,,
+findings,Are unremarkable.,2,beam8_norepeat,0.5,0,lost_term,হুমমম. . .,,
+findings,Mild congestion without edema.,2,beam8_norepeat,0.6,0,without_inverted,হালকা রক্তসঞ্চয় ছাড়া ইডিমা .,,
+findings,There are emphysematous changes with increased interstitial markings <unk> in the <unk> and lung bases.,2,beam8_norepeat,1.0,1,,এবং ফুসফুসের নিচের অংশ এর মধ্যে বাড়তি ইন্টারস্টিশিয়াল মার্কিংস সহ এমফাইসিমেটাস পরিবর্তন রয়েছে।,"And the lower part of the lungs, including increased interstitial markings, has amphysematous changes.",0.5908
+findings,There are changes of sternotomy and cabg.,2,beam8_norepeat,0.8333,0,english_leak,স্টার্নোটমি এবং cabg এর পরিবর্তন আছে।,,
+findings,Cardiomegaly.,2,beam8_norepeat,1.0,1,,কার্ডিওমেগালি .,It's cardiomegaly.,0.9279
+findings,Right hemidiaphragm eventration.,2,beam8_norepeat,0.6,0,laterality_missing,ঠিক আছে হেমিডায়াফ্রাম ইভেন্ট্রেশন .,,
+findings,This may represent attenuation artifact however further evaluation with right lateral <unk> views would better evaluate.,2,beam8_norepeat,0.6,0,laterality_missing,এটি আর্টিফ্যাক্ট হ্রাসের প্রতিনিধিত্ব করতে পারে তবে সঠিক ল্যাটেরাল মতামতের সাথে আরও মূল্যায়ন করা ভাল হবে।,,
+findings,There is no suspicious bony opacities.,2,beam8_norepeat,0.5,0,lost_term,কোন সন্দেহজনক হাড় নেই।,,
+findings,There is mild blunting of consolidation.,2,beam8_norepeat,0.8,0,english_leak,হালকা ব্লান্টিং of কনসোলিডেশন আছে।,,
+findings,There are atherosclerotic changes of the skeletal structures show no evidence of the chest.,2,beam8_norepeat,0.6,0,negation_flip,স্কেলেটাল স্ট্রাকচারের এথেরোস্ক্লেরোটিক পরিবর্তন আছে বুক এর কোন প্রমাণ দেখায় না।,,
+findings,Mild degenerative changes of the spine.,3,beam12_norepeat,1.0,1,,মেরুদণ্ডের হালকা ক্ষয়জনিত পরিবর্তন।,Minor damage to the spinal cord.,0.234
+findings,There is a calcified granuloma in the left upper lung.,3,beam12_norepeat,1.0,1,,বাম উপরের অংশে ক্যালসিফাইড গ্রানুলোমা একটি ফুসফুস আছে।,On the upper left side is a calcified granulomatous lung.,0.6663
+findings,There are mild degenerative changes of the spine.,3,beam12_norepeat,0.5,0,lost_term,মেরুদণ্ডে হালকা ত্বক রয়েছে।,,
+findings,Degenerative changes of the spine.,3,beam12_norepeat,0.5,0,lost_term,_BAR_ মেরুদণ্ডের_BAR___,,
+findings,The are grossly normal.,3,beam12_norepeat,0.5,0,lost_term,তারা স্বাভাবিক।,,
+findings,The are grossly clear.,3,beam12_norepeat,0.5,0,lost_term,তারা পরিষ্কার।,,
+findings,There are streaky opacities bilaterally.,3,beam12_norepeat,1.0,1,,দ্বিপাক্ষিকভাবে ধারাবাহিক অপাসিটি আছে।,There is a continuous bilateral gap.,0.3604
+findings,The lungs are clear without infiltrate.,3,beam12_norepeat,0.6,0,without_inverted,ফুসফুস ছাড়া ইনফিলট্রেট পরিষ্কার।,,
+findings,Are unremarkable.,3,beam12_norepeat,0.5,0,lost_term,হুমমমম. . . .,,
+findings,Mild congestion without edema.,3,beam12_norepeat,0.6,0,without_inverted,হালকা রক্তসঞ্চয় ছাড়া ইডিমা .,,
+findings,There are changes of sternotomy and cabg.,3,beam12_norepeat,0.8333,0,english_leak,স্টার্নোটমি এবং cabg এর পরিবর্তন আছে।,,
+findings,Right hemidiaphragm eventration.,3,beam12_norepeat,0.6,0,laterality_missing,ঠিক আছে হেমিডায়াফ্রাম ইভেন্ট্রেশন .,,
+findings,This may represent attenuation artifact however further evaluation with right lateral <unk> views would better evaluate.,3,beam12_norepeat,0.6,0,laterality_missing,এটি হ্রাসের প্রতিনিধিত্ব করতে পারে আর্টিফ্যাক্ট তবে সঠিক ল্যাটেরাল মতামত দিয়ে আরও মূল্যায়ন করা ভাল হবে।,,
+findings,There is no suspicious bony opacities.,3,beam12_norepeat,0.5,0,lost_term,কোন সন্দেহজনক হাড় নেই।,,
+findings,There is mild blunting of consolidation.,3,beam12_norepeat,0.8,0,english_leak,হালকা ব্লান্টিং of কনসোলিডেশন আছে।,,
+findings,There are atherosclerotic changes of the skeletal structures show no evidence of the chest.,3,beam12_norepeat,1.0,1,,স্কেলেটাল স্ট্রাকচারের এথেরোস্ক্লেরোটিক পরিবর্তনগুলি বুক এর কোন প্রমাণ দেখায় না।,Atherosclerotic changes in skeletal structure do not show any evidence for this.,0.5875
+findings,There are mild degenerative changes of the spine.,4,beam5_inline_lost,1.0,1,,মেরুদণ্ডের সামান্য ক্ষয়জনিত পরিবর্তন রয়েছে।,There are slight degenerative changes in the spine.,0.7179
+findings,Degenerative changes of the spine.,4,beam5_inline_lost,1.0,1,,মেরুদণ্ডের ক্ষয়জনিত পরিবর্তন।,Damage to the spinal cord.,0.2349
+findings,The are grossly normal.,4,beam5_inline_lost,1.0,1,,তারা সামগ্রিকভাবে স্বাভাবিক।,They're totally normal.,0.4542
+findings,The are grossly clear.,4,beam5_inline_lost,1.0,1,,সামগ্রিকভাবে পরিষ্কার।,It's totally clear.,0.3699
+findings,Are unremarkable.,4,beam5_inline_lost,1.0,1,,স্বাভাবিক ।,It's all right.,0.0433
+findings,Right hemidiaphragm eventration.,4,beam5_inline_lost,1.0,1,,ডান হেমিডায়াফ্রাম ইভেন্ট্রেশন .,Right hemidiaphragm invention.,0.7116
+findings,There is no suspicious bony opacities.,4,beam5_inline_lost,1.0,1,,কোন সন্দেহজনক হাড়ের অপাসিটি নেই .,There's no suspicious bone damage.,0.5457

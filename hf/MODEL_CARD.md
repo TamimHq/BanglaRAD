@@ -65,6 +65,12 @@ Over 3 seeds, the finding head improved English clinical F1 from 0.132 to 0.250
 (+0.118, 95% CI +0.038 to +0.195, P = 0.002). For Bengali, the gain (+0.015) was
 not significant (P = 0.28). See the GitHub repository for every seed.
 
+**Best Bengali reports come from the English model plus translation.** Translating the
+reports of the English finding-head models with the project's self-checking NLLB pipeline gives Bengali
+clinical F1 0.224 (3 seeds) against 0.115 for the direct Bengali model (P < 0.001).
+The in-browser demo uses the direct model, because the translator (600M parameters)
+is too large to run there.
+
 ## Limitations
 
 - Small dataset (about 2,200 training studies) from one US hospital network.

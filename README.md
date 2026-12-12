@@ -9,7 +9,8 @@
 - **Bengali training corpus:** all 3,199 usable IU X-ray reports translated with a self-verifying pipeline (terminology masking, translation memory, meaning checks with retries); **90.1%** pass every check.
 - **Physician-verified test set:** a physician (Dr. Tamanna Haque, MBBS) corrected the Bengali of 100 test reports (98 usable), which also measures the translation: **4.2%** of unique sentences had a serious meaning error.
 - **Bilingual finding labeler:** 14 findings with English and Bengali negation rules; agrees with human MeSH indexing at **F1 0.911**, and English vs Bengali at **0.945**.
-- **Finding head:** a classifier that tells the decoder which findings it sees **doubles English clinical F1** (0.132 → 0.250, pooled paired bootstrap **P = 0.002**, 3 seeds); in Bengali the gain is small and not significant (P = 0.28).
+- **Finding head:** a classifier that tells the decoder which findings it sees **doubles English clinical F1** (0.132 → 0.250, pooled paired bootstrap **P = 0.002**, 3 seeds); trained directly on Bengali, the gain is small and not significant (P = 0.28).
+- **Best Bengali: write in English, then translate.** Passing the English model's report through the same self-checking translation pipeline nearly **doubles Bengali clinical F1** over the direct Bengali model (0.115 → **0.224**, P < 0.001), with no extra training.
 
 ## Example
 
@@ -58,6 +59,8 @@ Mean ± SD over seeds 42, 43, 44. Clinical scores on the 98 physician-verified s
 | English baseline | 0.124 ± 0.009 | 0.308 ± 0.075 | 0.089 ± 0.048 | 0.132 ± 0.058 | 0.366 ± 0.133 |
 | Bengali + finding head | 0.168 ± 0.012 | 0.272 ± 0.126 | 0.074 ± 0.009 | 0.115 ± 0.019 | 0.434 ± 0.111 |
 | Bengali baseline | 0.150 ± 0.007 | 0.200 ± 0.100 | 0.069 ± 0.066 | 0.099 ± 0.085 | 0.364 ± 0.158 |
+| **Bengali via translation** (English + head → pipeline) | 0.146 ± 0.018 | 0.332 ± 0.068 | 0.169 ± 0.018 | **0.224 ± 0.031** | **0.537 ± 0.067** |
+| Bengali via translation (English baseline → pipeline) | 0.162 ± 0.012 | 0.300 ± 0.097 | 0.085 ± 0.051 | 0.127 ± 0.064 | 0.366 ± 0.133 |
 
 ![Finding head minus baseline, per seed and pooled](docs/figures/finding_head_effect.png)
 
@@ -65,7 +68,7 @@ What we learned along the way:
 
 - **BLEU can hide a useless model.** Picking checkpoints by BLEU-4 kept a model that wrote the same "normal" report for 60% of studies and never stated a finding. Selection now uses CIDEr + clinical F1.
 - **One run is not enough.** A single Bengali run showed clinical F1 rising from 0.000 to 0.265; three seeds and a pooled test showed no significant gain.
-- **Why Bengali gains less** is open: candidates are noisier finding labels from translated text, fewer training reports (2,029 vs 2,239) and translation errors in the targets.
+- **Why the Bengali model gains less:** the finding head works, but learning to *write* Bengali findings from about 2,000 translated reports is the bottleneck. Translating the English model's report keeps the head's gain (C1 head vs baseline +0.097, P = 0.004) and beats the direct Bengali model (+0.109, P < 0.001). It also has the lowest BLEU-4 of the Bengali systems: word overlap and clinical correctness disagree again.
 
 Full numbers and analysis: [`results/EVAL_NOTES.md`](results/EVAL_NOTES.md).
 
