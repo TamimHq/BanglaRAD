@@ -32,7 +32,7 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from clinical_eval import FINDINGS, abnormal_f1, micro_f1  # noqa: E402
+from clinical_eval import abnormal_f1, micro_f1  # noqa: E402
 from labeler import label  # noqa: E402
 from text import clean_report  # noqa: E402
 
