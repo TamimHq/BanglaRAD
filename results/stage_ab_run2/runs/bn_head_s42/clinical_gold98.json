@@ -1,0 +1,137 @@
+{
+ "pred": {
+  "summary": {
+   "micro_precision": 0.19047619047619047,
+   "micro_recall": 0.06349206349206349,
+   "micro_f1": 0.09523809523809523,
+   "macro_f1": 0.04557479557479558,
+   "abnormal_precision": 0.7647058823529411,
+   "abnormal_recall": 0.325,
+   "abnormal_f1": 0.456140350877193,
+   "exact_match": 0.5714285714285714,
+   "n": 98,
+   "micro_f1_ci": [
+    0.021978021978021976,
+    0.18750000000000003
+   ],
+   "abnormal_f1_ci": [
+    0.28571428571428575,
+    0.6111111111111112
+   ]
+  },
+  "per_finding": [
+   {
+    "finding": "cardiomegaly",
+    "support": 11,
+    "predicted": 3,
+    "precision": 0.3333333333333333,
+    "recall": 0.09090909090909091,
+    "f1": 0.14285714285714288
+   },
+   {
+    "finding": "pleural_effusion",
+    "support": 4,
+    "predicted": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   {
+    "finding": "pneumothorax",
+    "support": 0,
+    "predicted": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   {
+    "finding": "airspace_disease",
+    "support": 6,
+    "predicted": 1,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   {
+    "finding": "lung_opacity",
+    "support": 4,
+    "predicted": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   {
+    "finding": "atelectasis",
+    "support": 3,
+    "predicted": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   {
+    "finding": "nodule_mass",
+    "support": 2,
+    "predicted": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   {
+    "finding": "granuloma",
+    "support": 4,
+    "predicted": 3,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   {
+    "finding": "edema",
+    "support": 1,
+    "predicted": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   {
+    "finding": "emphysema",
+    "support": 7,
+    "predicted": 2,
+    "precision": 0.5,
+    "recall": 0.14285714285714285,
+    "f1": 0.22222222222222224
+   },
+   {
+    "finding": "degenerative_spine",
+    "support": 13,
+    "predicted": 9,
+    "precision": 0.2222222222222222,
+    "recall": 0.15384615384615385,
+    "f1": 0.18181818181818185
+   },
+   {
+    "finding": "scoliosis",
+    "support": 2,
+    "predicted": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   {
+    "finding": "fracture",
+    "support": 0,
+    "predicted": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   {
+    "finding": "calcification",
+    "support": 6,
+    "predicted": 3,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  ]
+ }
+}

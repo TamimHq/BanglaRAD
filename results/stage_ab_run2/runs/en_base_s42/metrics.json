@@ -1,0 +1,150 @@
+{
+ "best_epoch": 17,
+ "val": {
+  "BLEU-1": 0.375942812231515,
+  "BLEU-2": 0.2275726192178679,
+  "BLEU-3": 0.1519629065212552,
+  "BLEU-4": 0.10643440916625202,
+  "METEOR": 0.15661293406884322,
+  "ROUGE-L": 0.3311356018312065,
+  "CIDEr": 0.3131477441368726,
+  "unique_reports": 97,
+  "share_most_common": 0.084375
+ },
+ "test": {
+  "BLEU-1": 0.3901989903600192,
+  "BLEU-2": 0.24824585909781308,
+  "BLEU-3": 0.17611426849035514,
+  "BLEU-4": 0.1332819465278246,
+  "METEOR": 0.16552246375988766,
+  "ROUGE-L": 0.3490460824884541,
+  "CIDEr": 0.46167678251852917,
+  "unique_reports": 174,
+  "share_most_common": 0.115625
+ },
+ "test_clinical": {
+  "micro_precision": 0.3193717277486911,
+  "micro_recall": 0.10099337748344371,
+  "micro_f1": 0.15345911949685534,
+  "macro_f1": 0.08708547810776195,
+  "abnormal_precision": 0.75177304964539,
+  "abnormal_recall": 0.3271604938271605,
+  "abnormal_f1": 0.4559139784946236,
+  "exact_match": 0.4609375,
+  "n": 640
+ },
+ "test_clinical_per_finding": [
+  {
+   "finding": "cardiomegaly",
+   "support": 57,
+   "predicted": 32,
+   "precision": 0.46875,
+   "recall": 0.2631578947368421,
+   "f1": 0.33707865168539325
+  },
+  {
+   "finding": "pleural_effusion",
+   "support": 23,
+   "predicted": 5,
+   "precision": 0.4,
+   "recall": 0.08695652173913043,
+   "f1": 0.14285714285714285
+  },
+  {
+   "finding": "pneumothorax",
+   "support": 6,
+   "predicted": 1,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  {
+   "finding": "airspace_disease",
+   "support": 28,
+   "predicted": 3,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  {
+   "finding": "lung_opacity",
+   "support": 98,
+   "predicted": 13,
+   "precision": 0.3076923076923077,
+   "recall": 0.04081632653061224,
+   "f1": 0.07207207207207207
+  },
+  {
+   "finding": "atelectasis",
+   "support": 32,
+   "predicted": 4,
+   "precision": 0.75,
+   "recall": 0.09375,
+   "f1": 0.16666666666666666
+  },
+  {
+   "finding": "nodule_mass",
+   "support": 20,
+   "predicted": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  {
+   "finding": "granuloma",
+   "support": 69,
+   "predicted": 15,
+   "precision": 0.2,
+   "recall": 0.043478260869565216,
+   "f1": 0.07142857142857142
+  },
+  {
+   "finding": "edema",
+   "support": 6,
+   "predicted": 1,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  {
+   "finding": "emphysema",
+   "support": 45,
+   "predicted": 5,
+   "precision": 0.2,
+   "recall": 0.022222222222222223,
+   "f1": 0.039999999999999994
+  },
+  {
+   "finding": "degenerative_spine",
+   "support": 106,
+   "predicted": 78,
+   "precision": 0.358974358974359,
+   "recall": 0.2641509433962264,
+   "f1": 0.30434782608695654
+  },
+  {
+   "finding": "scoliosis",
+   "support": 14,
+   "predicted": 1,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  {
+   "finding": "fracture",
+   "support": 11,
+   "predicted": 4,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  {
+   "finding": "calcification",
+   "support": 89,
+   "predicted": 29,
+   "precision": 0.1724137931034483,
+   "recall": 0.056179775280898875,
+   "f1": 0.0847457627118644
+  }
+ ]
+}

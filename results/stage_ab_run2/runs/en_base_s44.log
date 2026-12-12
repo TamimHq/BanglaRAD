@@ -1,0 +1,61 @@
+[setup] en | device cuda | out /kaggle/working/runs/en_base_s44
+[data] train/val/test = 2239/320/640 | vocab 766 (min freq 3) | words per report: median 33, 6.3% longer than 60
+[images] using cache /kaggle/working/iu_xray_processed/images_256.npz
+[images] 3199 studies ready in 0s
+[model] densenet121 + 3-layer Transformer decoder, 20.5M parameters
+[epoch  1] loss 5.719 | val BLEU-4 0.096 CIDEr 0.212 ROUGE-L 0.326 | 30 different reports, top one 39% | clinical F1 0.000 | combined avg 0.212 | 34s
+[epoch  2] loss 3.134 | val BLEU-4 0.062 CIDEr 0.339 ROUGE-L 0.302 | 1 different reports, top one 100% | clinical F1 0.000 | combined avg 0.275 | 30s
+[epoch  3] loss 2.698 | val BLEU-4 0.063 CIDEr 0.331 ROUGE-L 0.302 | 4 different reports, top one 84% | clinical F1 0.000 | combined avg 0.294 | 30s
+[epoch  4] loss 2.490 | val BLEU-4 0.067 CIDEr 0.333 ROUGE-L 0.310 | 6 different reports, top one 78% | clinical F1 0.000 | combined avg 0.334 | 31s
+[epoch  5] loss 2.336 | val BLEU-4 0.077 CIDEr 0.331 ROUGE-L 0.310 | 15 different reports, top one 70% | clinical F1 0.062 | combined avg 0.352 | 34s
+[epoch  6] loss 2.215 | val BLEU-4 0.124 CIDEr 0.409 ROUGE-L 0.350 | 82 different reports, top one 28% | clinical F1 0.140 | combined avg 0.425 | 36s
+[epoch  7] loss 2.097 | val BLEU-4 0.084 CIDEr 0.201 ROUGE-L 0.306 | 54 different reports, top one 26% | clinical F1 0.096 | combined avg 0.413 | 36s
+[epoch  8] loss 1.994 | val BLEU-4 0.106 CIDEr 0.236 ROUGE-L 0.321 | 76 different reports, top one 36% | clinical F1 0.102 | combined avg 0.394 | 36s
+[epoch  9] loss 1.899 | val BLEU-4 0.118 CIDEr 0.455 ROUGE-L 0.342 | 81 different reports, top one 40% | clinical F1 0.103 | combined avg 0.398 | 34s
+[epoch 10] loss 1.806 | val BLEU-4 0.132 CIDEr 0.321 ROUGE-L 0.340 | 141 different reports, top one 20% | clinical F1 0.189 | combined avg 0.468 | 36s  * best
+[epoch 11] loss 1.726 | val BLEU-4 0.111 CIDEr 0.305 ROUGE-L 0.329 | 93 different reports, top one 20% | clinical F1 0.084 | combined avg 0.485 | 35s  * best
+[epoch 12] loss 1.652 | val BLEU-4 0.137 CIDEr 0.401 ROUGE-L 0.347 | 142 different reports, top one 11% | clinical F1 0.148 | combined avg 0.482 | 33s
+[epoch 13] loss 1.579 | val BLEU-4 0.108 CIDEr 0.290 ROUGE-L 0.323 | 135 different reports, top one 26% | clinical F1 0.139 | combined avg 0.455 | 36s
+[epoch 14] loss 1.519 | val BLEU-4 0.121 CIDEr 0.293 ROUGE-L 0.337 | 163 different reports, top one 12% | clinical F1 0.174 | combined avg 0.482 | 35s
+[epoch 15] loss 1.465 | val BLEU-4 0.115 CIDEr 0.378 ROUGE-L 0.320 | 139 different reports, top one 20% | clinical F1 0.177 | combined avg 0.484 | 36s
+[epoch 16] loss 1.419 | val BLEU-4 0.128 CIDEr 0.386 ROUGE-L 0.336 | 136 different reports, top one 11% | clinical F1 0.130 | combined avg 0.513 | 35s  * best
+[epoch 17] loss 1.377 | val BLEU-4 0.118 CIDEr 0.281 ROUGE-L 0.328 | 175 different reports, top one 7% | clinical F1 0.129 | combined avg 0.494 | 35s
+[epoch 18] loss 1.339 | val BLEU-4 0.118 CIDEr 0.285 ROUGE-L 0.341 | 177 different reports, top one 16% | clinical F1 0.181 | combined avg 0.464 | 36s
+[epoch 19] loss 1.305 | val BLEU-4 0.119 CIDEr 0.332 ROUGE-L 0.337 | 183 different reports, top one 13% | clinical F1 0.179 | combined avg 0.462 | 35s
+[epoch 20] loss 1.277 | val BLEU-4 0.119 CIDEr 0.287 ROUGE-L 0.331 | 185 different reports, top one 13% | clinical F1 0.108 | combined avg 0.457 | 35s
+[epoch 21] loss 1.253 | val BLEU-4 0.106 CIDEr 0.240 ROUGE-L 0.327 | 166 different reports, top one 21% | clinical F1 0.155 | combined avg 0.434 | 35s
+[epoch 22] loss 1.233 | val BLEU-4 0.115 CIDEr 0.331 ROUGE-L 0.333 | 211 different reports, top one 9% | clinical F1 0.193 | combined avg 0.438 | 36s
+[epoch 23] loss 1.215 | val BLEU-4 0.106 CIDEr 0.270 ROUGE-L 0.325 | 190 different reports, top one 10% | clinical F1 0.164 | combined avg 0.451 | 35s
+[epoch 24] loss 1.201 | val BLEU-4 0.120 CIDEr 0.291 ROUGE-L 0.336 | 200 different reports, top one 12% | clinical F1 0.194 | combined avg 0.481 | 35s
+[epoch 25] loss 1.187 | val BLEU-4 0.115 CIDEr 0.302 ROUGE-L 0.333 | 191 different reports, top one 14% | clinical F1 0.157 | combined avg 0.459 | 36s
+[epoch 26] loss 1.175 | val BLEU-4 0.113 CIDEr 0.296 ROUGE-L 0.331 | 191 different reports, top one 16% | clinical F1 0.163 | combined avg 0.468 | 35s
+[stop] no better val combined for 10 epochs
+[val] beam 3: BLEU-1 0.394  BLEU-2 0.240  BLEU-3 0.164  BLEU-4 0.118  METEOR 0.164  ROUGE-L 0.334
+[test] beam 3: BLEU-1 0.382  BLEU-2 0.235  BLEU-3 0.164  BLEU-4 0.123  METEOR 0.161  ROUGE-L 0.338
+[test] findings mentioned (generated/reference): cardiomegaly 2/36 granuloma 6/69 atelectasis 0/33 nodule 45/40 degenerative 20/81 emphysema 3/18 scoliosis 0/13 calcified 5/67
+[test] 125 different reports for 640 studies; most common (22%): the lungs are clear bilaterally . specifically no evidence of focal consolidation pneumothorax or pleural effusion . cardio mediastinal silhouette is 
+[test] clinical: micro P/R/F1 0.378/0.046/0.083 | macro F1 0.046 | abnormal-vs-normal F1 0.233
+         degenerative_spine   support 106  P 0.32  R 0.10  F1 0.16
+         lung_opacity         support  98  P 0.40  R 0.02  F1 0.04
+         calcification        support  89  P 0.20  R 0.01  F1 0.02
+         granuloma            support  69  P 0.50  R 0.04  F1 0.08
+         cardiomegaly         support  57  P 0.57  R 0.14  F1 0.23
+         emphysema            support  45  P 0.43  R 0.07  F1 0.12
+
+  uid 2
+  REF: borderline cardiomegaly . midline sternotomy . enlarged pulmonary arteries . clear lungs . inferior .
+  GEN: cardiac and mediastinal contours are within normal limits . the lungs are clear . bony structures are intact .
+
+  uid 4
+  REF: there are diffuse bilateral interstitial and alveolar opacities consistent with chronic obstructive lung disease and bullous emphysema . there are irregular opacities in the left lung apex that could represent a cavitary lesion in the left lung apex . there are streaky opacities in the right upper lobe scarring . the cardiomediastinal silhouette is normal in size and contour . there is no pneumothorax or large pleural effusion .
+  GEN: the lungs appear clear . the heart and pulmonary appear normal . the pleural spaces are clear . mediastinal contours are normal .
+
+  uid 8
+  REF: the heart pulmonary and mediastinum are within normal limits . there is no pleural effusion or pneumothorax . there is no focal air space opacity to suggest a pneumonia . there is an interim cervical spinal fusion partly evaluated .
+  GEN: the heart is normal in size and contour . the lungs are clear without evidence of infiltrate . there is no pneumothorax or effusion .
+
+  uid 10
+  REF: the cardiomediastinal silhouette is within normal limits for size and contour . the lungs are normally inflated without evidence of focal airspace disease pleural effusion or pneumothorax . stable calcified granuloma within the right upper lung . no acute bone abnormality .
+  GEN: the heart and lungs have in the interval . both lungs are clear and expanded . heart and mediastinum normal .
+
+[saved] /kaggle/working/runs/en_base_s44/metrics.json, test_predictions.csv, best.pt (epoch 16)
