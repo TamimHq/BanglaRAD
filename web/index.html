@@ -38,7 +38,7 @@
   .drop.has .clear { display: block; }
   .drop input { display: none; }
   .lang { display: flex; gap: 0; margin: 16px 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-  .lang label { flex: 1; text-align: center; padding: 9px; cursor: pointer; font-weight: 500; }
+  .lang label { flex: 1; text-align: center; padding: 9px 4px; cursor: pointer; font-weight: 500; font-size: 14px; }
   .lang input { display: none; }
   .lang input:checked + span { color: var(--accent); }
   .lang label:has(input:checked) { background: var(--accent-soft); }
@@ -91,13 +91,17 @@
           <b>Lateral view</b>optional<br>click or drop</label>
       </div>
       <div class="lang">
-        <label><input type="radio" name="lang" value="bn_head_s42" checked><span>বাংলা</span></label>
+        <label title="English model + checked translations (best clinical scores)"><input type="radio" name="lang" value="c1" checked><span>বাংলা</span></label>
+        <label title="model trained to write Bengali directly"><input type="radio" name="lang" value="bn_head_s42"><span>বাংলা (direct)</span></label>
         <label><input type="radio" name="lang" value="en_head_s42"><span>English</span></label>
       </div>
       <button class="go" id="go" disabled>Write report</button>
       <div class="status" id="status">Choose a frontal X-ray (PNG or JPG).</div>
       <div class="progress" id="progress"><div></div></div>
-      <p class="note">First use downloads the model (about 43 MB per language); it is kept for later visits.
+      <p class="note"><b>বাংলা</b>: the English model writes the report and each sentence is replaced by its
+        checked Bengali translation (clinical F1 0.224 on the physician-corrected test set, against 0.115 for the
+        <b>direct</b> Bengali model). A sentence with no checked translation stays in English.</p>
+      <p class="note">First use downloads the model (about 43 MB per model); it is kept for later visits.
         Without a lateral view the frontal is used for both views, as for the 8% of training studies that
         had none; reports are expected to be better with both.</p>
     </section>
@@ -122,7 +126,7 @@
 </main>
 
 <script type="module">
-import { rgbaToGrey, resizeLikePIL, prepare, beamSearch, decode, readable } from "./banglarad.js";
+import { rgbaToGrey, resizeLikePIL, prepare, beamSearch, decode, readable, toBengali } from "./banglarad.js";
 
 // ?models=<folder URL> and ?ort=<onnxruntime-web dist URL> let the page run from local copies
 const params = new URLSearchParams(location.search);
@@ -131,6 +135,8 @@ const ort = await import(ORT + "ort.wasm.min.mjs");
 ort.env.wasm.wasmPaths = ORT;
 const BASE = params.get("models") || "https://huggingface.co/TamimHq/banglarad/resolve/main/onnx/";
 const CACHE = "banglarad-models-v1";
+const TABLE = params.get("table") || "sentences_bn.json";
+let table = null;
 const $ = (id) => document.getElementById(id);
 const views = { frontal: null, lateral: null };    // 256x256 grey Uint8Array per view
 const models = {};
@@ -203,9 +209,11 @@ for (const v of ["frontal", "lateral"]) {
 }
 
 $("go").addEventListener("click", async () => {
-  const run = document.querySelector("input[name=lang]:checked").value;
+  const choice = document.querySelector("input[name=lang]:checked").value;
+  const run = choice === "c1" ? "en_head_s42" : choice;
   $("go").disabled = true;
   try {
+    if (choice === "c1" && !table) table = (await (await fetch(TABLE)).json()).table;
     const { cfg, enc, dec } = await loadModel(run);
     const t0 = performance.now();
     status("Reading the image…");
@@ -219,12 +227,20 @@ $("go").addEventListener("click", async () => {
       return r.logp.data;
     };
     const ids = await beamSearch(runDecoder, cfg, (s) => status(`Writing… word ${s + 1}`));
-    const text = readable(decode(ids, cfg), cfg.lang);
+    let text, label, extra = "";
+    if (choice === "c1") {
+      const r = toBengali(decode(ids, cfg), table);
+      text = r.text; label = "English model + checked Bengali translations";
+      if (r.missing.length) extra = ` · ${r.missing.length} of ${r.total} sentences in English (no checked translation)`;
+    } else {
+      text = readable(decode(ids, cfg), cfg.lang);
+      label = cfg.lang === "bn" ? "Bengali model (direct)" : "English model";
+    }
     const rep = $("report");
     rep.textContent = text || "(empty report)";
-    rep.className = `report ${cfg.lang === "bn" ? "bn" : ""}`;
-    $("meta").textContent = `${cfg.lang === "bn" ? "Bengali" : "English"} model · ` +
-      `${views.lateral ? "frontal + lateral" : "frontal only"} · ${((performance.now() - t0) / 1000).toFixed(1)} s`;
+    rep.className = `report ${choice === "en_head_s42" ? "" : "bn"}`;
+    $("meta").textContent = `${label} · ${views.lateral ? "frontal + lateral" : "frontal only"} · ` +
+      `${((performance.now() - t0) / 1000).toFixed(1)} s${extra}`;
     const rows = cfg.finding_names.map((n, i) => [n, find_probs.data[i]]).sort((a, b) => b[1] - a[1]);
     $("findings").innerHTML = "<tbody>" + rows.map(([n, p]) =>
       `<tr class="${p >= 0.5 ? "high" : ""}"><td class="name">${n.replace(/_/g, " ")}</td>` +

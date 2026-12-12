@@ -3,7 +3,7 @@
 //   node web/test_parity.mjs fixtures.json
 import { readFileSync } from "node:fs";
 import * as ort from "onnxruntime-web";
-import { rgbaToGrey, resizeLikePIL, prepare, beamSearch, decode, readable } from "./banglarad.js";
+import { rgbaToGrey, resizeLikePIL, prepare, beamSearch, decode, readable, toBengali } from "./banglarad.js";
 
 const fx = JSON.parse(readFileSync(process.argv[2], "utf8"));
 let fails = 0;
@@ -52,5 +52,8 @@ for (const m of fx.models) {
   check(`${m.name}: same report as PyTorch`, same === m.cases.length, `(${same}/${m.cases.length})`);
 }
 for (const [txt, lang, want] of fx.readable) check(`readable ${lang}`, readable(txt, lang) === want);
+const tb = toBengali("the heart is normal . no effusion .", { "the heart is normal": "হৃদপিণ্ড স্বাভাবিক।" });
+check("sentence table: translated + English fallback",
+      tb.text === "হৃদপিণ্ড স্বাভাবিক। No effusion." && tb.missing.length === 1 && tb.total === 2);
 console.log(fails ? `\n${fails} FAILED` : "\nall web parity tests passed");
 process.exit(fails ? 1 : 0);

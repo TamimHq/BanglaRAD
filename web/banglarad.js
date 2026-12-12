@@ -161,3 +161,16 @@ export function readable(text, lang) {
   if (lang === "en") return sents.map((s) => s.charAt(0).toUpperCase() + s.slice(1) + ".").join(" ");
   return sents.map((s) => s + "।").join(" ");
 }
+
+// C1 on the page: the English model's sentences -> checked Bengali translations
+// (model/sentence_table.py). Sentences without one stay in English.
+export function sentenceKeys(text) {
+  return text.split(" .").map((s) => s.trim()).filter((s) => s.replace(/^[ .]+|[ .]+$/g, "") !== "");
+}
+
+export function toBengali(text, table) {
+  const keys = sentenceKeys(text);
+  const missing = keys.filter((k) => !(k in table));
+  const out = keys.map((k) => (k in table ? table[k] : k.charAt(0).toUpperCase() + k.slice(1) + "."));
+  return { text: out.join(" "), missing, total: keys.length };
+}
