@@ -17,3 +17,4 @@
 Model checkpoints (`best.pt`, about 85 MB each) are not stored in git; they stay in the
 Kaggle version's outputs.
 - **Try the trained models:** [`try_banglarad_colab.ipynb`](try_banglarad_colab.ipynb) — Colab demo, downloads the published weights from Hugging Face.
+- **Stage C1 (translate the English model's reports):** [`banglarad_c1_kaggle.ipynb`](banglarad_c1_kaggle.ipynb) — Kaggle GPU, no training, about 15 minutes.
