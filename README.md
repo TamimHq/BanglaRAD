@@ -26,7 +26,7 @@ A selected example: across the whole test set the Bengali model's gain is not si
 
 ## Try it
 
-- **Online demo:** [huggingface.co/spaces/TamimHq/BanglaRAD](https://huggingface.co/spaces/TamimHq/BanglaRAD). Upload a chest X-ray, choose Bengali or English, get the report in a few seconds. The model runs in your browser (ONNX Runtime Web), so the image is never uploaded.
+- **Online demo:** [huggingface.co/spaces/TamimHq/BanglaRAD](https://huggingface.co/spaces/TamimHq/BanglaRAD). Upload a chest X-ray, choose Bengali or English, get the report in a few seconds. The model runs in your browser (ONNX Runtime Web), so the image is never uploaded. Bengali uses the best system: the English model plus a table of 1,542 checked translations (96.5% of sentences on unseen studies; clinical F1 0.265 vs 0.095 for the direct Bengali model, same seed).
 - **Python demo:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/TamimHq/BanglaRAD/blob/main/notebooks/try_banglarad_colab.ipynb) the same models in PyTorch with a Gradio interface (Runtime → Run all).
 - **Trained models:** [huggingface.co/TamimHq/banglarad](https://huggingface.co/TamimHq/banglarad) (seed 42, with the finding head). No training needed:
 

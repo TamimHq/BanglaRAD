@@ -432,3 +432,27 @@ them; C2 also learned from that pipeline's text, and C1 head's lower BLEU
 argues against a style advantage, but it cannot be ruled out. C1 needs the
 600M-parameter translator at inference (the in-browser demo still uses C2).
 One reviewer, 98 studies: per-finding numbers stay rough.
+
+## C1 in the browser: sentence table (12 Dec 2026)
+
+The demo cannot run the 600M-parameter translator, so `model/sentence_table.py`
+(`notebooks/banglarad_sentence_table_kaggle.ipynb`) translates offline every
+sentence the published English model (`en_head_s42`) writes on all 3,199
+studies, and the page swaps each English sentence for its translation.
+
+- 3,199 reports, 863 distinct; 1,579 distinct sentences translated by the
+  corpus pipeline; **1,542 accepted** (97.7%) go in the table (297 kB,
+  `web/sentences_bn.json`). The 37 that failed a check stay in English.
+- **Coverage on unseen studies** (table built from train + validation only,
+  applied to the 640 test studies): **96.5% of sentences, 88.8% of reports
+  fully in Bengali.**
+- The batched predictions match the saved test predictions on all 98 gold
+  studies (98/98).
+- **Clinical F1 on the 98 gold studies** with the train + validation table
+  (untranslated sentences left in English, which the labeler reads with its
+  English rules): **0.265** (95% CI 0.149-0.371), abnormal F1 0.508. Same
+  seed through the full pipeline (C1 head, seed 42): 0.258; the direct
+  Bengali model the demo used before (C2 head, seed 42): 0.095.
+
+The demo's default Bengali mode now uses this table; the direct Bengali model
+stays available as "বাংলা (direct)". Results: `results/sentence_table/`.

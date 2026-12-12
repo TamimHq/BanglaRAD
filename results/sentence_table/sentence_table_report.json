@@ -1,0 +1,15 @@
+{
+ "sentences_translated": 1579,
+ "sentences_accepted": 1542,
+ "table_size_all_splits": 1542,
+ "table_size_train_val": 1513,
+ "test_sentence_coverage": 0.9651,
+ "test_reports_fully_covered": 0.8875,
+ "gold_clinical_f1_train_val_table": 0.2653,
+ "gold_abnormal_f1_train_val_table": 0.5079,
+ "matches_saved_test_predictions": "98/98",
+ "gold_clinical_f1_ci95": [
+  0.1493,
+  0.3711
+ ]
+}

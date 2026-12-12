@@ -68,8 +68,10 @@ not significant (P = 0.28). See the GitHub repository for every seed.
 **Best Bengali reports come from the English model plus translation.** Translating the
 reports of the English finding-head models with the project's self-checking NLLB pipeline gives Bengali
 clinical F1 0.224 (3 seeds) against 0.115 for the direct Bengali model (P < 0.001).
-The in-browser demo uses the direct model, because the translator (600M parameters)
-is too large to run there.
+The in-browser demo gets the same effect without the 600M-parameter translator: every
+sentence `en_head_s42` writes on the dataset was translated offline and checked, and the
+page looks each sentence up (1,542 sentences; 96.5% of sentences on unseen studies covered;
+clinical F1 0.265 against 0.095 for `bn_head_s42`).
 
 ## Limitations
 
